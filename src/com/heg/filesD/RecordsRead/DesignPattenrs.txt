@@ -1,0 +1,721 @@
+Complete List of System Design Patterns
+System design patterns are reusable architectural solutions to common software engineering problems. They help build applications that are scalable, reliable, maintainable, distributed, and fault-tolerant.
+
+Below is a categorized list of important system design patterns, useful for software architecture, backend development, and system design interviews.
+1. Creational Design Patterns
+These patterns deal with object creation.
+#	Pattern	Purpose
+1	Singleton : Ensure only one instance exists
+2	Factory Method	Create objects without exposing creation logic
+3	Abstract Factory	Create families of related objects
+4	Builder	Construct complex objects step by step
+5	Prototype	Create objects by cloning existing objects
+
+2. Structural Design Patterns
+These patterns deal with how classes and objects are organized.
+#	Pattern	Purpose
+1	Adapter	Make incompatible interfaces work together
+2	Bridge	Separate abstraction from implementation
+3	Composite	Treat individual and grouped objects uniformly
+4	Decorator	Add functionality dynamically
+5	Facade	Provide a simplified interface to complex systems
+6	Flyweight	Share objects to reduce memory usage
+7	Proxy	Control access to another object
+
+3. Behavioral Design Patterns
+These patterns deal with communication and responsibility between objects.
+#	Pattern	Purpose
+1	Chain of Responsibility	Pass requests through a chain of handlers
+2	Command	Encapsulate requests as objects
+3	Interpreter	Define and evaluate a language grammar
+4	Iterator	Traverse collections
+5	Mediator	Centralize communication between objects
+6	Memento	Save and restore object state
+7	Observer	Notify subscribers when state changes
+8	State	Change behavior based on internal state
+9	Strategy	Switch between algorithms
+10	Template Method	Define an algorithm skeleton
+11	Visitor	Add operations to object structures
+
+These 23 patterns are known as the Gang of Four (GoF) design patterns.
+
+4. Distributed System Design Patterns
+These patterns are especially important for microservices and distributed applications.
+#	Pattern	Purpose
+1	API Gateway	Single entry point for clients
+
+
+
+2	Backend for Frontend (BFF)	Separate backend APIs for different clients
+3	Service Discovery	Locate services dynamically
+4	Service Registry	Maintain service instances
+5	Circuit Breaker	Prevent cascading failures
+6	Retry	Retry failed operations
+7	Timeout	Limit operation execution time
+8	Bulkhead	Isolate failures between components
+9	Rate Limiter	Control request frequency
+10	Load Balancer	Distribute incoming traffic
+11	Leader Election	Select one leader among distributed nodes
+12	Heartbeat	Detect unavailable nodes
+13	Gossip Protocol	Share information between distributed nodes
+14	Quorum	Require agreement from a subset of nodes
+15	Distributed Lock	Coordinate access to shared resources
+16	Idempotency	Prevent duplicate operation effects
+17	Event-Driven Architecture	Communicate through events
+18	Publish-Subscribe	Publish messages to multiple subscribers
+19	Message Queue	Enable asynchronous communication
+20	Request-Reply	Communicate using request-response messages
+21	Saga	Manage distributed transactions
+22	Transactional Outbox	Reliably publish database changes as events
+23	Inbox Pattern	Handle incoming messages reliably
+24	CQRS	Separate read and write models
+25	Event Sourcing	Store state changes as events
+26	Strangler Fig	Gradually replace legacy systems
+27	Sidecar	Deploy supporting functionality alongside services
+28	Ambassador	Proxy network communication for a service
+29	Anti-Corruption Layer	Protect domain models from external systems
+30	Distributed Cache	Cache data across distributed nodes
+
+5. Database Design Patterns
+#	Pattern	Purpose
+1	Database per Service	Each microservice owns its database
+2	Shared Database	Multiple services use one database
+3	Database Sharding	Split data across multiple databases
+4	Read Replicas	Scale read operations
+5	Database Replication	Maintain multiple database copies
+6	Partitioning	Divide large tables into smaller parts
+7	Indexing	Improve query performance
+8	Materialized View	Store precomputed query results
+9	CQRS	Separate read and write workloads
+10	Polyglot Persistence	Use different databases for different requirements
+11	Data Denormalization	Optimize read performance
+12	Change Data Capture (CDC)	Capture database changes
+13	Write-Through Cache	Update cache and database together
+14	Write-Behind Cache	Update database asynchronously
+15	Cache-Aside	Load data into cache on demand
+16	Read-Through Cache	Let cache manage data loading
+
+6. Caching Design Patterns
+#	Pattern	Purpose
+1	Cache-Aside	Application manages cache
+2	Read-Through	Cache loads missing data
+3	Write-Through	Write to cache and database
+4	Write-Behind	Write to cache first, database later
+5	Refresh-Ahead	Refresh cache before expiration
+6	Time-To-Live (TTL)	Expire cached data after a period
+7	Cache Invalidation	Remove outdated cached data
+8	Cache Warming	Preload frequently accessed data
+9	Multi-Level Cache	Use multiple cache layers
+10	Distributed Cache	Share cached data across instances
+
+7. Microservices Design Patterns
+#	Pattern	Purpose
+1	API Gateway	Centralized API access
+2	Service Discovery	Find service instances
+3	Database per Service	Independent data ownership
+4	Saga	Distributed transaction management
+5	CQRS	Separate commands and queries
+6	Event Sourcing	Event-based state management
+7	Circuit Breaker	Failure isolation
+8	Bulkhead	Resource isolation
+9	Sidecar	Supporting service functionality
+10	Strangler Fig	Legacy modernization
+11	Anti-Corruption Layer	Domain isolation
+12	Aggregator	Combine responses from multiple services
+13	Choreography	Services coordinate through events
+14	Orchestration	Central coordinator manages workflows
+15	Decomposition by Business Capability	Split services by business functions
+16	Decomposition by Subdomain	Split services by domain boundaries
+
+8. Scalability and Performance Patterns
+#	Pattern	Purpose
+1	Horizontal Scaling	Add more server instances
+2	Vertical Scaling	Increase server resources
+3	Load Balancing	Distribute requests
+4	Database Sharding	Distribute data
+5	Asynchronous Processing	Execute tasks in the background
+6	Request Batching	Combine multiple requests
+7	Connection Pooling	Reuse database connections
+8	Lazy Loading	Load data when required
+9	Pagination	Fetch data in smaller chunks
+10	CDN	Deliver content closer to users
+11	Edge Caching	Cache content near users
+12	Backpressure	Control incoming workload
+13	Throttling	Restrict request rates
+14	Data Compression	Reduce data transfer
+15	Parallel Processing	Execute tasks simultaneously
+
+9. Reliability and Fault-Tolerance Patterns
+#	Pattern	Purpose
+1	Circuit Breaker	Stop repeated failing requests
+2	Retry with Backoff	Retry after increasing delays
+3	Exponential Backoff	Increase retry intervals exponentially
+4	Bulkhead	Isolate failures
+5	Failover	Switch to backup resources
+6	Health Check	Monitor service health
+7	Heartbeat	Detect node failures
+8	Redundancy	Maintain duplicate resources
+9	Graceful Degradation	Preserve essential functionality
+10	Dead Letter Queue	Store messages that cannot be processed
+11	Timeout	Prevent indefinite waiting
+12	Replication	Maintain redundant copies
+13	Chaos Engineering	Test system resilience
+14	Disaster Recovery	Restore service after major failures
+
+10. Messaging and Event Processing Patterns
+#	Pattern	Purpose
+1	Point-to-Point Messaging	Send messages to one consumer
+2	Publish-Subscribe	Broadcast events to subscribers
+3	Event Notification	Notify consumers about changes
+4	Event-Carried State Transfer	Include state in events
+5	Competing Consumers	Multiple consumers process messages
+6	Message Filtering	Filter messages before processing
+7	Message Routing	Route messages to appropriate consumers
+8	Dead Letter Queue	Handle failed messages
+9	Retry Queue	Reprocess failed messages
+10	Transactional Outbox	Ensure reliable event publishing
+11	Inbox Pattern	Deduplicate consumed messages
+12	Event Replay	Reprocess historical events
+13	Event Aggregation	Combine multiple events
+14	Event Streaming	Process continuous event streams
+
+11. Security Design Patterns
+#	Pattern	Purpose
+1	Authentication	Verify user identity
+2	Authorization	Control resource access
+3	Role-Based Access Control (RBAC)	Assign permissions by role
+4	Attribute-Based Access Control (ABAC)	Assign permissions based on attributes
+5	Token-Based Authentication	Authenticate using tokens
+6	OAuth 2.0	Delegate authorization
+7	OpenID Connect	Identity authentication layer
+8	Zero Trust	Verify every access request
+9	Defense in Depth	Use multiple security layers
+10	Secrets Management	Secure sensitive credentials
+11	Encryption at Rest	Protect stored data
+12	Encryption in Transit	Protect transmitted data
+13	Rate Limiting	Protect against excessive requests
+14	Input Validation	Reject invalid input
+15	API Key Management	Control API access
+
+
+12. Architecture Patterns
+These describe the overall structure of an application.
+#	Architecture	Purpose
+1	Monolithic Architecture	All components in one application
+2	Layered Architecture	Organize into presentation, business, and data layers
+3	N-Tier Architecture	Separate application into tiers
+4	Microservices Architecture	Independently deployable services
+5	Service-Oriented Architecture (SOA)	Organize functionality into services
+6	Event-Driven Architecture	Build around event communication
+7	Serverless Architecture	Run code without managing servers
+8	Hexagonal Architecture	Isolate business logic from external systems
+9	Clean Architecture	Organize code around business rules
+10	Onion Architecture	Organize dependencies around the domain
+11	Pipe and Filter	Process data through sequential stages
+12	Broker Architecture	Coordinate distributed components
+13	Peer-to-Peer Architecture	Nodes communicate directly
+14	Master-Slave / Primary-Replica	Coordinate primary and replica nodes
+15	Microkernel Architecture	Extend a core system through plugins
+16	Space-Based Architecture	Distribute processing and data to reduce bottlenecks
+
+
+13. Important Patterns to Learn for System Design Interviews
+If you are preparing for backend or system design interviews, prioritize these:
+Top 20 essential patterns
+1.
+
+Load Balancer
+
+2.
+
+API Gateway
+
+3.
+
+Circuit Breaker
+
+4.
+
+Retry with Exponential Backoff
+
+5.
+
+Rate Limiter
+
+6.
+
+Caching (Cache-Aside)
+
+7.
+
+Database Sharding
+
+8.
+
+Database Replication
+
+9.
+
+CQRS
+
+10.
+
+Event Sourcing
+
+11.
+
+Saga Pattern
+
+12.
+
+Transactional Outbox
+
+13.
+
+Pub/Sub
+
+14.
+
+Message Queue
+
+15.
+
+Consistent Hashing
+
+16.
+
+Leader Election
+
+17.
+
+Distributed Lock
+
+18.
+
+Idempotency
+
+19.
+
+Bulkhead
+
+20.
+
+Service Discovery
+
+
+14. Real-world examples of patterns
+System	Common patterns
+Netflix	Microservices, Circuit Breaker, API Gateway
+Uber	Event-driven architecture, distributed services
+Amazon	Microservices, Saga, distributed caching
+WhatsApp	Message queues, distributed systems
+YouTube	CDN, caching, load balancing
+Instagram	Database sharding, caching, event processing
+Banking applications	Idempotency, Saga, transactional outbox
+
+These are illustrative examples of commonly used architectural approaches, not a definitive inventory of each company's internal implementation.
+15. Suggested learning roadmap
+1. Foundation
+   
+   GoF patterns, Layered Architecture, SOLID principles.
+2. Backend architecture
+   
+   API Gateway, Microservices, Service Discovery, Database per Service.
+3. Distributed systems
+   
+   CAP theorem, Consistent Hashing, Leader Election, Distributed Lock.
+4. Scalability
+   
+   Load Balancer, Caching, Sharding, Replication, CDN.
+5. Reliability
+   
+   Circuit Breaker, Retry, Bulkhead, Timeout, Idempotency.
+6. Advanced architecture
+   
+   CQRS, Event Sourcing, Saga, Outbox, Event-Driven Architecture.
+Important: There is no single universally accepted complete list of system design patterns. 
+The categories above combine GoF patterns, enterprise application patterns, distributed systems patterns, 
+microservices patterns, and infrastructure patterns.
+
+I can also provide a complete system design patterns catalogue with Java/Spring Boot examples, architecture diagrams, r
+eal-world use cases, and interview questions for every pattern.
+
+# COMPLETE SYSTEM DESIGN PATTERNS LIST
+
+## 1. Creational Design Patterns
+1. Singleton Pattern
+2. Factory Method Pattern
+3. Abstract Factory Pattern
+4. Builder Pattern
+5. Prototype Pattern
+
+## 2. Structural Design Patterns
+1. Adapter Pattern
+2. Bridge Pattern
+3. Composite Pattern
+4. Decorator Pattern
+5. Facade Pattern
+6. Flyweight Pattern
+7. Proxy Pattern
+
+## 3. Behavioral Design Patterns
+1. Chain of Responsibility Pattern
+2. Command Pattern
+3. Interpreter Pattern
+4. Iterator Pattern
+5. Mediator Pattern
+6. Memento Pattern
+7. Observer Pattern
+8. State Pattern
+9. Strategy Pattern
+10. Template Method Pattern
+11. Visitor Pattern
+
+## 4. Distributed System Design Patterns
+1. API Gateway Pattern
+2. Backend for Frontend (BFF) Pattern
+3. Service Discovery Pattern
+4. Service Registry Pattern
+5. Circuit Breaker Pattern
+6. Retry Pattern
+7. Timeout Pattern
+8. Bulkhead Pattern
+9. Rate Limiter Pattern
+10. Load Balancer Pattern
+11. Leader Election Pattern
+12. Heartbeat Pattern
+13. Gossip Protocol Pattern
+14. Quorum Pattern
+15. Distributed Lock Pattern
+16. Idempotency Pattern
+17. Event-Driven Architecture Pattern
+18. Publish-Subscribe Pattern
+19. Message Queue Pattern
+20. Request-Reply Pattern
+21. Saga Pattern
+22. Transactional Outbox Pattern
+23. Inbox Pattern
+24. CQRS Pattern
+25. Event Sourcing Pattern
+26. Strangler Fig Pattern
+27. Sidecar Pattern
+28. Ambassador Pattern
+29. Anti-Corruption Layer Pattern
+30. Distributed Cache Pattern
+
+## 5. Database Design Patterns
+1. Database per Service Pattern
+2. Shared Database Pattern
+3. Database Sharding Pattern
+4. Read Replica Pattern
+5. Database Replication Pattern
+6. Database Partitioning Pattern
+7. Database Indexing Pattern
+8. Materialized View Pattern
+9. CQRS Pattern
+10. Polyglot Persistence Pattern
+11. Data Denormalization Pattern
+12. Change Data Capture (CDC) Pattern
+13. Write-Through Cache Pattern
+14. Write-Behind Cache Pattern
+15. Cache-Aside Pattern
+16. Read-Through Cache Pattern
+
+## 6. Caching Design Patterns
+1. Cache-Aside Pattern
+2. Read-Through Pattern
+3. Write-Through Pattern
+4. Write-Behind Pattern
+5. Refresh-Ahead Pattern
+6. Time-To-Live (TTL) Pattern
+7. Cache Invalidation Pattern
+8. Cache Warming Pattern
+9. Multi-Level Cache Pattern
+10. Distributed Cache Pattern
+
+## 7. Microservices Design Patterns
+1. API Gateway Pattern
+2. Service Discovery Pattern
+3. Database per Service Pattern
+4. Saga Pattern
+5. CQRS Pattern
+6. Event Sourcing Pattern
+7. Circuit Breaker Pattern
+8. Bulkhead Pattern
+9. Sidecar Pattern
+10. Strangler Fig Pattern
+11. Anti-Corruption Layer Pattern
+12. Aggregator Pattern
+13. Choreography Pattern
+14. Orchestration Pattern
+15. Decomposition by Business Capability Pattern
+16. Decomposition by Subdomain Pattern
+
+## 8. Scalability and Performance Patterns
+1. Horizontal Scaling
+2. Vertical Scaling
+3. Load Balancing
+4. Database Sharding
+5. Asynchronous Processing
+6. Request Batching
+7. Connection Pooling
+8. Lazy Loading
+9. Pagination
+10. Content Delivery Network (CDN)
+11. Edge Caching
+12. Backpressure
+13. Throttling
+14. Data Compression
+15. Parallel Processing
+
+## 9. Reliability and Fault-Tolerance Patterns
+1. Circuit Breaker Pattern
+2. Retry with Backoff Pattern
+3. Exponential Backoff Pattern
+4. Bulkhead Pattern
+5. Failover Pattern
+6. Health Check Pattern
+7. Heartbeat Pattern
+8. Redundancy Pattern
+9. Graceful Degradation Pattern
+10. Dead Letter Queue (DLQ) Pattern
+11. Timeout Pattern
+12. Replication Pattern
+13. Chaos Engineering Pattern
+14. Disaster Recovery Pattern
+
+## 10. Messaging and Event Processing Patterns
+1. Point-to-Point Messaging Pattern
+2. Publish-Subscribe Pattern
+3. Event Notification Pattern
+4. Event-Carried State Transfer Pattern
+5. Competing Consumers Pattern
+6. Message Filtering Pattern
+7. Message Routing Pattern
+8. Dead Letter Queue Pattern
+9. Retry Queue Pattern
+10. Transactional Outbox Pattern
+11. Inbox Pattern
+12. Event Replay Pattern
+13. Event Aggregation Pattern
+14. Event Streaming Pattern
+
+## 11. Security Design Patterns
+1. Authentication Pattern
+2. Authorization Pattern
+3. Role-Based Access Control (RBAC)
+4. Attribute-Based Access Control (ABAC)
+5. Token-Based Authentication Pattern
+6. OAuth 2.0 Pattern
+7. OpenID Connect (OIDC) Pattern
+8. Zero Trust Security Pattern
+9. Defense in Depth Pattern
+10. Secrets Management Pattern
+11. Encryption at Rest Pattern
+12. Encryption in Transit Pattern
+13. Rate Limiting Pattern
+14. Input Validation Pattern
+15. API Key Management Pattern
+
+## 12. Architecture Design Patterns
+1. Monolithic Architecture
+2. Layered Architecture
+3. N-Tier Architecture
+4. Microservices Architecture
+5. Service-Oriented Architecture (SOA)
+6. Event-Driven Architecture
+7. Serverless Architecture
+8. Hexagonal Architecture
+9. Clean Architecture
+10. Onion Architecture
+11. Pipe and Filter Architecture
+12. Broker Architecture
+13. Peer-to-Peer Architecture
+14. Master-Slave Architecture
+15. Primary-Replica Architecture
+16. Microkernel Architecture
+17. Space-Based Architecture
+
+## 13. Additional Enterprise Application Patterns
+1. Repository Pattern
+2. Unit of Work Pattern
+3. Data Mapper Pattern
+4. Active Record Pattern
+5. Table Data Gateway Pattern
+6. Row Data Gateway Pattern
+7. Service Layer Pattern
+8. Domain Model Pattern
+9. Transaction Script Pattern
+10. Domain Event Pattern
+11. Domain Service Pattern
+12. Specification Pattern
+13. Dependency Injection Pattern
+14. Inversion of Control (IoC) Pattern
+15. Data Transfer Object (DTO) Pattern
+16. Front Controller Pattern
+17. Page Controller Pattern
+18. Application Controller Pattern
+19. Intercepting Filter Pattern
+20. MVC Pattern
+21. MVP Pattern
+22. MVVM Pattern
+
+## 14. Cloud and Infrastructure Design Patterns
+1. Infrastructure as Code (IaC) Pattern
+2. Immutable Infrastructure Pattern
+3. Blue-Green Deployment Pattern
+4. Canary Deployment Pattern
+5. Rolling Deployment Pattern
+6. Sidecar Pattern
+7. Ambassador Pattern
+8. Init Container Pattern
+9. External Configuration Pattern
+10. Health Endpoint Monitoring Pattern
+11. Scheduler-Agent-Supervisor Pattern
+12. Competing Consumers Pattern
+13. Compute Resource Consolidation Pattern
+14. Queue-Based Load Leveling Pattern
+15. Bulkhead Pattern
+16. Deployment Stamps Pattern
+17. Geode Pattern
+18. Valet Key Pattern
+
+## 15. Distributed Data and Coordination Patterns
+1. Consistent Hashing Pattern
+2. Rendezvous Hashing Pattern
+3. Vector Clock Pattern
+4. Lamport Clock Pattern
+5. Distributed Consensus Pattern
+6. Raft Consensus Pattern
+7. Paxos Consensus Pattern
+8. Two-Phase Commit (2PC) Pattern
+9. Three-Phase Commit (3PC) Pattern
+10. Quorum-Based Replication Pattern
+11. Eventual Consistency Pattern
+12. Strong Consistency Pattern
+13. Read-Your-Writes Consistency Pattern
+14. Write-Ahead Log (WAL) Pattern
+15. Merkle Tree Pattern
+16. Distributed Snapshot Pattern
+17. Split-Brain Prevention Pattern
+18. Fencing Token Pattern
+
+## 16. API Design Patterns
+1. REST API Pattern
+2. GraphQL Pattern
+3. gRPC Pattern
+4. API Composition Pattern
+5. API Gateway Pattern
+6. Backend for Frontend Pattern
+7. Pagination Pattern
+8. Cursor-Based Pagination Pattern
+9. Offset-Based Pagination Pattern
+10. API Versioning Pattern
+11. HATEOAS Pattern
+12. Request Validation Pattern
+13. Idempotency Key Pattern
+14. Webhook Pattern
+15. Long Polling Pattern
+16. Short Polling Pattern
+17. Server-Sent Events (SSE) Pattern
+18. WebSocket Pattern
+
+## 17. Search and Data Processing Patterns
+1. CQRS Pattern
+2. MapReduce Pattern
+3. Batch Processing Pattern
+4. Stream Processing Pattern
+5. Lambda Architecture Pattern
+6. Kappa Architecture Pattern
+7. Change Data Capture Pattern
+8. Materialized View Pattern
+9. Search Index Pattern
+10. Fan-Out Pattern
+11. Fan-In Pattern
+12. Scatter-Gather Pattern
+13. Data Pipeline Pattern
+14. ETL Pattern
+15. ELT Pattern
+16. Windowing Pattern
+
+## 18. Common System Design Interview Patterns
+1. URL Shortener Pattern
+2. Notification Service Pattern
+3. Feed Generation Pattern
+4. Fan-Out on Write Pattern
+5. Fan-Out on Read Pattern
+6. Two-Step Feed Generation Pattern
+7. Real-Time Messaging Pattern
+8. Chat System Pattern
+9. File Upload Pattern
+10. Chunked File Upload Pattern
+11. Resumable Upload Pattern
+12. Video Streaming Pattern
+13. Search Autocomplete Pattern
+14. Distributed ID Generation Pattern
+15. Snowflake ID Pattern
+16. Ticket Booking Pattern
+17. Inventory Management Pattern
+18. Payment Processing Pattern
+19. Rate Limiter Design Pattern
+20. Leaderboard Design Pattern
+21. Location Tracking Pattern
+22. Geospatial Indexing Pattern
+23. Recommendation Engine Pattern
+24. Web Crawler Pattern
+25. Log Aggregation Pattern
+26. Monitoring and Alerting Pattern
+
+## 19. Advanced Distributed Architecture Patterns
+1. Cell-Based Architecture Pattern
+2. Bulkhead Isolation Pattern
+3. Control Plane and Data Plane Pattern
+4. Data Mesh Pattern
+5. Federated Architecture Pattern
+6. Multi-Tenant Architecture Pattern
+7. Cell Routing Pattern
+8. Multi-Region Architecture Pattern
+9. Active-Active Architecture Pattern
+10. Active-Passive Architecture Pattern
+11. Failback Pattern
+12. Sharded Service Architecture Pattern
+13. Event Mesh Pattern
+14. Service Mesh Pattern
+15. Distributed Workflow Pattern
+
+## 20. Important Patterns for Interviews
+1. Singleton
+2. Factory
+3. Builder
+4. Strategy
+5. Observer
+6. Decorator
+7. Adapter
+8. Proxy
+9. Repository
+10. Dependency Injection
+11. API Gateway
+12. Load Balancer
+13. Circuit Breaker
+14. Retry
+15. Bulkhead
+16. Rate Limiter
+17. Cache-Aside
+18. Consistent Hashing
+19. Database Sharding
+20. Database Replication
+21. CQRS
+22. Event Sourcing
+23. Saga
+24. Transactional Outbox
+25. Pub/Sub
+26. Message Queue
+27. Idempotency
+28. Leader Election
+29. Distributed Lock
+30. Service Discovery
+31. Event-Driven Architecture
+32. Strangler Fig
+33. Sidecar
+34. Backpressure
+35. Fan-Out and Fan-In

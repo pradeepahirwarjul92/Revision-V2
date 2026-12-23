@@ -1,0 +1,22 @@
+----- Api Gateway ----------
+
+id  : Unique route name
+uri : Target microservice URL
+predicates : Conditions for matching requests
+Path : Matches the requested URL path
+
+----- Important API Gateway concepts------
+Filter - Modify request/response
+
+
+Routing	Forward requests to microservices
+Predicate	Decide which route matches
+
+Pre-filter	Execute before calling service
+Post-filter	Execute after service response
+Load Balancing	Distribute requests across instances
+Service Discovery	Discover services dynamically
+Authentication	Verify user identity
+Authorization	Check user permissions
+Rate Limiting	Restrict request frequency
+Circuit Breaker	Handle service failures

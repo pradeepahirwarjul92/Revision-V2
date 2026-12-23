@@ -1,0 +1,69 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package com.heg;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ *
+ * @author softwaredeveloper
+ */
+public class ComputeExample {
+    
+    public static void main(String[] args) {
+        Map<String,List<String>> map = new HashMap();
+        
+        //ComputeIfAbsent
+        
+        System.out.println("=== computeIfAbsent ===\n");
+        
+        map.computeIfAbsent("Fruit", k -> {
+            System.out.println("Createing new list for key : " +k);
+            return new ArrayList();
+        }).add("Apple");
+        
+        System.out.println(map);
+        System.out.println("");
+        
+        
+           // Key already exists, lambda will NOT execute
+        map.computeIfAbsent("Fruit", k -> {
+            System.out.println("This should not print");
+            return new ArrayList<>();
+        }).add("Banana");
+        
+         System.out.println(map);
+         
+         
+            // -----------------------------
+        // computeIfPresent()
+        // -----------------------------
+        System.out.println("\n=== computeIfPresent ===");
+        
+          map.computeIfPresent("Fruit", (k, v) -> {
+            System.out.println("Updating key: " + k);
+            v.add("Orange");
+            return v;
+        });
+        
+           System.out.println("");
+           System.out.println(map);
+           
+           
+              // Key doesn't exist, lambda will NOT execute
+        map.computeIfPresent("Vegetable", (k, v) -> {
+            System.out.println("This should not print");
+            v.add("Potato");
+            return v;
+        });
+
+        System.out.println(map);
+        
+    }
+    
+}

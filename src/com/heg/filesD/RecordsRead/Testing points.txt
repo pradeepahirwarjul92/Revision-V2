@@ -1,0 +1,250 @@
+Q1. What is @WebMvcTest(EmployeeController.class)?
+Answer: It loads only the Spring MVC layer required to test EmployeeController,
+rather than starting the complete Spring Boot application.
+
+It focuses on:
+- Controller
+- Request mapping
+- JSON serialization/deserialization
+- Validation
+- Exception handling
+It does not load the complete service and repository layers.
+
+Q2. What is MockMvc?
+@Autowired
+private MockMvc mockMvc;
+
+Answer: MockMvc is used to test REST APIs without starting an actual HTTP server.
+
+For example:
+mockMvc.perform(get("/api/employees"))
+
+
+It simulates an HTTP GET request and lets us verify the response.
+
+
+Q3. Why use @MockitoBean?
+@MockitoBean
+private EmployeeService employeeService;
+
+
+Answer: Because @WebMvcTest loads the controller layer, 
+we provide a mock EmployeeService dependency.
+
+This prevents the controller test from calling the 
+actual service implementation or database.
+
+@MockitoBean creates a Mockito mock and registers it in the Spring application context.
+
+Q4. What is the difference between @Mock and @MockitoBean?
+@Mock										@MockitoBean
+Creates a Mockito mock						Creates a Mockito mock in Spring context
+Used in standalone unit tests				Used in Spring tests
+Does not automatically register in Spring	Registers as a Spring bean
+
+Q5. Why don't we use @InjectMocks here?
+Answer: Because Spring creates the controller and injects its dependencies in this test.
+
+@MockitoBean replaces the EmployeeService bean with a mock in the Spring context.
+
+@InjectMocks is generally used in standalone Mockito unit tests.
+
+Q6. What is when().thenReturn()?
+Example from your code:
+when(employeeService.saveEmployee(any(EmployeeRequestDTO.class)))
+        .thenReturn(getEmployeeResponse());
+
+
+Answer: It defines the behavior of a mocked method.
+
+Whenever saveEmployee() is called with an EmployeeRequestDTO, Mockito returns the predefined EmployeeResponseDTO.
+
+
+Q7. What is any()?
+any(EmployeeRequestDTO.class)
+
+
+Answer: It is an argument matcher. It tells Mockito to accept any non-null object of the specified type.
+
+For example:
+when(employeeService.saveEmployee(any(EmployeeRequestDTO.class)))
+
+
+It doesn't matter which valid EmployeeRequestDTO is passed.
+
+Q8. What is eq()?
+eq(1L)
+
+
+Answer: eq() checks whether an argument matches a particular expected value.
+
+Example:
+when(employeeService.updateEmployee(
+        eq(1L), any(EmployeeRequestDTO.class)))
+        .thenReturn(updatedResponse);
+
+
+Meaning:
+- Employee ID must be 1.
+- Request DTO can be any matching DTO.
+Q9. Why do we use verify()?
+Example:
+verify(employeeService, times(1))
+        .saveEmployee(any(EmployeeRequestDTO.class));
+
+
+Answer: verify() checks whether a mocked method was called.
+
+It verifies interactions between the controller and service.
+Q10. What is times(1)?
+verify(employeeService, times(1)).getAllEmployees();
+
+
+It checks that the method was called exactly once.
+
+Other options:
+times(0)  // Called zero times
+times(2)  // Called twice
+atLeast(1) // Called at least once
+atMost(2)  // Called at most twice
+
+
+Q11. What is never()?
+Example from your invalid email test:
+verify(employeeService, never())
+        .saveEmployee(any(EmployeeRequestDTO.class));
+
+
+Answer: It verifies that the service method was never called.
+
+Why?
+
+Because invalid data should be rejected by validation before reaching the service layer.
+Q12. What is the difference between when() and verify()?
+when()	verify()
+Defines mock behavior	Checks mock interaction
+Used before execution	Usually used after execution
+Controls what mock returns or throws	Checks whether method was called
+
+Q13. What is doNothing()?
+Your code:
+doNothing().when(employeeService).deleteEmployee(1L);
+
+
+Answer: It tells Mockito to do nothing when the void method is called.
+
+Important interview point: Mockito does nothing by default for void methods on mocks, so explicitly writing doNothing() here is generally unnecessary.
+Q14. What is doThrow()?
+Your code:
+doThrow(new ResourceNotFoundException(
+        "Employee not found with id: 99"))
+        .when(employeeService).deleteEmployee(99L);
+
+
+Answer: It configures a mocked void method to throw an exception when called with the specified argument.
+
+This helps test exception handling.
+Q15. Difference between thenThrow() and doThrow()?
+thenThrow()	doThrow()
+Commonly used with when()	Commonly used with doThrow()
+Suitable for methods returning values	Particularly useful for void methods
+Example: when(...).thenThrow(...)	Example: doThrow(...).when(...).voidMethod()
+
+
+3. MockMvc and API testing questions
+Q16. What does mockMvc.perform() do?
+mockMvc.perform(post("/api/employees")
+        .contentType(MediaType.APPLICATION_JSON)
+        .content(employeeJson))
+
+
+Answer: It performs a simulated HTTP request against the controller.
+
+Here:
+- post() specifies the HTTP method.
+- URL specifies the endpoint.
+- contentType() specifies the request content type.
+- content() supplies the request body.
+
+Q17. What is MediaType.APPLICATION_JSON?
+It represents the HTTP content type:
+application/json
+
+
+It tells Spring that the request body contains JSON data.
+
+Q18. What is jsonPath()?
+Example:
+.andExpect(jsonPath("$.id").value(1))
+.andExpect(jsonPath("$.email").value("rahul@gmail.com"));
+
+
+Answer: JSONPath is used to access specific fields from a JSON response and verify their values.
+
+Some useful examples:
+JSONPath	Meaning
+$.id	Root object's ID
+$.email	Root object's email
+$.firstName	Root object's first name
+$[0].id	ID of first array element
+$.length()	Number of elements in an array
+
+Q19. Difference between $ and $[0]?
+Suppose API response is:
+[
+  {
+    "id": 1,
+    "firstName": "Rahul"
+  },
+  {
+    "id": 2,
+    "firstName": "Amit"
+  }
+]
+
+
+- $ represents the root JSON array.
+- $[0] represents its first object.
+- $[1] represents its second object.
+
+Q20. What is andExpect()?
+.andExpect(status().isCreated())
+.andExpect(jsonPath("$.id").value(1));
+
+
+It verifies the HTTP response.
+
+If the expected status or JSON value doesn't match the actual response, the test fails.
+
+Q21. What are the commonly used HTTP status codes in your code?
+Status	Meaning	Used for
+200 OK	Request successful	GET, successful PUT
+201 Created	Resource created	POST
+204 No Content	Successful request, no response body	DELETE
+400 Bad Request	Invalid request data	Validation failure
+404 Not Found	Resource doesn't exist	Employee not found
+
+
+Q22. Why do we use content().string("")?
+.andExpect(content().string(""));
+
+
+It verifies that the response body is empty.
+
+This is appropriate for your DELETE test because it expects HTTP 204 No Content.
+
+
+
+1. What is the difference between Unit Testing and Integration Testing?
+In my EmployeeServiceTest, I mock EmployeeRepository using Mockito.
+In integration testing, I can test EmployeeController, EmployeeService and EmployeeRepository 
+together with a test database.
+
+
+2. What is the difference between @WebMvcTest and @SpringBootTest?
+Answer:
+
+@WebMvcTest is used to test only the Spring MVC layer, mainly controllers.
+
+@SpringBootTest loads the complete Spring application context and is used 
+for broader integration testing.

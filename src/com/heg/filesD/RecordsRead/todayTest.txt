@@ -1,0 +1,229 @@
+1. Decompose by Business Capability
+Definition: Breaking a large application into smaller services based 
+on business functions or activities that an organization performs.
+
+Example:
+For an E-commerce application:
+- User Management
+- Product Management
+- Order Management
+- Payment Management
+- Inventory Management
+
+Related Interview Questions:
+1. What is Business Capability Decomposition?
+2. Why do we decompose applications based on business capabilities?
+3. How do you identify business capabilities?
+4. What is the difference between Business Capability and Microservice?
+5. Can you give a real-world example of business capability decomposition?
+2. Decompose by Subdomain (DDD)
+Definition: Breaking an application into smaller parts based on business domains and subdomains using Domain-Driven Design (DDD) principles.
+
+Example:
+For an E-commerce application:
+- Core Domain: Order Processing
+- Supporting Subdomain: Inventory Management
+- Supporting Subdomain: Payment Processing
+- Generic Subdomain: User Authentication
+Related Interview Questions:
+1. What is Domain-Driven Design (DDD)?
+2. What is a Domain and Subdomain?
+3. What are Core, Supporting, and Generic Subdomains?
+4. What is a Bounded Context?
+5. What is the difference between Business Capability and Subdomain?
+6. How does DDD help in Microservices Architecture?
+3. Strangler Fig Pattern
+Definition: A migration pattern used to gradually replace a legacy application with new services without stopping the existing application.
+
+Example:
+
+Suppose you have a monolithic E-commerce application.
+- Initially, all functionality runs in one monolithic application.
+- Build a new Order Microservice.
+- Route order-related requests to the new service.
+- Keep other functionality in the monolith.
+- Gradually migrate remaining functionality.
+- Eventually, remove the old monolithic application.
+blog.bytebytego.com
+Related Interview Questions:
+1. What is the Strangler Fig Pattern?
+2. Why is the Strangler Fig Pattern used?
+3. How do you migrate a monolithic application to microservices?
+4. What is the role of API Gateway in the Strangler Fig Pattern?
+5. What are the advantages and disadvantages of this pattern?
+6. How do you handle database migration during this process?
+Quick Comparison
+Pattern	Main Purpose
+Business Capability	Divide application by business functions
+Subdomain (DDD)	Divide application by business domain boundaries
+Strangler Fig	Gradually migrate legacy applications
+Important interview question:
+
+What is the difference between all three patterns, and when would you use each one in a real-world Microservices Architecture?
+
+Simple answer:
+- Business Capability helps identify what the business does.
+- DDD Subdomain helps identify business domain boundaries.
+- Strangler Fig helps migrate an existing monolithic application into microservices gradually.
+related question answer
+Microservices Architecture – Interview Questions and Answers
+1. Decompose by Business Capability
+Q1. What is Business Capability Decomposition?
+
+Answer: It is an architectural approach that divides an application into smaller services based on business functions, such as Order Management, Payment, Inventory, and Customer Management.
+
+Q2. Why do we use Business Capability Decomposition?
+
+Answer:
+- Reduces application complexity.
+- Improves scalability.
+- Allows independent development and deployment.
+- Makes services easier to maintain.
+Q3. How do you identify business capabilities?
+
+Answer: We identify capabilities by understanding business activities, business processes, and organizational responsibilities.
+
+Example:
+- Banking: Account Management, Loan Management, Payment Processing.
+- E-commerce: Product Management, Order Management, Payment Processing.
+Q4. What is the difference between Business Capability and Microservice?
+
+Answer:
+- Business Capability represents what a business does.
+- Microservice is a technical implementation that provides a specific business capability.
+Q5. Can multiple business capabilities exist in one microservice?
+
+Answer: Yes, but ideally, a microservice should have a clear business responsibility and minimal coupling with other services.
+2. Decompose by Subdomain (DDD)
+Q1. What is Domain-Driven Design (DDD)?
+
+Answer: DDD is a software design approach that focuses on understanding business requirements and creating software based on business domain concepts.
+
+Q2. What is a Domain?
+
+Answer: A domain represents the main business area in which an organization operates.
+
+Example: Banking, Healthcare, E-commerce.
+
+Q3. What is a Subdomain?
+
+Answer: A subdomain is a smaller part of a business domain that focuses on a specific business responsibility.
+
+Example: In Banking:
+- Account Management
+- Loan Management
+- Payment Processing
+Q4. What are the three types of Subdomains in DDD?
+
+Answer:
+Type	Meaning	Example
+Core Domain	Main business functionality	Loan Approval
+Supporting Domain	Supports core business	Customer Management
+Generic Domain	Common functionality	Authentication
+Q5. What is a Bounded Context?
+
+Answer: A Bounded Context is a defined boundary within which a particular domain model and its business terminology have a consistent meaning.
+
+Example: In an e-commerce system, the term Customer may have different meanings in the Sales and Shipping contexts.
+
+Q6. What is the difference between Subdomain and Bounded Context?
+
+Answer:
+- Subdomain represents a business problem area.
+- Bounded Context represents the software model boundary used to solve that problem.
+Q7. Why is DDD useful in Microservices Architecture?
+
+Answer: DDD helps identify clear service boundaries, reduces coupling, improves maintainability, and aligns microservices with business requirements.
+3. Strangler Fig Pattern
+Q1. What is the Strangler Fig Pattern?
+
+Answer: It is a software migration pattern used to gradually replace a legacy monolithic application with new microservices without replacing everything at once.
+
+Q2. Why do we use the Strangler Fig Pattern?
+
+Answer:
+- Avoids big-bang migration.
+- Reduces migration risk.
+- Supports gradual modernization.
+- Allows old and new systems to run together.
+Q3. How does the Strangler Fig Pattern work?
+
+Answer:
+1. Identify functionality in the legacy application.
+2. Develop a new microservice.
+3. Route selected requests to the new service.
+4. Keep remaining requests in the monolith.
+5. Gradually migrate functionality.
+6. Decommission the old application when migration is complete.
+Q4. What is the role of API Gateway in the Strangler Fig Pattern?
+
+Answer: API Gateway acts as an entry point and routes requests to either the legacy application or the new microservices.
+
+Q5. Can old and new applications run simultaneously?
+
+Answer: Yes. Both applications can run together during migration. Requests are routed to the appropriate application.
+
+Q6. What are the challenges of the Strangler Fig Pattern?
+
+Answer:
+- Data synchronization.
+- Managing communication between old and new systems.
+- Routing complexity.
+- Maintaining backward compatibility.
+- Testing both applications.
+Q7. How do you handle database migration?
+
+Answer: We can gradually migrate database ownership, synchronize data during the transition, and use techniques such as Change Data Capture (CDC) to keep data consistent.
+4. Important Scenario-Based Interview Questions
+Q1. You have a large monolithic e-commerce application. How would you convert it into microservices?
+
+Answer:
+
+I would follow these steps:
+1. Identify business capabilities such as Orders, Payments, Products, and Inventory.
+2. Identify domain boundaries using DDD.
+3. Define bounded contexts for each service.
+4. Create independent microservices.
+5. Use API Gateway for request routing.
+6. Apply the Strangler Fig Pattern to migrate functionality gradually.
+7. Monitor and test the new services.
+Q2. What happens if one microservice fails?
+
+Answer: Other services should continue working wherever possible. We can use Circuit Breaker, Retry, Timeout, and Fallback patterns to improve fault tolerance.
+
+Q3. How do microservices communicate with each other?
+
+Answer: Mainly through:
+- Synchronous communication: REST API, gRPC.
+- Asynchronous communication: Kafka, RabbitMQ.
+Q4. What if two microservices need the same database?
+
+Answer: Ideally, each microservice should own its database. Other services should access its data through APIs or events instead of directly accessing its database.
+
+Q5. What is the difference between Monolithic and Microservices Architecture?
+Monolithic	Microservices
+Single application	Multiple independent services
+Usually shared codebase	Separate service codebases
+Often shared database	Database ownership per service
+Usually deployed together	Independently deployable
+Scaling may affect entire application	Services can scale independently
+5. Quick Interview Revision
+Question	Short Answer
+Business Capability?	What the business does.
+Subdomain?	A specific business problem area.
+DDD?	Designing software around business domains.
+Bounded Context?	Boundary of a domain model.
+Core Domain?	Main business differentiator.
+Supporting Domain?	Supports core business.
+Generic Domain?	Common business functionality.
+Strangler Fig?	Gradually replace legacy application.
+API Gateway?	Routes client requests to services.
+CDC?	Captures database changes.
+Interview tip
+ Focus especially on these five topics:
+1. Business Capability vs Subdomain.
+2. Subdomain vs Bounded Context.
+3. Core, Supporting, and Generic Subdomains.
+4. Strangler Fig migration with API Gateway.
+5. Real-world Monolith-to-Microservices migration scenario.
+These are important concepts for Microservices Architecture interviews.

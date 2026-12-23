@@ -1,0 +1,3670 @@
+MICROSERVICES DESIGN PATTERNS
+
+1. DECOMPOSITION PATTERNS
+-------------------------
+1. Decompose by Business Capability
+2. Decompose by Subdomain (DDD)
+3. Strangler Fig Pattern
+
+2. COMMUNICATION PATTERNS
+------------------------
+4. API Gateway Pattern
+5. Backend for Frontend (BFF) Pattern
+6. Synchronous Communication Pattern
+7. Asynchronous Messaging Pattern
+8. Service Discovery Pattern
+9. Service Registry Pattern
+
+3. RESILIENCE AND FAULT-TOLERANCE PATTERNS
+------------------------------------------
+10. Circuit Breaker Pattern
+11. Retry Pattern
+12. Timeout Pattern
+13. Bulkhead Pattern
+14. Rate Limiting Pattern
+15. Fallback Pattern
+12. Timeout Pattern
+
+4. DATA MANAGEMENT PATTERNS
+---------------------------
+16. Database per Service Pattern
+17. Shared Database Pattern
+18. Saga Pattern
+19. CQRS Pattern
+20. Event Sourcing Pattern
+21. Transactional Outbox Pattern
+22. API Composition Pattern
+
+5. DEPLOYMENT AND INFRASTRUCTURE PATTERNS
+-----------------------------------------
+23. Sidecar Pattern
+24. Ambassador Pattern
+25. Service Mesh Pattern
+26. Externalized Configuration Pattern
+27. Containerization Pattern
+28. Container Orchestration Pattern
+
+6. SECURITY PATTERNS
+--------------------
+29. Authentication Pattern
+30. Authorization Pattern
+31. Access Token Pattern (JWT)
+32. API Gateway Security Pattern
+33. Mutual TLS (mTLS) Pattern
+
+7. OBSERVABILITY PATTERNS
+-------------------------
+34. Centralized Logging Pattern
+35. Distributed Tracing Pattern
+36. Health Check Pattern
+37. Metrics Monitoring Pattern
+38. Correlation ID Pattern
+
+
+IMPORTANT PATTERNS FOR JAVA SPRING BOOT INTERVIEWS
+--------------------------------------------------
+1. API Gateway
+2. Circuit Breaker
+3. Saga
+4. Database per Service
+5. CQRS
+6. Event-Driven Architecture
+7. Transactional Outbox
+8. Service Discovery
+9. Retry
+10. Timeout
+11. Bulkhead
+12. Distributed Tracing
+13. Strangler Fig
+14. API Composition
+15. Service Mesh
+
+
+REAL-WORLD E-COMMERCE MICROSERVICES EXAMPLE
+-------------------------------------------
+1. Customer Service
+2. Product Service
+3. Order Service
+4. Payment Service
+5. Inventory Service
+6. Shipping Service
+7. Notification Service
+
+TECHNOLOGIES
+------------
+1. Java
+2. Spring Boot
+3. Spring Cloud Gateway
+4. Eureka
+5. OpenFeign
+6. Resilience4j
+7. Apache Kafka
+8. RabbitMQ
+9. MySQL
+10. MongoDB
+11. Redis
+12. Docker
+13. Kubernetes
+14. Zipkin
+15. Prometheus
+16. Grafana
+17. ELK Stack
+18. OAuth 2.0
+19. JWT
+20. Istio
+
+
+
+2. HTTP METHODS
+--------------
+1. GET       - Retrieve data
+2. POST      - Create new resource
+3. PUT       - Update/replace entire resource
+4. PATCH     - Partially update resource
+5. DELETE    - Delete resource
+6. HEAD      - Retrieve headers only
+7. OPTIONS   - Retrieve supported communication options
+
+3. HTTP STATUS CODES
+--------------------
+01. 200 OK
+02. 201 Created
+03. 202 Accepted
+04. 204 No Content
+05. 301 Moved Permanently
+06. 302 Found
+07. 304 Not Modified
+08. 400 Bad Request
+09. 401 Unauthorized
+10. 403 Forbidden
+11. 404 Not Found
+12. 405 Method Not Allowed
+13. 409 Conflict
+14. 415 Unsupported Media Type
+15. 422 Unprocessable Content
+16. 429 Too Many Requests
+17. 500 Internal Server Error
+18. 501 Not Implemented
+19. 502 Bad Gateway
+20. 503 Service Unavailable
+21. 504 Gateway Timeout
+
+4. REST API PRINCIPLES
+----------------------
+1. Client-Server Architecture
+2. Statelessness
+3. Cacheability
+4. Uniform Interface
+5. Layered System
+6. Code on Demand (Optional)
+
+5. REST API COMPONENTS
+----------------------
+1. Request
+2. Response
+3. HTTP Headers
+4. Request Body
+5. Response Body
+6. Query Parameters
+7. Path Parameters
+8. Request Parameters
+9. Authentication
+10. Authorization
+11. Content-Type
+12. Accept Header
+
+6. REST API DESIGN BEST PRACTICES
+---------------------------------
+1. Use Nouns Instead of Verbs in URLs
+2. Use Proper HTTP Methods
+3. Use Correct HTTP Status Codes
+4. Implement API Versioning
+5. Implement Pagination
+6. Implement Sorting
+7. Implement Filtering
+8. Implement Searching
+9. Use DTO (Data Transfer Object)
+10. Validate Request Data
+11. Handle Exceptions Globally
+12. Use Consistent Response Structure
+13. Implement Authentication
+14. Implement Authorization
+15. Use HTTPS
+16. Implement Rate Limiting
+17. Implement Caching
+18. Document APIs Using Swagger/OpenAPI
+19. Implement Idempotency Where Required
+20. Avoid Exposing Internal Database Entities
+
+7. API VERSIONING
+-----------------
+1. URI Versioning
+   /api/v1/users
+   /api/v2/users
+
+2. Request Parameter Versioning
+   /api/users?version=1
+
+3. Header Versioning
+   X-API-Version: 1
+
+4. Media Type Versioning
+   Accept: application/vnd.company.v1+json
+
+8. PAGINATION
+-------------
+1. Page-Based Pagination 
+GET /api/v1/customers/page?page=0&size=10
+
+2. Offset-Based Pagination
+3. Cursor-Based Pagination
+4. Limit and Offset
+
+Example:
+GET /api/users?page=0&size=10
+
+9. AUTHENTICATION AND AUTHORIZATION
+-----------------------------------
+1. Basic Authentication
+2. Token-Based Authentication
+3. JWT Authentication
+4. OAuth 2.0
+5. OpenID Connect
+6. API Key Authentication
+7. Role-Based Access Control (RBAC)
+8. Method-Level Security
+9. Spring Security
+10. Refresh Token
+
+10. REST API SECURITY
+---------------------
+1. HTTPS
+2. JWT
+3. OAuth 2.0
+4. CORS
+5. CSRF Protection
+6. Rate Limiting
+7. Input Validation
+8. SQL Injection Prevention
+9. XSS Prevention
+10. API Gateway Security
+11. Secure HTTP Headers
+12. Secrets Management
+
+ 
+12. REST API EXCEPTION HANDLING
+-------------------------------
+1. Global Exception Handling
+2. Custom Exceptions
+3. @ExceptionHandler
+4. @RestControllerAdvice
+5. ResponseEntity
+6. Error Response DTO
+7. Validation Exception Handling
+8. Resource Not Found Exception
+9. Business Exception
+10. Internal Server Error Handling
+
+13. REST API TESTING
+--------------------
+1. Postman
+2. Swagger UI
+3. OpenAPI
+4. JUnit 5
+5. Mockito
+6. MockMvc
+7. REST Assured
+8. Integration Testing
+9. Contract Testing
+10. API Automation Testing
+
+14. REST API PERFORMANCE
+------------------------
+1. Caching
+2. Redis
+3. Database Indexing
+4. Pagination
+5. Connection Pooling
+6. Compression
+7. Async Processing
+8. Load Balancing
+9. Rate Limiting
+10. Response Optimization
+
+15. REST API INTEGRATION WITH MICROSERVICES
+-------------------------------------------
+1. API Gateway
+2. OpenFeign Client
+3. RestTemplate (Legacy)
+4. WebClient
+5. Service Discovery
+6. Load Balancing
+7. Circuit Breaker
+8. Retry
+9. Timeout
+10. Fallback
+11. Distributed Tracing
+12. Correlation ID
+13. OAuth 2.0
+14. JWT Propagation
+15. API Composition
+
+16. REST API DOCUMENTATION
+--------------------------
+1. Swagger
+2. OpenAPI Specification
+3. Swagger UI
+4. API Description
+5. Request Examples
+6. Response Examples
+7. Schema Documentation
+8. Authentication Documentation
+
+
+Important REST API interview topics
+1. What is REST and RESTful API?
+2. Difference between REST and SOAP.
+3. Difference between PUT and PATCH.
+4. Difference between POST and PUT.
+5. Difference between 401 and 403.
+6. What is idempotency?
+7. What is statelessness?
+8. What is API versioning?
+9. How does JWT authentication work?
+10. How do you implement global exception handling?
+11. How do you secure REST APIs?
+12. How do you implement pagination and sorting?
+13. What is the difference between @PathVariable and @RequestParam?
+14. What is the difference between @Controller and @RestController?
+15. How do microservices communicate using REST APIs?
+
+
+SPRING BOOT – COMPLETE TOPIC LIST
+=================================
+
+1. SPRING FRAMEWORK FUNDAMENTALS
+--------------------------------
+1. What is Spring Framework?
+2. What is Spring Boot?
+3. Spring vs Spring Boot
+4. Advantages of Spring Boot
+5. Features of Spring Boot
+6. Spring Modules
+7. Spring Architecture
+8. Inversion of Control (IoC)
+9. Dependency Injection (DI)
+10. Bean
+11. ApplicationContext
+12. BeanFactory
+13. Spring Container
+14. Auto Configuration
+15. Component Scanning
+16. Starter Dependencies
+17. Embedded Server
+18. Spring Boot Application Lifecycle
+
+2. SPRING BOOT ANNOTATIONS
+--------------------------
+1. @SpringBootApplication
+2. @Configuration
+3. @Bean
+4. @Component
+5. @Service
+6. @Repository
+7. @Controller
+8. @RestController
+9. @Autowired
+10. @Qualifier
+11. @Primary
+12. @Value
+13. @PropertySource
+14. @ComponentScan
+15. @Import
+16. @Lazy
+17. @Scope
+18. @PostConstruct
+19. @PreDestroy
+20. @Profile
+
+3. DEPENDENCY INJECTION
+-----------------------
+1. Constructor Injection
+2. Setter Injection
+3. Field Injection
+4. Constructor vs Setter Injection
+5. @Autowired
+6. @Qualifier
+7. @Primary
+8. Circular Dependency
+9. Bean Scope
+10. Singleton Scope
+11. Prototype Scope
+12. Request Scope
+13. Session Scope
+
+4. SPRING BOOT CONFIGURATION
+----------------------------
+1. application.properties
+2. application.yml
+3. Externalized Configuration
+4. @Value
+5. @ConfigurationProperties
+6. Spring Profiles
+7. @Profile
+8. Environment Variables
+9. Command Line Arguments
+10. Configuration Management
+11. Custom Configuration
+12. Configuration Priority
+
+5. SPRING BOOT REST API
+-----------------------
+1. REST Architecture
+2. RESTful Web Services
+3. @RestController
+4. @RequestMapping
+5. @GetMapping
+6. @PostMapping
+7. @PutMapping
+8. @PatchMapping
+9. @DeleteMapping
+10. @PathVariable
+11. @RequestParam
+12. @RequestBody
+13. @RequestHeader
+14. ResponseEntity
+15. HTTP Status Codes
+16. Request Validation
+17. DTO Pattern
+18. API Versioning
+19. Pagination
+20. Sorting
+21. Filtering
+22. Content Negotiation
+23. CORS
+
+6. SPRING DATA JPA
+------------------
+1. What is JPA?
+2. What is Hibernate?
+3. JPA vs Hibernate
+4. Spring Data JPA
+5. Entity
+6. @Entity
+7. @Table
+8. @Id
+9. @GeneratedValue
+10. @Column
+11. @Transient
+12. @Enumerated
+13. @Embeddable
+14. @Embedded
+15. @OneToOne
+16. @OneToMany
+17. @ManyToOne
+18. @ManyToMany
+19. @JoinColumn
+20. @JoinTable
+21. Cascade Types
+22. Fetch Types
+23. Lazy Loading
+24. Eager Loading
+25. JPQL
+26. Native SQL Query
+27. Derived Query Methods
+28. @Query
+29. @Modifying
+30. @Transactional
+31. Pagination and Sorting
+32. Specification API
+33. Entity Lifecycle
+34. First Level Cache
+35. Second Level Cache
+36. N+1 Query Problem
+37. Optimistic Locking
+38. Pessimistic Locking
+
+7. SPRING TRANSACTION MANAGEMENT
+---------------------------------
+1. Transaction Management
+2. @Transactional
+3. ACID Properties
+4. Transaction Propagation
+5. REQUIRED
+6. REQUIRES_NEW
+7. SUPPORTS
+8. NOT_SUPPORTED
+9. MANDATORY
+10. NEVER
+11. NESTED
+12. Isolation Levels
+13. READ_UNCOMMITTED
+14. READ_COMMITTED
+15. REPEATABLE_READ
+16. SERIALIZABLE
+17. Rollback
+18. Rollback Rules
+19. Dirty Read
+20. Non-Repeatable Read
+21. Phantom Read
+22. Distributed Transactions
+
+8. SPRING SECURITY
+------------------
+1. Spring Security Architecture
+2. Authentication
+3. Authorization
+4. SecurityFilterChain
+5. SecurityContext
+6. AuthenticationManager
+7. AuthenticationProvider
+8. UserDetails
+9. UserDetailsService
+10. PasswordEncoder
+11. BCryptPasswordEncoder
+12. Basic Authentication
+13. Form-Based Authentication
+14. JWT Authentication
+15. OAuth 2.0
+16. OpenID Connect
+17. Role-Based Access Control
+18. Method-Level Security
+19. @PreAuthorize
+20. @PostAuthorize
+21. CORS
+22. CSRF
+23. Custom Authentication
+24. Refresh Token
+
+9. EXCEPTION HANDLING
+---------------------
+1. Exception Handling
+2. Checked Exception
+3. Unchecked Exception
+4. Custom Exception
+5. @ExceptionHandler
+6. @ControllerAdvice
+7. @RestControllerAdvice
+8. Global Exception Handling
+9. MethodArgumentNotValidException
+10. ResourceNotFoundException
+11. Error Response DTO
+12. ResponseStatusException
+
+10. SPRING BOOT VALIDATION
+--------------------------
+1. Bean Validation
+2. Jakarta Validation
+3. @Valid
+4. @Validated
+5. @NotNull
+6. @NotBlank
+7. @NotEmpty
+8. @Size
+9. @Min
+10. @Max
+11. @Email
+12. @Pattern
+13. Custom Validation
+14. Validation Groups
+
+11. SPRING BOOT ACTUATOR
+------------------------
+1. What is Actuator?
+2. Health Endpoint
+3. Info Endpoint
+4. Metrics Endpoint
+5. Beans Endpoint
+6. Environment Endpoint
+7. Mapping Endpoint
+8. Loggers Endpoint
+9. Custom Health Indicator
+10. Custom Metrics
+11. Application Monitoring
+
+12. SPRING BOOT TESTING
+-----------------------
+1. JUnit 5
+2. Mockito
+3. @SpringBootTest
+4. @WebMvcTest
+5. @DataJpaTest
+6. @MockBean (deprecated in newer Spring Boot versions)
+7. @MockitoBean
+8. @Mock
+9. @InjectMocks
+10. @MockMvc
+11. @Test
+12. @BeforeEach
+13. @AfterEach
+14. Unit Testing
+15. Integration Testing
+16. REST Assured
+17. Testcontainers
+18. Contract Testing
+
+13. SPRING BOOT MICROSERVICES
+-----------------------------
+1. Microservices Architecture
+2. Spring Cloud
+3. Spring Cloud Gateway
+4. Eureka Server
+5. Eureka Client
+6. Service Discovery
+7. Service Registry
+8. OpenFeign
+9. RestClient
+10. WebClient
+11. Load Balancing
+12. Circuit Breaker
+13. Resilience4j
+14. Retry
+15. Timeout
+16. Fallback
+17. Bulkhead
+18. Rate Limiting
+19. Distributed Tracing
+20. Centralized Logging
+21. Config Server
+22. Config Client
+23. API Gateway
+24. Saga Pattern
+25. CQRS
+26. Event-Driven Architecture
+27. Kafka Integration
+28. RabbitMQ Integration
+29. Database per Service
+30. Transactional Outbox
+
+14. SPRING BOOT DATABASE INTEGRATION
+------------------------------------
+1. MySQL Integration
+2. PostgreSQL Integration
+3. MongoDB Integration
+4. Redis Integration
+5. JDBC
+6. JdbcTemplate
+7. Connection Pooling
+8. HikariCP
+9. Database Migration
+10. Flyway
+11. Liquibase
+12. Database Indexing
+13. Query Optimization
+
+15. SPRING BOOT CACHING
+-----------------------
+1. Spring Cache Abstraction
+2. @EnableCaching
+3. @Cacheable
+4. @CachePut
+5. @CacheEvict
+6. @Caching
+7. Redis Cache
+8. Cache Invalidation
+9. Cache TTL
+10. Cache Synchronization
+
+16. SPRING BOOT SCHEDULING
+--------------------------
+1. @EnableScheduling
+2. @Scheduled
+3. Fixed Rate
+4. Fixed Delay
+5. Cron Expression
+6. TaskScheduler
+7. Async Processing
+8. @EnableAsync
+9. @Async
+10. ThreadPoolTaskExecutor
+
+17. SPRING BOOT FILE HANDLING
+-----------------------------
+1. File Upload
+2. MultipartFile
+3. File Download
+4. File Storage
+5. Local File Storage
+6. AWS S3 Integration
+7. File Validation
+8. File Size Configuration
+
+18. SPRING BOOT MESSAGING
+-------------------------
+1. Apache Kafka
+2. Kafka Producer
+3. Kafka Consumer
+4. Kafka Topics
+5. Kafka Partitions
+6. Kafka Consumer Groups
+7. Kafka Offset
+8. Kafka Retry
+9. Dead Letter Topic
+10. RabbitMQ
+11. Exchange
+12. Queue
+13. Binding
+14. Routing Key
+15. Message Acknowledgment
+16. Event-Driven Communication
+
+19. SPRING BOOT DEPLOYMENT
+--------------------------
+1. Maven
+2. Gradle
+3. JAR Packaging
+4. WAR Packaging
+5. Embedded Tomcat
+6. Docker
+7. Dockerfile
+8. Docker Compose
+9. Kubernetes
+10. ConfigMaps
+11. Secrets
+12. Deployments
+13. Services
+14. CI/CD Pipeline
+15. Jenkins
+16. GitHub Actions
+17. Cloud Deployment
+
+20. SPRING BOOT DESIGN PATTERNS
+-------------------------------
+1. Singleton Pattern
+2. Factory Pattern
+3. Builder Pattern
+4. Strategy Pattern
+5. Observer Pattern
+6. Proxy Pattern
+7. Template Method Pattern
+8. Dependency Injection Pattern
+9. Repository Pattern
+10. DTO Pattern
+11. MVC Pattern
+12. Adapter Pattern
+13. Decorator Pattern
+14. Circuit Breaker Pattern
+15. Saga Pattern
+16. CQRS Pattern
+17. Outbox Pattern
+18. API Gateway Pattern
+
+21. SPRING BOOT PERFORMANCE OPTIMIZATION
+-----------------------------------------
+1. JVM Optimization
+2. Thread Pool Optimization
+3. Connection Pool Optimization
+4. Database Query Optimization
+5. Lazy Loading
+6. Caching
+7. Pagination
+8. Asynchronous Processing
+9. API Response Optimization
+10. Memory Management
+11. Garbage Collection
+12. Profiling
+13. Load Testing
+14. Connection Management
+
+22. SPRING BOOT LOGGING AND MONITORING
+--------------------------------------
+1. SLF4J
+2. Logback
+3. Log4j2
+4. Logging Levels
+5. Centralized Logging
+6. ELK Stack
+7. Prometheus
+8. Grafana
+9. Micrometer
+10. Zipkin
+11. OpenTelemetry
+12. Distributed Tracing
+13. Correlation ID
+14. MDC Logging
+
+23. IMPORTANT SPRING BOOT PROJECTS
+----------------------------------
+1. Employee Management CRUD API
+2. Student Management System
+3. Product Management API
+4. User Authentication API
+5. JWT Security Project
+6. E-commerce Application
+7. Banking Application
+8. Order Management System
+9. Payment Gateway Integration
+10. Inventory Management System
+11. Spring Boot Microservices Project
+12. Kafka Event-Driven Project
+13. API Gateway + Eureka Project
+14. Spring Boot + Redis Project
+15. Spring Boot + Docker + Kubernetes Project
+
+
+Most important topics for interviews
+Must prepare
+1. Spring Boot Auto Configuration
+2. Dependency Injection and IoC
+3. Bean Lifecycle and Bean Scopes
+4. Constructor vs Field Injection
+5. Spring Boot REST API
+6. Spring Data JPA and Hibernate
+7. Lazy vs Eager Loading
+8. N+1 Query Problem
+9. Transaction Management
+10. Spring Security and JWT
+11. Global Exception Handling
+12. Microservices with Spring Cloud
+13. Kafka Integration
+14. Resilience4j
+15. Unit Testing with JUnit and Mockito
+
+
+Recommended learning order
+Phase	Topics
+1	Core Spring and IoC
+2	Spring Boot fundamentals
+3	REST API and CRUD
+4	JPA, Hibernate and MySQL
+5	Exception Handling and Validation
+6	Spring Security and JWT
+7	JUnit and Mockito
+8	Kafka and Redis
+9	Microservices and Spring Cloud
+10	Docker, Kubernetes and CI/CD
+
+
+24. SPRING CORE INTERNALS
+-------------------------
+1. Bean Definition
+2. Bean Definition Registry
+3. BeanPostProcessor
+4. BeanFactoryPostProcessor
+5. FactoryBean
+6. InitializingBean
+7. DisposableBean
+8. ApplicationContextAware
+9. BeanNameAware
+10. ApplicationEventPublisher
+11. ApplicationListener
+12. Custom Application Events
+13. ApplicationContext Events
+14. ContextRefreshedEvent
+15. ContextStartedEvent
+16. ContextStoppedEvent
+17. ContextClosedEvent
+18. Environment Abstraction
+19. Resource Abstraction
+20. MessageSource
+21. ApplicationContext Hierarchy
+22. Circular Dependency Resolution
+
+25. SPRING BOOT AUTO-CONFIGURATION INTERNALS
+--------------------------------------------
+1. Auto Configuration Mechanism
+2. @EnableAutoConfiguration
+3. @SpringBootConfiguration
+4. @Conditional
+5. @ConditionalOnClass
+6. @ConditionalOnMissingClass
+7. @ConditionalOnBean
+8. @ConditionalOnMissingBean
+9. @ConditionalOnProperty
+10. @ConditionalOnResource
+11. @ConditionalOnWebApplication
+12. @ConditionalOnExpression
+13. AutoConfiguration.imports
+14. Custom Auto Configuration
+15. Auto Configuration Exclusions
+16. Auto Configuration Report
+17. Spring Boot Starters
+18. Custom Starter Development
+19. Failure Analysis
+20. Application Startup Events
+
+26. SPRING MVC INTERNALS
+------------------------
+1. DispatcherServlet
+2. HandlerMapping
+3. HandlerAdapter
+4. HandlerInterceptor
+5. HandlerExceptionResolver
+6. ViewResolver
+7. HttpMessageConverter
+8. RequestMappingHandlerMapping
+9. RequestMappingHandlerAdapter
+10. ModelAndView
+11. Model
+12. ModelMap
+13. Servlet Filter
+14. Filter vs Interceptor
+15. Interceptor vs AOP
+16. Request Lifecycle
+17. Response Lifecycle
+18. Content Negotiation
+19. Jackson ObjectMapper
+20. Custom HTTP Message Converter
+
+27. SPRING AOP
+--------------
+1. Aspect-Oriented Programming
+2. Aspect
+3. Advice
+4. Join Point
+5. Pointcut
+6. Weaving
+7. @Aspect
+8. @Before
+9. @After
+10. @AfterReturning
+11. @AfterThrowing
+12. @Around
+13. ProceedingJoinPoint
+14. Proxy-Based AOP
+15. JDK Dynamic Proxy
+16. CGLIB Proxy
+17. AOP vs OOP
+18. Cross-Cutting Concerns
+19. Logging Using AOP
+20. Performance Monitoring Using AOP
+21. Security Using AOP
+22. Transaction Management Using AOP
+
+28. SPRING JDBC ADVANCED
+------------------------
+1. JdbcTemplate
+2. NamedParameterJdbcTemplate
+3. SimpleJdbcCall
+4. SimpleJdbcInsert
+5. RowMapper
+6. ResultSetExtractor
+7. RowCallbackHandler
+8. PreparedStatement
+9. Batch Processing
+10. BatchUpdate
+11. Stored Procedures
+12. CallableStatement
+13. JDBC Transaction Management
+14. Connection Pooling
+15. HikariCP Configuration
+16. JDBC Exception Translation
+17. Database Metadata
+18. JDBC Performance Optimization
+
+29. HIBERNATE ADVANCED
+---------------------
+1. Hibernate Architecture
+2. Persistence Context
+3. EntityManager
+4. Session
+5. SessionFactory
+6. Entity Lifecycle States
+7. Transient State
+8. Persistent State
+9. Detached State
+10. Removed State
+11. Dirty Checking
+12. Flush
+13. Clear
+14. Merge
+15. Persist
+16. Save vs Persist
+17. Update vs Merge
+18. First Level Cache
+19. Second Level Cache
+20. Query Cache
+21. N+1 Select Problem
+22. Fetch Join
+23. Entity Graph
+24. Batch Fetching
+25. @BatchSize
+26. @Fetch
+27. @Version
+28. Optimistic Locking
+29. Pessimistic Locking
+30. Hibernate Statistics
+31. Hibernate Dialect
+32. Hibernate Performance Tuning
+
+30. SPRING DATA JPA ADVANCED
+----------------------------
+1. JpaRepository
+2. CrudRepository
+3. PagingAndSortingRepository
+4. JpaSpecificationExecutor
+5. Query Derivation
+6. JPQL
+7. Native Queries
+8. Named Queries
+9. Criteria API
+10. Specification API
+11. Projection
+12. Interface Projection
+13. DTO Projection
+14. Dynamic Projection
+15. Entity Graph
+16. @EntityGraph
+17. Auditing
+18. @CreatedDate
+19. @LastModifiedDate
+20. @CreatedBy
+21. @LastModifiedBy
+22. @EnableJpaAuditing
+23. Custom Repository
+24. Repository Fragment
+25. Bulk Update
+26. Bulk Delete
+27. Query Hints
+28. Stored Procedures
+29. Composite Primary Keys
+30. @EmbeddedId
+31. @IdClass
+
+31. TRANSACTION MANAGEMENT ADVANCED
+-----------------------------------
+1. PlatformTransactionManager
+2. TransactionTemplate
+3. TransactionSynchronizationManager
+4. Transaction Propagation
+5. Transaction Isolation
+6. Read-Only Transactions
+7. Rollback Rules
+8. Rollback for Checked Exceptions
+9. No Rollback Rules
+10. Programmatic Transactions
+11. Declarative Transactions
+12. Transaction Proxy
+13. Self-Invocation Problem
+14. Transaction Boundary
+15. Nested Transactions
+16. Distributed Transactions
+17. Two-Phase Commit
+18. Saga Transactions
+19. Transactional Outbox
+20. Transaction Consistency
+
+32. SPRING SECURITY ADVANCED
+----------------------------
+1. Spring Security Filter Chain
+2. DelegatingFilterProxy
+3. FilterChainProxy
+4. SecurityContextHolder
+5. SecurityContext
+6. AuthenticationManager
+7. ProviderManager
+8. AuthenticationProvider
+9. DaoAuthenticationProvider
+10. UserDetailsService
+11. UserDetails
+12. GrantedAuthority
+13. AuthenticationEntryPoint
+14. AccessDeniedHandler
+15. OncePerRequestFilter
+16. SecurityFilterChain
+17. PasswordEncoder
+18. BCrypt
+19. JWT Token Generation
+20. JWT Token Validation
+21. JWT Expiration
+22. Refresh Token Rotation
+23. Token Revocation
+24. OAuth2 Resource Server
+25. OAuth2 Client
+26. OpenID Connect
+27. Method Security
+28. @PreAuthorize
+29. @PostAuthorize
+30. @Secured
+31. @RolesAllowed
+32. Custom Authorization
+33. CORS Configuration
+34. CSRF Protection
+35. Security Testing
+36. Security Headers
+
+33. SPRING WEBFLUX AND REACTIVE PROGRAMMING
+------------------------------------------
+1. Reactive Programming
+2. Spring WebFlux
+3. Spring MVC vs WebFlux
+4. Reactive Streams
+5. Publisher
+6. Subscriber
+7. Subscription
+8. Processor
+9. Mono
+10. Flux
+11. Reactive Operators
+12. map()
+13. flatMap()
+14. filter()
+15. zip()
+16. merge()
+17. concat()
+18. switchIfEmpty()
+19. onErrorResume()
+20. onErrorReturn()
+21. Backpressure
+22. Schedulers
+23. subscribeOn()
+24. publishOn()
+25. Non-Blocking I/O
+26. Reactive MongoDB
+27. Reactive Redis
+28. WebClient
+29. R2DBC
+30. StepVerifier
+
+34. SPRING CLOUD ADVANCED
+------------------------
+1. Spring Cloud Architecture
+2. Spring Cloud Gateway
+3. Eureka Server
+4. Eureka Client
+5. Service Discovery
+6. Client-Side Load Balancing
+7. Spring Cloud LoadBalancer
+8. OpenFeign
+9. Spring Cloud Config
+10. Config Server
+11. Config Client
+12. Centralized Configuration
+13. Config Refresh
+14. Spring Cloud Bus
+15. Spring Cloud Circuit Breaker
+16. Resilience4j
+17. Retry
+18. Circuit Breaker
+19. Bulkhead
+20. Rate Limiter
+21. Time Limiter
+22. Fallback
+23. Distributed Tracing
+24. Micrometer Tracing
+25. OpenTelemetry
+26. Zipkin
+27. Gateway Filters
+28. Gateway Predicates
+29. Gateway Routing
+30. Gateway Authentication
+31. Service Mesh
+32. Kubernetes Service Discovery
+
+35. APACHE KAFKA ADVANCED
+------------------------
+1. Kafka Architecture
+2. Kafka Broker
+3. Kafka Cluster
+4. Producer
+5. Consumer
+6. Topic
+7. Partition
+8. Offset
+9. Consumer Group
+10. Replication Factor
+11. Leader and Follower
+12. Producer Acknowledgment
+13. acks=0
+14. acks=1
+15. acks=all
+16. Idempotent Producer
+17. Kafka Transactions
+18. Exactly-Once Semantics
+19. At-Least-Once Delivery
+20. At-Most-Once Delivery
+21. Consumer Rebalancing
+22. Partition Assignment
+23. Manual Offset Commit
+24. Auto Offset Commit
+25. Retry Topic
+26. Dead Letter Topic
+27. Schema Registry
+28. Avro
+29. Protobuf
+30. Kafka Streams
+31. Kafka Connect
+32. Kafka Security
+33. SASL
+34. SSL
+35. Kafka Monitoring
+
+36. REDIS ADVANCED
+------------------
+1. Redis Architecture
+2. Redis Data Types
+3. String
+4. List
+5. Set
+6. Sorted Set
+7. Hash
+8. HyperLogLog
+9. Redis Pub/Sub
+10. Redis Streams
+11. Redis Transactions
+12. Redis Persistence
+13. RDB
+14. AOF
+15. Redis Replication
+16. Redis Sentinel
+17. Redis Cluster
+18. Cache-Aside Pattern
+19. Read-Through Cache
+20. Write-Through Cache
+21. Write-Behind Cache
+22. Cache Eviction
+23. TTL
+24. Cache Invalidation
+25. Distributed Lock
+26. Redisson
+27. Redis Lua Scripting
+28. Redis Monitoring
+
+37. API DESIGN AND INTEGRATION ADVANCED
+---------------------------------------
+1. REST API Design
+2. REST API Versioning
+3. API Compatibility
+4. Backward Compatibility
+5. API Deprecation
+6. OpenAPI Specification
+7. Swagger
+8. API Contract
+9. Consumer-Driven Contract Testing
+10. Pact Testing
+11. Idempotency
+12. Idempotency Key
+13. Pagination
+14. Cursor Pagination
+15. Rate Limiting
+16. Throttling
+17. API Gateway
+18. Request Validation
+19. Response Standardization
+20. API Error Handling
+21. Webhooks
+22. HATEOAS
+23. GraphQL
+24. gRPC
+25. REST vs GraphQL vs gRPC
+
+38. PRODUCTION READINESS
+------------------------
+1. Graceful Shutdown
+2. Liveness Probe
+3. Readiness Probe
+4. Startup Probe
+5. Health Checks
+6. Application Monitoring
+7. JVM Monitoring
+8. Memory Monitoring
+9. Thread Monitoring
+10. Heap Dump
+11. Thread Dump
+12. Garbage Collection Logs
+13. Connection Pool Monitoring
+14. Database Monitoring
+15. API Latency
+16. Throughput
+17. Error Rate
+18. SLA
+19. SLI
+20. SLO
+21. Alerting
+22. Log Aggregation
+23. Distributed Tracing
+24. Production Debugging
+25. Incident Management
+26. Graceful Degradation
+27. Disaster Recovery
+28. Backup and Restore
+
+39. JAVA PERFORMANCE FOR SPRING BOOT
+------------------------------------
+1. JVM Architecture
+2. Heap Memory
+3. Stack Memory
+4. Metaspace
+5. Garbage Collection
+6. G1 Garbage Collector
+7. ZGC
+8. Thread Management
+9. ExecutorService
+10. CompletableFuture
+11. ForkJoinPool
+12. Virtual Threads
+13. Java Memory Model
+14. Synchronization
+15. Volatile
+16. Locks
+17. Deadlock
+18. Race Condition
+19. Thread Safety
+20. Concurrent Collections
+21. JFR
+22. VisualVM
+23. JProfiler
+24. Async Profiler
+
+40. CLOUD AND DEVOPS
+--------------------
+1. Docker
+2. Dockerfile
+3. Docker Compose
+4. Container Networking
+5. Docker Volumes
+6. Kubernetes
+7. Pod
+8. Deployment
+9. Service
+10. Ingress
+11. ConfigMap
+12. Secret
+13. Horizontal Pod Autoscaler
+14. Helm
+15. Jenkins
+16. GitHub Actions
+17. GitLab CI/CD
+18. Maven
+19. Gradle
+20. SonarQube
+21. Nexus
+22. Artifactory
+23. AWS EC2
+24. AWS ECS
+25. AWS EKS
+26. AWS RDS
+27. AWS S3
+28. AWS SQS
+29. AWS SNS
+30. AWS CloudWatch
+
+41. ADVANCED TESTING
+--------------------
+1. Unit Testing
+2. Integration Testing
+3. Component Testing
+4. Contract Testing
+5. End-to-End Testing
+6. JUnit 5
+7. Mockito
+8. MockMvc
+9. WebTestClient
+10. REST Assured
+11. Testcontainers
+12. WireMock
+13. Pact
+14. Spring Cloud Contract
+15. @DynamicPropertySource
+16. @TestConfiguration
+17. Test Profiles
+18. Database Integration Testing
+19. Kafka Integration Testing
+20. Performance Testing
+21. JMeter
+22. Gatling
+23. k6
+
+42. ADVANCED ARCHITECTURE
+-------------------------
+1. Clean Architecture
+2. Hexagonal Architecture
+3. Onion Architecture
+4. Layered Architecture
+5. Domain-Driven Design
+6. Bounded Context
+7. Ubiquitous Language
+8. Aggregate
+9. Aggregate Root
+10. Entity
+11. Value Object
+12. Domain Events
+13. Domain Services
+14. Application Services
+15. Repository Pattern
+16. Unit of Work
+17. CQRS
+18. Event Sourcing
+19. Saga Pattern
+20. Transactional Outbox
+21. Anti-Corruption Layer
+22. Strangler Fig Pattern
+23. Event-Driven Architecture
+24. Modular Monolith
+25. Microkernel Architecture
+26. Twelve-Factor App
+
+43. SPRING BOOT NEWER FEATURES
+------------------------------
+1. Spring Boot 3.x
+2. Spring Framework 6
+3. Java 17+ Baseline
+4. Jakarta EE Migration
+5. javax to jakarta Migration
+6. Native Image Support
+7. GraalVM
+8. Ahead-of-Time Processing
+9. Virtual Threads Support
+10. ProblemDetail
+11. Observability
+12. Micrometer Observation
+13. Structured Logging
+14. Docker Compose Support
+15. Testcontainers Integration
+16. Spring Boot 4.x Features
+17. Spring Framework 7 Features
+
+
+Additional real-time project scenarios
+These are useful for understanding how the topics work together in enterprise applications.
+
+
+44. REAL-TIME PROJECT SCENARIOS
+-------------------------------
+
+1. E-COMMERCE APPLICATION
+   - User Service
+   - Product Service
+   - Cart Service
+   - Order Service
+   - Payment Service
+   - Inventory Service
+   - Shipping Service
+   - Notification Service
+   - Kafka Integration
+   - Redis Caching
+   - Saga Pattern
+
+2. BANKING APPLICATION
+   - Customer Management
+   - Account Management
+   - Fund Transfer
+   - Transaction History
+   - Balance Management
+   - JWT Security
+   - Transaction Management
+   - Idempotency
+   - Audit Logging
+   - Distributed Transactions
+
+3. PAYMENT GATEWAY
+   - Payment Initiation
+   - Payment Authorization
+   - Payment Processing
+   - Payment Callback
+   - Webhook
+   - Retry Mechanism
+   - Idempotency Key
+   - Refund Management
+   - Reconciliation
+   - Event-Driven Architecture
+
+4. EMPLOYEE MANAGEMENT
+   - Employee CRUD
+   - Department Management
+   - Role Management
+   - Pagination
+   - Sorting
+   - Filtering
+   - Validation
+   - Exception Handling
+   - MySQL Integration
+   - JWT Authentication
+
+5. NOTIFICATION SYSTEM
+   - Email Notification
+   - SMS Notification
+   - Push Notification
+   - Kafka Consumer
+   - RabbitMQ
+   - Retry Mechanism
+   - Dead Letter Queue
+   - Async Processing
+   - Template Management
+   - Notification Tracking
+
+6. ORDER MANAGEMENT SYSTEM
+   - Order Creation
+   - Order Validation
+   - Inventory Reservation
+   - Payment Processing
+   - Order Confirmation
+   - Order Cancellation
+   - Saga Pattern
+   - Kafka Events
+   - Distributed Tracing
+   - Transactional Outbox
+   
+   
+   45. SPRING BOOT STARTUP AND SHUTDOWN
+------------------------------------
+1. SpringApplication
+2. SpringApplicationBuilder
+3. ApplicationRunner
+4. CommandLineRunner
+5. ApplicationReadyEvent
+6. ApplicationStartedEvent
+7. ApplicationFailedEvent
+8. ApplicationPreparedEvent
+9. ApplicationStartingEvent
+10. ApplicationEnvironmentPreparedEvent
+11. ApplicationContextInitializer
+12. ApplicationListener
+13. Application Events
+14. Startup Performance
+15. Lazy Initialization
+16. Graceful Shutdown
+17. Shutdown Hooks
+18. ExitCodeGenerator
+19. Custom Startup Banner
+20. Application Startup Diagnostics
+
+46. SPRING BOOT CONFIGURATION ADVANCED
+--------------------------------------
+1. Property Sources
+2. PropertySource Precedence
+3. Environment Abstraction
+4. ConfigurableEnvironment
+5. Property Resolver
+6. @ConfigurationPropertiesScan
+7. Configuration Metadata
+8. Configuration Validation
+9. @ConstructorBinding (version-dependent)
+10. Custom Property Editor
+11. Type Conversion
+12. EnvironmentPostProcessor
+13. ApplicationContextInitializer
+14. Custom Environment Variables
+15. Profile Groups
+16. Profile Activation
+17. Config Import
+18. Optional Config Import
+19. Secret Externalization
+20. Dynamic Configuration Refresh
+
+47. SPRING BOOT API ADVANCED
+----------------------------
+1. REST API Contract
+2. API First Development
+3. API Versioning Strategies
+4. URI Versioning
+5. Header Versioning
+6. Media Type Versioning
+7. Backward Compatibility
+8. Forward Compatibility
+9. API Deprecation
+10. API Sunset Policy
+11. Idempotency Key
+12. Request Deduplication
+13. ETag
+14. If-None-Match
+15. If-Match
+16. Conditional Requests
+17. HTTP Caching
+18. Cache-Control
+19. Content Negotiation
+20. HATEOAS
+21. Hypermedia
+22. RFC 7807 / Problem Details
+23. Request Correlation
+24. API Throttling
+25. API Quotas
+
+48. SPRING BOOT FILTERS AND INTERCEPTORS
+----------------------------------------
+1. Servlet Filter
+2. FilterChain
+3. Filter Registration
+4. OncePerRequestFilter
+5. GenericFilterBean
+6. HandlerInterceptor
+7. preHandle()
+8. postHandle()
+9. afterCompletion()
+10. Filter vs Interceptor
+11. Interceptor vs AOP
+12. Request Logging Filter
+13. Authentication Filter
+14. Authorization Filter
+15. Correlation ID Filter
+16. MDC Integration
+17. Request and Response Wrappers
+18. ContentCachingRequestWrapper
+19. ContentCachingResponseWrapper
+20. Filter Ordering
+
+49. SPRING BOOT MULTI-TENANCY
+-----------------------------
+1. Multi-Tenant Architecture
+2. Database per Tenant
+3. Schema per Tenant
+4. Shared Database Multi-Tenancy
+5. Tenant Identification
+6. Tenant Context
+7. ThreadLocal Tenant Context
+8. Tenant Interceptor
+9. Tenant Resolver
+10. Hibernate Multi-Tenancy
+11. Multi-Tenant DataSource
+12. Tenant-Level Security
+13. Tenant-Level Configuration
+14. Tenant-Level Caching
+15. Tenant Data Isolation
+16. Tenant Migration
+17. Tenant Provisioning
+18. Tenant Monitoring
+
+50. SPRING BOOT MULTI-DATABASE
+------------------------------
+1. Multiple DataSources
+2. Primary DataSource
+3. Secondary DataSource
+4. Multiple EntityManagerFactory
+5. Multiple TransactionManager
+6. Multiple Repository Packages
+7. Database Routing
+8. AbstractRoutingDataSource
+9. Read Replica
+10. Read/Write Splitting
+11. Database Failover
+12. Database Sharding
+13. Database Partitioning
+14. Cross-Database Transactions
+15. Multi-Database Configuration
+
+51. SPRING BOOT DATABASE MIGRATION
+----------------------------------
+1. Flyway
+2. Liquibase
+3. Database Versioning
+4. Schema Migration
+5. Migration Scripts
+6. Versioned Migration
+7. Repeatable Migration
+8. Rollback Strategy
+9. Migration Validation
+10. Migration Baseline
+11. Migration Locking
+12. Zero-Downtime Migration
+13. Backward-Compatible Schema Changes
+14. Database Migration in CI/CD
+
+52. SPRING BOOT SCHEDULING ADVANCED
+-----------------------------------
+1. TaskScheduler
+2. ThreadPoolTaskScheduler
+3. Cron Expressions
+4. Fixed Rate
+5. Fixed Delay
+6. Initial Delay
+7. Dynamic Scheduling
+8. SchedulingConfigurer
+9. ScheduledTaskRegistrar
+10. Distributed Scheduling
+11. ShedLock
+12. Quartz Scheduler
+13. JobStore
+14. JobDetail
+15. Trigger
+16. SimpleTrigger
+17. CronTrigger
+18. Job Execution History
+19. Job Retry
+20. Job Recovery
+
+53. SPRING BOOT ASYNC PROCESSING
+--------------------------------
+1. @EnableAsync
+2. @Async
+3. AsyncConfigurer
+4. TaskExecutor
+5. ThreadPoolTaskExecutor
+6. Future
+7. CompletableFuture
+8. AsyncResult
+9. ListenableFuture (legacy)
+10. Exception Handling in Async
+11. AsyncUncaughtExceptionHandler
+12. Custom Thread Pool
+13. Thread Pool Sizing
+14. Queue Capacity
+15. Rejection Policy
+16. Context Propagation
+17. MDC Propagation
+18. Async REST Processing
+19. Virtual Threads
+20. Structured Concurrency
+
+54. SPRING BOOT FILE AND CLOUD STORAGE
+--------------------------------------
+1. MultipartFile
+2. Multipart Upload
+3. Streaming File Download
+4. File Validation
+5. File Size Restrictions
+6. File Storage Abstraction
+7. Local Storage
+8. AWS S3
+9. Azure Blob Storage
+10. Google Cloud Storage
+11. Pre-Signed URL
+12. Object Storage
+13. File Metadata
+14. File Encryption
+15. File Virus Scanning
+16. Large File Streaming
+17. File Lifecycle Management
+18. Cloud Storage Security
+
+55. SPRING BOOT SEARCH TECHNOLOGIES
+-----------------------------------
+1. Elasticsearch
+2. OpenSearch
+3. Spring Data Elasticsearch
+4. Full-Text Search
+5. Fuzzy Search
+6. Inverted Index
+7. Search Analyzer
+8. Tokenization
+9. Relevance Scoring
+10. Search Aggregation
+11. Autocomplete
+12. Search Suggestions
+13. Pagination in Search
+14. Index Management
+15. Reindexing
+16. Search Performance Optimization
+
+56. SPRING BOOT GRAPHQL
+----------------------
+1. GraphQL Fundamentals
+2. Schema Definition Language
+3. Query
+4. Mutation
+5. Subscription
+6. Resolver
+7. DataFetcher
+8. GraphQL Schema
+9. GraphQL Controller
+10. GraphQL Java
+11. Spring for GraphQL
+12. DataLoader
+13. N+1 Query Problem
+14. GraphQL Validation
+15. GraphQL Security
+16. GraphQL Pagination
+17. REST vs GraphQL
+
+57. SPRING BOOT gRPC
+--------------------
+1. gRPC Fundamentals
+2. Protocol Buffers
+3. .proto Files
+4. Service Definition
+5. Unary RPC
+6. Server Streaming
+7. Client Streaming
+8. Bidirectional Streaming
+9. gRPC Client
+10. gRPC Server
+11. Stub
+12. Channel
+13. Interceptors
+14. Deadlines
+15. Metadata
+16. Error Handling
+17. TLS Security
+18. REST vs gRPC
+
+58. DISTRIBUTED SYSTEMS FUNDAMENTALS
+------------------------------------
+1. Distributed System Architecture
+2. CAP Theorem
+3. PACELC Theorem
+4. Consistency
+5. Availability
+6. Partition Tolerance
+7. Strong Consistency
+8. Eventual Consistency
+9. Causal Consistency
+10. Distributed Locking
+11. Leader Election
+12. Consensus Algorithms
+13. Raft Algorithm
+14. Quorum
+15. Replication
+16. Sharding
+17. Data Partitioning
+18. Clock Synchronization
+19. Network Partition
+20. Split Brain Problem
+21. Backpressure
+22. Fault Tolerance
+23. Graceful Degradation
+24. Load Shedding
+25. Retry Storm
+26. Thundering Herd Problem
+
+59. MICROSERVICES COMMUNICATION ADVANCED
+----------------------------------------
+1. Synchronous Communication
+2. Asynchronous Communication
+3. REST Communication
+4. gRPC Communication
+5. Kafka Communication
+6. RabbitMQ Communication
+7. Event-Driven Communication
+8. Request-Reply Messaging
+9. Publish-Subscribe
+10. Point-to-Point Messaging
+11. Message Ordering
+12. Message Deduplication
+13. Idempotent Consumer
+14. Dead Letter Queue
+15. Poison Message Handling
+16. Message Retry
+17. Exponential Backoff
+18. Jitter
+19. Message TTL
+20. Event Schema Evolution
+21. Schema Registry
+22. Consumer-Driven Contracts
+23. Distributed Transactions
+24. Eventual Consistency
+25. Event Replay
+
+60. MICROSERVICES SECURITY ADVANCED
+-----------------------------------
+1. Zero Trust Architecture
+2. OAuth 2.0 Authorization Server
+3. OAuth 2.0 Resource Server
+4. OpenID Connect
+5. JWT Access Token
+6. Refresh Token
+7. Token Introspection
+8. Token Revocation
+9. Token Exchange
+10. Client Credentials Flow
+11. Authorization Code Flow
+12. PKCE
+13. Service-to-Service Authentication
+14. Mutual TLS
+15. Certificate Management
+16. Secret Rotation
+17. Vault Integration
+18. HashiCorp Vault
+19. AWS Secrets Manager
+20. Keycloak
+21. Role-Based Access Control
+22. Attribute-Based Access Control
+23. Fine-Grained Authorization
+24. API Security Auditing
+25. OWASP API Security Top 10
+
+61. MICROSERVICES DATA PATTERNS ADVANCED
+---------------------------------------
+1. Database per Service
+2. Saga
+3. Choreography
+4. Orchestration
+5. CQRS 
+6. Event Sourcing
+7. Transactional Outbox
+8. Transactional Inbox
+9. Change Data Capture
+10. Debezium
+11. Eventual Consistency
+12. API Composition
+13. Materialized View
+14. Database Sharding
+15. Database Replication
+16. Read/Write Separation
+17. Data Ownership
+18. Data Synchronization
+19. Data Reconciliation
+20. Distributed Lock
+21. Idempotent Processing
+22. Duplicate Event Handling
+23. Event Replay
+24. Schema Evolution
+25. Compensation Transaction
+
+62. OBSERVABILITY ADVANCED
+--------------------------
+1. Observability Fundamentals
+2. Logs
+3. Metrics
+4. Traces
+5. OpenTelemetry
+6. Micrometer
+7. Micrometer Observation
+8. Distributed Tracing
+9. Trace Context Propagation
+10. Trace ID
+11. Span ID
+12. Baggage
+13. Sampling
+14. Head-Based Sampling
+15. Tail-Based Sampling
+16. Prometheus
+17. Grafana
+18. Loki
+19. Tempo
+20. Jaeger
+21. Zipkin
+22. ELK Stack
+23. OpenSearch
+24. Structured Logging
+25. Log Correlation
+26. RED Metrics
+27. USE Metrics
+28. Golden Signals
+29. Alert Management
+30. SLI and SLO
+
+63. MICROSERVICES TESTING ADVANCED
+----------------------------------
+1. Unit Testing
+2. Integration Testing
+3. Component Testing
+4. Contract Testing
+5. Consumer-Driven Contract Testing
+6. Spring Cloud Contract
+7. Pact
+8. End-to-End Testing
+9. Chaos Testing
+10. Fault Injection
+11. Resilience Testing
+12. Load Testing
+13. Stress Testing
+14. Spike Testing
+15. Soak Testing
+16. JMeter
+17. Gatling
+18. k6
+19. WireMock
+20. Testcontainers
+21. Embedded Kafka
+22. Database Integration Testing
+23. Security Testing
+24. Performance Benchmarking
+
+64. SOFTWARE ARCHITECTURE AND SYSTEM DESIGN
+-------------------------------------------
+1. Monolithic Architecture
+2. Modular Monolith
+3. Microservices Architecture
+4. SOA
+5. Layered Architecture
+6. Hexagonal Architecture
+7. Clean Architecture
+8. Onion Architecture
+9. Event-Driven Architecture
+10. Serverless Architecture
+11. Domain-Driven Design
+12. Bounded Context
+13. Context Mapping
+14. Aggregate Design
+15. Domain Events
+16. API Gateway
+17. Backend for Frontend
+18. Strangler Fig
+19. Anti-Corruption Layer
+20. Bulkhead
+21. Circuit Breaker
+22. Retry
+23. Timeout
+24. Rate Limiter
+25. Saga
+26. CQRS
+27. Event Sourcing
+28. Transactional Outbox
+29. Service Mesh
+30. Sidecar
+
+
+66. ENTERPRISE INTEGRATION
+--------------------------
+1. Enterprise Service Bus
+2. Message Broker
+3. Apache Camel
+4. Spring Integration
+5. Spring Cloud Stream
+6. Enterprise Integration Patterns
+7. Message Router
+8. Message Filter
+9. Message Translator
+10. Content-Based Router
+11. Dead Letter Channel
+12. Message Aggregator
+13. Message Splitter
+14. Message Enricher
+15. Claim Check Pattern
+16. Scatter-Gather Pattern
+17. Correlation Identifier
+18. Idempotent Receiver
+19. Resequencer
+20. Routing Slip
+
+67. PLATFORM ENGINEERING
+------------------------
+1. Internal Developer Platform
+2. Developer Portal
+3. Platform as a Product
+4. Infrastructure as Code
+5. Terraform
+6. Ansible
+7. Helm
+8. Kubernetes Operators
+9. GitOps
+10. Argo CD
+11. Flux CD
+12. Service Catalog
+13. Service Templates
+14. Golden Path
+15. Developer Experience
+16. Policy as Code
+17. OPA
+18. Backstage
+19. Platform Observability
+20. Self-Service Infrastructure
+
+
+
+10 real-world system design problems to practice
+1. Design an e-commerce application.
+2. Design a banking fund-transfer system.
+3. Design a payment gateway.
+4. Design an order management system.
+5. Design a notification service.
+6. Design a URL shortener.
+7. Design a food delivery application.
+8. Design an employee management platform.
+9. Design a ticket booking system.
+10. Design a real-time inventory management system.
+
+
+1. CORE JAVA CODING
+1. Implement immutable class in Java
+2. Implement Singleton design pattern (thread-safe)
+3. Implement Singleton using enum
+4. Override equals() and hashCode()
+5. Implement custom equals() and hashCode() for Employee
+6. Implement deep copy and shallow copy
+7. Implement custom exception handling
+8. Create a thread-safe utility class
+9. Implement object cloning
+10. Implement custom annotation
+11. Implement custom functional interface
+12. Implement method overloading and overriding examples
+13. Demonstrate fail-fast and fail-safe iterators
+14. Implement serialization and deserialization
+15. Implement Comparable and Comparator
+16. Implement a class that is immutable and thread-safe
+17. Find memory leaks in a Java program
+18. Implement try-with-resources
+19. Implement custom AutoCloseable resource
+20. Explain and demonstrate String immutability
+
+
+4. JAVA 8 STREAM API
+1. Find second highest number using streams
+2. Find duplicate elements using streams
+3. Find unique elements using streams
+4. Find character frequency using streams
+5. Find word frequency using streams
+6. Find first non-repeated character using streams
+7. Find first repeated character using streams
+8. Find maximum and minimum number
+9. Find top 3 highest numbers
+10. Sort a list in ascending and descending order
+11. Convert List to Map
+12. Convert Map to List
+13. Flatten List<List<Integer>>
+14. Group employees by department
+15. Find highest-paid employee in each department
+16. Find second highest salary in each department
+17. Find average salary by department
+18. Find employees earning more than average salary
+19. Find top 3 employees by salary in each department
+20. Partition employees based on salary
+21. Find duplicate employee IDs
+22. Find department-wise employee count
+23. Find youngest employee in each department
+24. Sort employees by department and salary
+25. Handle duplicate keys while using Collectors.toMap()
+26. Use groupingBy() with mapping()
+27. Use groupingBy() with counting()
+28. Use flatMap() on nested collections
+29. Implement custom Collector
+30. Compare parallelStream() and stream()
+
+5. COLLECTIONS
+1. Implement LRU Cache using LinkedHashMap
+2. Implement custom HashMap
+3. Implement custom HashSet
+4. Implement a custom ArrayList
+5. Sort HashMap by values
+6. Sort employees using Comparator
+7. Find duplicates using HashMap
+8. Find frequency using HashMap
+9. Find first non-repeated character using LinkedHashMap
+10. Implement stack using queues
+11. Implement queue using stacks
+12. Find top K frequent elements using PriorityQueue
+13. Implement a priority-based task scheduler
+14. Remove elements safely while iterating
+15. Demonstrate ConcurrentModificationException
+16. Compare HashMap and ConcurrentHashMap through code
+17. Implement a thread-safe Map
+18. Implement custom sorting with multiple fields
+19. Find common elements across multiple lists
+20. Design a cache using Map and LinkedHashMap
+
+6. MULTITHREADING AND CONCURRENCY
+1. Print even and odd numbers using two threads
+2. Print numbers sequentially using three threads
+3. Implement producer-consumer problem
+4. Implement producer-consumer using BlockingQueue
+5. Implement thread-safe Singleton
+6. Implement deadlock and resolve it
+7. Demonstrate race condition and fix it
+8. Implement thread-safe counter
+9. Implement custom thread pool
+10. Implement a task scheduler
+11. Use ExecutorService to execute multiple tasks
+12. Use Callable and Future
+13. Implement CompletableFuture with multiple API calls
+14. Combine multiple CompletableFuture tasks
+15. Handle CompletableFuture exceptions
+16. Implement CountDownLatch example
+17. Implement CyclicBarrier example
+18. Implement Semaphore example
+19. Implement ReadWriteLock example
+20. Implement ReentrantLock example
+21. Implement wait(), notify() and notifyAll()
+22. Implement a bounded blocking queue
+23. Implement rate limiter using Semaphore
+24. Implement parallel processing of large data
+25. Implement thread-safe inventory management
+26. Implement graceful thread pool shutdown
+27. Handle task timeout and cancellation
+28. Demonstrate volatile vs synchronized
+29. Implement double-checked locking
+30. Implement concurrent file processing
+
+7. JAVA 17 / 21 FEATURES
+1. Create DTO using Java Records
+2. Implement sealed classes
+3. Use pattern matching with instanceof
+4. Use switch expressions
+5. Implement text blocks
+6. Use Optional effectively
+7. Use Stream API enhancements
+8. Implement virtual threads
+9. Compare platform threads and virtual threads
+10. Implement structured concurrency concepts
+11. Use CompletableFuture with virtual threads
+12. Implement record-based API response
+13. Use modern switch pattern matching
+14. Implement immutable data models
+
+
+9. SPRING BOOT CODING
+1. Create CRUD REST API using Spring Boot
+2. Implement global exception handling
+3. Create custom validation annotation
+4. Implement request and response DTOs
+5. Implement pagination and sorting
+6. Implement dynamic filtering using Specifications
+7. Implement JPA relationships
+8. Implement one-to-one mapping
+9. Implement one-to-many mapping
+10. Implement many-to-many mapping
+11. Implement custom repository query
+12. Implement native SQL query
+13. Implement auditing using JPA
+14. Implement optimistic locking
+15. Implement pessimistic locking
+16. Implement transaction management
+17. Demonstrate @Transactional propagation
+18. Demonstrate transaction isolation levels
+19. Implement custom filters
+20. Implement interceptor
+21. Implement JWT authentication
+22. Implement role-based authorization
+23. Implement method-level security
+24. Implement caching using Spring Cache
+25. Implement Redis caching
+26. Implement scheduled jobs
+27. Implement asynchronous methods
+28. Implement file upload and download
+29. Implement API versioning
+30. Write unit and integration tests
+
+10. MICROSERVICES CODING
+1. Create two Spring Boot microservices
+2. Implement service-to-service REST communication
+3. Implement communication using WebClient
+4. Implement OpenFeign client
+5. Implement service discovery
+6. Implement API Gateway
+7. Implement centralized configuration
+8. Implement circuit breaker using Resilience4j
+9. Implement retry mechanism
+10. Implement timeout handling
+11. Implement rate limiting
+12. Implement distributed tracing
+13. Implement correlation ID propagation
+14. Implement centralized logging
+15. Implement Kafka producer and consumer
+16. Implement Kafka consumer retry
+17. Implement dead-letter topic
+18. Implement idempotent API
+19. Implement distributed caching
+20. Implement distributed locking
+21. Implement Saga pattern
+22. Implement Outbox pattern
+23. Implement asynchronous communication
+24. Implement service health checks
+25. Implement graceful shutdown
+
+11. REAL-TIME SCENARIO-BASED CODING
+1. Design employee management system
+2. Design an e-commerce order management system
+3. Design shopping cart functionality
+4. Design payment processing workflow
+5. Design banking transaction system
+6. Design ticket booking system
+7. Design inventory management system
+8. Design URL shortener
+9. Design notification service
+10. Design rate limiter
+11. Design distributed cache
+12. Design LRU cache
+13. Design job scheduler
+14. Design file processing system
+15. Design log aggregation service
+16. Design API request throttling
+17. Design concurrent order processing
+18. Prevent duplicate payment processing
+19. Handle concurrent booking requests
+20. Implement order cancellation and refund
+21. Implement retry and failure recovery
+22. Implement bulk data processing
+23. Implement Excel/CSV import and export
+24. Implement audit logging
+25. Implement secure file upload
+
+12. SQL + JAVA CODING
+1. Find second highest salary
+2. Find Nth highest salary
+3. Find duplicate records
+4. Find employees with maximum salary by department
+5. Find department-wise employee count
+6. Find employees earning above average salary
+7. Find employees without a department
+8. Find duplicate email addresses
+9. Find top 3 salaries in each department
+10. Find consecutive records
+11. Write JOIN queries for multiple tables
+12. Implement pagination with Spring Data JPA
+13. Optimize N+1 query problem
+14. Implement batch insert
+15. Implement batch update
+16. Implement JDBC transaction management
+17. Implement stored procedure integration
+18. Implement dynamic search query
+19. Implement native query with projection
+20. Implement database locking
+
+13. TESTING CODING
+1. Write JUnit 5 test cases
+2. Write Mockito unit tests
+3. Mock repository dependencies
+4. Test REST APIs using MockMvc
+5. Test REST APIs using WebTestClient
+6. Write integration tests
+7. Test exception scenarios
+8. Test @Transactional behavior
+9. Test Kafka producer and consumer
+10. Test asynchronous methods
+11. Write parameterized tests
+12. Use ArgumentCaptor
+13. Test Spring Security endpoints
+14. Test Redis integration
+15. Write Testcontainers tests
+
+
+1. Find second highest salary using Java 8 Streams
+2. Group employees by department
+3. Find highest salary in each department
+4. Find duplicate characters in a string
+5. Find first non-repeated character
+6. Find longest substring without repeating characters
+7. Find second largest element without sorting
+8. Find missing number in an array
+9. Find pair with a given sum
+10. Implement LRU Cache
+11. Implement immutable class
+12. Implement thread-safe Singleton
+13. Print even and odd numbers using two threads
+14. Implement producer-consumer problem
+15. Resolve deadlock in Java
+16. Implement CompletableFuture for parallel API calls
+17. Implement custom exception handling in Spring Boot
+18. Implement JWT authentication
+19. Implement pagination and sorting
+20. Explain and implement @Transactional
+21. Resolve N+1 query problem
+22. Implement circuit breaker
+23. Implement Kafka retry and dead-letter topic
+24. Implement idempotent REST API
+25. Design concurrent ticket booking system
+
+
+ARRAYS AND HASHMAP
+1. Two Sum
+2. Three Sum
+3. Four Sum
+4. Product of Array Except Self
+5. Maximum Subarray
+6. Maximum Product Subarray
+7. Best Time to Buy and Sell Stock
+8. Contains Duplicate
+9. Longest Consecutive Sequence
+10. Subarray Sum Equals K
+11. Top K Frequent Elements
+12. Find the Duplicate Number
+13. First Missing Positive
+14. Merge Intervals
+15. Insert Interval
+16. Sort Colors
+17. Rotate Array
+18. Trapping Rain Water
+19. Sliding Window Maximum
+20. Majority Element
+
+STRINGS
+21. Longest Substring Without Repeating Characters
+22. Longest Repeating Character Replacement
+23. Minimum Window Substring
+24. Group Anagrams
+25. Valid Anagram
+26. Valid Palindrome
+27. Longest Palindromic Substring
+28. Encode and Decode Strings
+29. String to Integer (atoi)
+30. Find All Anagrams in a String
+
+LINKED LIST
+31. Reverse Linked List
+32. Linked List Cycle
+33. Merge Two Sorted Lists
+34. Remove Nth Node From End
+35. Add Two Numbers
+36. Reorder List
+37. Copy List with Random Pointer
+38. Merge K Sorted Lists
+39. Find Intersection of Two Linked Lists
+40. Reverse Nodes in K-Group
+
+STACK AND QUEUE
+41. Valid Parentheses
+42. Min Stack
+43. Daily Temperatures
+44. Next Greater Element
+45. Largest Rectangle in Histogram
+46. Evaluate Reverse Polish Notation
+47. Implement Queue Using Stacks
+48. Implement Stack Using Queues
+
+BINARY TREE AND BST
+49. Maximum Depth of Binary Tree
+50. Invert Binary Tree
+51. Diameter of Binary Tree
+52. Binary Tree Level Order Traversal
+53. Validate Binary Search Tree
+54. Lowest Common Ancestor
+55. Kth Smallest Element in BST
+56. Construct Binary Tree
+57. Serialize and Deserialize Binary Tree
+58. Binary Tree Maximum Path Sum
+
+
+
+DYNAMIC PROGRAMMING
+65. Climbing Stairs
+66. House Robber
+67. Coin Change
+68. Longest Increasing Subsequence
+69. Longest Common Subsequence
+70. Word Break
+71. Unique Paths
+72. Partition Equal Subset Sum
+73. Edit Distance
+74. 0/1 Knapsack
+
+GRAPH
+75. Number of Islands
+76. Clone Graph
+77. Course Schedule
+78. Rotting Oranges
+79. Pacific Atlantic Water Flow
+80. Network Delay Time
+
+
+3. Core Java – interview-level questions
+
+1. How does HashMap work internally?
+2. What happens when two keys have the same hashCode?
+3. How does ConcurrentHashMap work internally?
+4. HashMap vs Hashtable vs ConcurrentHashMap
+5. ArrayList vs LinkedList
+6. HashSet vs TreeSet vs LinkedHashSet
+7. How does HashSet work internally?
+8. Why should equals() and hashCode() be overridden together?
+9. What happens when HashMap capacity increases?
+10. How does Java garbage collection work?
+11. Explain JVM memory structure.
+12. Heap vs Stack memory
+13. Young generation vs Old generation
+14. What are different garbage collectors?
+15. How do you troubleshoot memory leaks?
+16. What is the Java Memory Model?
+17. volatile vs synchronized
+18. synchronized vs ReentrantLock
+19. What is deadlock and how do you prevent it?
+20. What is a race condition?
+21. Callable vs Runnable
+22. Future vs CompletableFuture
+23. ExecutorService vs ForkJoinPool
+24. How does ThreadPoolExecutor work?
+25. What are virtual threads?
+26. How does class loading work?
+27. What is reflection?
+28. What are immutable objects?
+29. How do you create a thread-safe Singleton?
+30. What are strong, weak and soft references?
+
+
+4. Spring Boot and microservices
+
+1. How does Spring Boot auto-configuration work?
+Spring Boot auto-configuration automatically configures Spring beans 
+based on the dependencies available in the classpath and application configuration.
+
+How it works internally:
+1. @SpringBootApplication includes @EnableAutoConfiguration.
+2. @EnableAutoConfiguration imports AutoConfigurationImportSelector.
+3. Spring Boot identifies applicable auto-configuration classes.
+4. Conditional annotations determine whether configuration should be applied.
+5. Required beans are automatically created.
+Important annotations:
+- @ConditionalOnClass: Activates configuration if a class exists.
+- @ConditionalOnMissingBean: Creates a bean only if one doesn't already exist.
+- @ConditionalOnProperty: Activates configuration based on a property.
+- @ConditionalOnBean: Activates configuration if another bean exists.
+Example:
+
+If Spring Boot finds Spring MVC on the classpath, it can configure DispatcherServlet and other web infrastructure automatically.
+
+If we define our own bean, auto-configuration can back off when @ConditionalOnMissingBean is used.
+
+Interview point: Auto-configuration is not magic; it is based on conditional bean registration.
+
+
+2. How does dependency injection work internally?
+Dependency Injection (DI) is a design pattern in which Spring creates objects and injects their dependencies instead of developers creating dependent objects manually.
+
+How it works internally:
+1. Spring scans classes using component scanning.
+2. It identifies classes annotated with @Component, @Service, @Repository, and @Controller.
+3. Spring creates BeanDefinitions for these classes.
+4. BeanFactory creates bean instances.
+5. Dependencies are resolved by type, qualifier, or bean name.
+6. Spring injects dependencies through constructors, setters, or fields.
+Example:
+@Service
+public class PaymentService {
+
+    private final PaymentRepository repository;
+
+    public PaymentService(PaymentRepository repository) {
+        this.repository = repository;
+    }
+}
+
+
+Spring automatically creates PaymentRepository and injects it into PaymentService.
+
+Types of dependency injection:
+- Constructor injection – recommended.
+- Setter injection – useful for optional dependencies.
+- Field injection – possible but generally discouraged.
+Interview point: Constructor injection improves testability, immutability, and makes mandatory dependencies explicit.
+
+
+3. BeanFactory vs ApplicationContext
+Both are Spring IoC containers responsible for managing beans.
+Feature	BeanFactory	ApplicationContext
+Purpose	Basic IoC container	Advanced IoC container
+Bean creation	Generally lazy	Eager singleton initialization by default
+Event handling	Not directly supported	Supported
+Internationalization	Not supported directly	Supported
+AOP integration	Basic support	Easier integration
+Enterprise features	Limited	Extensive
+Example:
+ApplicationContext context =
+    new AnnotationConfigApplicationContext(AppConfig.class);
+
+PaymentService service =
+    context.getBean(PaymentService.class);
+
+
+Interview point: ApplicationContext extends BeanFactory and provides additional enterprise features. Spring Boot applications generally use ApplicationContext.
+
+
+4. Bean scopes in Spring
+Bean scope defines how many instances of a bean Spring creates and how long they live.
+
+There are six commonly discussed scopes:
+Scope	Description
+Singleton -> One instance per Spring IoC container
+Prototype -> New instance every time requested
+Request -> 	One instance per HTTP request
+Session -> 	One instance per HTTP session
+Application -> 	One instance per ServletContext
+WebSocket -> 	One instance per WebSocket session
+
+Example:
+@Component
+@Scope("prototype")
+public class PaymentService {
+}
+
+
+Every request to the container for this bean returns a new instance.
+
+Important:
+- Singleton is the default scope.
+- Singleton beans should generally be stateless and thread-safe.
+- Spring does not manage the complete destruction lifecycle of prototype beans after handing them to the client.
+
+
+5. How does Spring manage bean lifecycle?
+Spring manages beans from creation until destruction.
+
+Bean lifecycle steps:
+1. Bean instantiation
+
+2. Dependency injection
+
+3. Aware callbacks
+
+4. BeanPostProcessor – before initialization
+
+5. Initialization callbacks
+
+6. BeanPostProcessor – after initialization
+
+7. Bean ready to use
+
+8. Destruction callbacks
+
+
+Important lifecycle annotations:
+@PostConstruct
+public void init() {
+    System.out.println("Bean initialized");
+}
+
+@PreDestroy
+public void destroy() {
+    System.out.println("Bean destroyed");
+}
+
+
+Other lifecycle mechanisms include InitializingBean, DisposableBean, and custom init/destroy methods.
+
+
+6. What is the Spring BeanPostProcessor?
+BeanPostProcessor is an extension point that allows us to modify or wrap Spring beans before and after initialization.
+
+It has two important methods:
+public interface BeanPostProcessor {
+
+    Object postProcessBeforeInitialization(
+        Object bean, String beanName);
+
+    Object postProcessAfterInitialization(
+        Object bean, String beanName);
+}
+
+
+Real-world usage:
+- Creating proxy objects.
+- Applying custom bean processing.
+- Supporting annotations.
+- Implementing AOP-related functionality.
+Example: Spring uses bean post-processing infrastructure to create proxies for features such as transactional behavior.
+
+Interview point: BeanPostProcessor works at the individual bean level, whereas BeanFactoryPostProcessor modifies bean definitions before regular bean instantiation.
+
+
+7. How does @Transactional work internally?
+
+7. How does @Transactional work internally?
+@Transactional provides declarative transaction management.
+
+Spring generally implements it using AOP proxies.
+
+Internal working:
+1. Spring detects @Transactional.
+2. Transaction infrastructure identifies the transaction attributes.
+3. A proxy is created around the target bean.
+4. A method call goes through the proxy.
+5. The transaction interceptor starts or joins a transaction.
+6. The actual business method executes.
+7. Spring commits or rolls back the transaction.
+Example:
+@Service
+public class PaymentService {
+
+    @Transactional
+    public void transferMoney() {
+        debitAccount();
+        creditAccount();
+    }
+}
+
+
+If an unchecked exception occurs, Spring rolls back the transaction by default.
+
+Important defaults:
+- Propagation: REQUIRED.
+- Isolation: Database default.
+- Rollback: RuntimeException and Error.
+- Checked exceptions do not trigger rollback by default.
+For checked exceptions:
+@Transactional(rollbackFor = Exception.class)
+public void processPayment() throws Exception {
+    // Business logic
+}
+
+
+8. Why does @Transactional fail during self-invocation?
+This happens because Spring's default transaction management uses proxies.
+
+When one method calls another method within the same class, the call does not go through the Spring proxy.
+
+Example:
+@Service
+public class PaymentService {
+
+    public void processPayment() {
+        savePayment();
+    }
+
+    @Transactional
+    public void savePayment() {
+        // Database operation
+    }
+}
+
+
+Here, savePayment() is called directly using this, so the transactional proxy is bypassed.
+
+Solutions:
+1. Move the transactional method to another Spring-managed service.
+2. Inject a separate bean and call its transactional method.
+3. Use AspectJ transaction weaving where appropriate.
+Interview point: Spring proxy-based AOP intercepts external calls through the proxy, not ordinary internal method calls.
+
+
+9. Transaction propagation types
+1. REQUIRED — Join existing transaction or create a new one
+Default propagation
+Story:
+
+You go to a restaurant with your friend.
+
+Your friend has already opened a bill. You order food and add your items to the same bill.
+
+You don't create a separate bill.
+
+Similarly, in Spring:
+- If a transaction already exists, join it.
+- If no transaction exists, create a new transaction.
+
+Problem solved: We want multiple service methods to participate in one transaction so that their database operations succeed or fail together.
+
+2. REQUIRES_NEW — Always create a new transaction
+Story:
+
+Imagine you are buying a product online.
+
+The order process has started.
+
+Now suppose you want to maintain an audit record saying:
+
+"Customer attempted to place an order."
+
+Even if the order fails, you still want this audit record saved permanently.
+
+If the audit record uses the same transaction as the order, it will also be rolled back when the order fails.
+
+How do we solve this?
+
+Use REQUIRES_NEW.
+
+It suspends the existing transaction and creates a completely separate transaction.
+
+@Service
+public class OrderService {
+
+    @Autowired
+    private AuditService auditService;
+
+    @Transactional
+    public void placeOrder() {
+
+        saveOrder();
+
+        auditService.saveAudit();
+
+        throw new RuntimeException("Order failed");
+    }
+}
+
+@Service
+public class AuditService {
+
+    @Transactional(
+        propagation = Propagation.REQUIRES_NEW
+    )
+    public void saveAudit() {
+        // Save audit record
+    }
+}
+
+3. SUPPORTS — Use existing transaction if available
+Story:
+
+Imagine you are checking your order history.
+
+If a transaction is already running, your operation can participate in it.
+
+If no transaction exists, you don't need to create one.
+
+You simply execute the operation.
+
+Example:
+@Transactional(propagation = Propagation.SUPPORTS)
+public void getOrderDetails() {
+    // Read order details
+}
+
+
+Behavior:
+Situation	What happens?
+Existing transaction	Joins it
+No transaction	Executes without one
+Problem solved: Useful when a method can work either inside or outside a transaction, such as certain read operations.
+
+4. NOT_SUPPORTED — Execute without a transaction
+Story:
+
+Imagine a customer is placing an order.
+
+While the order transaction is running, you need to generate a report.
+
+The report doesn't need a database transaction.
+
+You don't want it to participate in the order transaction.
+
+So Spring suspends the existing transaction and executes the report without a transaction.
+
+Example:
+@Transactional(propagation = Propagation.NOT_SUPPORTED)
+public void generateReport() {
+    // Execute without transaction
+}
+
+
+Flow:
+Existing transaction T1
+Suspend T1
+Generate report without transaction
+Resume T1
+
+Problem solved: Some operations should execute independently of the current transaction and without creating a new transaction.
+
+5. MANDATORY — An existing transaction must be present
+Story:
+
+Imagine your payment processing method is very important.
+
+You have a business rule:
+
+"Payment processing must always happen inside an existing transaction."
+
+If someone calls the payment method without starting a transaction, the application should reject the call.
+
+Example:
+@Transactional(propagation = Propagation.MANDATORY)
+public void processPayment() {
+    // Payment processing
+}
+
+
+Behavior:
+Situation	What happens?
+Existing transaction	Joins it
+No transaction	Throws IllegalTransactionStateException
+Problem solved: Prevents important operations from accidentally executing outside a transaction.
+
+
+6. NEVER — Transaction must not exist
+Story:
+
+Imagine you have a method that generates a report.
+
+Your requirement is:
+
+"This report must never execute inside a database transaction."
+
+If someone calls it while a transaction is already running, you want Spring to throw an exception.
+
+Example:
+@Transactional(propagation = Propagation.NEVER)
+public void generateReport() {
+    // Must not run inside transaction
+}
+
+
+Behavior:
+Situation	What happens?
+Existing transaction	Throws exception
+No transaction	Executes without transaction
+Problem solved: Ensures that certain operations never run inside an active transaction.
+
+7. NESTED — Create a nested transaction
+Story:
+
+Imagine you are placing an order with three items.
+- Item 1 saved successfully.
+- Item 2 saved successfully.
+- Item 3 fails.
+Your requirement:
+
+"If item 3 fails, roll back item 3's changes, but don't necessarily roll back items 1 and 2."
+
+This is where NESTED can help.
+
+It uses a nested transaction, typically implemented using a database savepoint.
+
+Example:
+@Service
+public class OrderService {
+
+    @Transactional
+    public void placeOrder() {
+
+        saveItem1();
+
+        try {
+            itemService.saveItem2();
+        } catch (Exception e) {
+            // Handle nested failure
+        }
+
+        saveItem3();
+    }
+}
+
+@Service
+public class ItemService {
+
+    @Transactional(
+        propagation = Propagation.NESTED
+    )
+    public void saveItem2() {
+        // Save item 2
+    }
+}
+
+
+Flow:
+Main Transaction T1 starts
+Save item 1
+Create Savepoint S1
+
+Execute nested transaction
+
+Item 2 fails
+
+Roll back to savepoint S1
+
+Main transaction continues
+
+Save item 3
+
+Main transaction commits
+
+Problem solved: Allows part of a transaction to roll back to a savepoint while allowing the outer transaction to continue.
+
+Important: NESTED support depends on the transaction manager and underlying resource. It is commonly supported with JDBC savepoints. It is not the same as REQUIRES_NEW.
+
+
+10. Transaction isolation levels
+10. What are transaction isolation levels?
+Isolation controls how much one transaction can see the changes made by another concurrent transaction.
+Isolation	Dirty Read	Non-repeatable Read	Phantom Read
+READ_UNCOMMITTED	Possible	Possible	Possible
+READ_COMMITTED	Prevented	Possible	Possible
+REPEATABLE_READ	Prevented	Prevented	Possible
+SERIALIZABLE	Prevented	Prevented	Prevented
+Important anomalies:
+- Dirty read: Reading uncommitted data.
+- Non-repeatable read: Reading the same row twice and getting different values.
+- Phantom read: Repeating a query and getting additional or missing rows.
+Example:
+@Transactional(
+    isolation = Isolation.SERIALIZABLE
+)
+public void transferMoney() {
+    // Transaction logic
+}
+
+
+Interview point: Isolation behavior can vary between database implementations. For example, PostgreSQL's REPEATABLE_READ uses snapshot isolation and prevents phantom reads in ordinary transactions.
+
+
+11. How does Spring Security work?
+Ans: Spring Security provides authentication and authorization.
+It works primarily through a chain of servlet filters.
+
+Spring Security provides authentication and authorization.
+
+It works primarily through a chain of servlet filters.
+
+Internal flow:
+HTTP Request
+DelegatingFilterProxy
+SecurityFilterChain
+Authentication Filter
+AuthenticationManager
+AuthenticationProvider
+SecurityContextHolder
+Authorization and Controller
+
+Important components:
+- AuthenticationManager: Coordinates authentication.
+- AuthenticationProvider: Performs actual authentication.
+- UserDetailsService: Loads user information.
+- PasswordEncoder: Encodes and verifies passwords.
+- SecurityContextHolder: Stores the current security context.
+Example:
+@PreAuthorize("hasRole('ADMIN')")
+@GetMapping("/admin")
+public String admin() {
+    return "Welcome Admin";
+}
+
+
+12. How does JWT authentication work?
+JWT stands for JSON Web Token. It is commonly used for stateless authentication.
+
+JWT structure:
+
+A JWT contains three parts:
+
+Header.Payload.Signature
+
+Authentication flow:
+1. User sends username and password.
+2. Backend validates credentials.
+3. Backend generates a signed JWT.
+4. Client stores the token securely.
+5. Client sends the token with subsequent requests.
+6. Backend validates the signature and claims.
+7. Backend identifies the user and authorizes the request.
+Example request:
+GET /api/orders
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+
+
+JWT example:
+String token = Jwts.builder()
+    .subject(username)
+    .claim("role", "USER")
+    .issuedAt(new Date())
+    .expiration(expirationDate)
+    .signWith(secretKey)
+    .compact();
+
+
+Important security points:
+- JWT is signed, not necessarily encrypted.
+- Never store passwords or sensitive information in its payload.
+- Use HTTPS.
+- Validate expiration and signature.
+- Use short-lived access tokens.
+- Use refresh-token rotation where appropriate
+
+
+13. Filter vs Interceptor vs AOP
+These are three different mechanisms used to intercept application execution.
+Feature	Filter	Interceptor	AOP
+Level	Servlet level	Spring MVC level	Spring method level
+Execution	Before servlet processing	Before/after controller handling	Around method execution
+Access to HTTP request	Yes	Yes	Not directly by default
+Use cases	Authentication, CORS	Logging, request validation	Transactions, auditing
+Scope	Servlet requests	MVC handler requests	Spring-managed method calls
+Execution flow:
+HTTP Request
+    |
+Servlet Filter
+    |
+DispatcherServlet
+    |
+HandlerInterceptor
+    |
+Controller
+    |
+Service
+    |
+AOP Proxy
+    |
+Business Method
+
+
+When to use what?
+- Filter: JWT validation, CORS.
+- Interceptor: Request logging, controller-level validation.
+- AOP: Transaction management, performance monitoring, auditing.
+14. How does Spring Data JPA work?
+Spring Data JPA simplifies database operations by reducing boilerplate repository code.
+
+Internal working:
+1. We define a repository interface.
+2. Spring Data scans the repository.
+3. It creates a runtime proxy implementation.
+4. Repository methods are translated into JPA operations.
+5. Hibernate acts as the JPA provider.
+6. Hibernate generates SQL.
+7. JDBC executes SQL against the database.
+Example:
+@Repository
+public interface UserRepository
+        extends JpaRepository<User, Long> {
+
+    Optional<User> findByEmail(String email);
+
+    List<User> findByStatus(String status);
+}
+
+
+We don't need to implement these methods manually.
+
+Important concepts:
+- EntityManager
+- Persistence Context
+- Entity lifecycle
+- Dirty checking
+- First-level cache
+- JPQL
+- Hibernate
+Interview point: Spring Data JPA is an abstraction over JPA. Hibernate is a common JPA implementation.
+
+
+15. What is the N+1 query problem?
+The N+1 problem occurs when one query retrieves parent records and additional queries retrieve related records individually.
+
+Example:
+
+Suppose we retrieve 100 customers and then access their orders.
+
+Hibernate might execute:
+SELECT * FROM customer;
+
+
+Then:
+SELECT * FROM orders WHERE customer_id = 1;
+SELECT * FROM orders WHERE customer_id = 2;
+SELECT * FROM orders WHERE customer_id = 3;
+
+
+For 100 customers, this can result in 101 SQL queries.
+
+Solutions:
+1. Use JOIN FETCH.
+2. Use EntityGraph.
+3. Use batch fetching.
+4. Use DTO projections.
+5. Optimize repository queries.
+Example:
+@Query("""
+    SELECT DISTINCT c
+    FROM Customer c
+    LEFT JOIN FETCH c.orders
+""")
+List<Customer> findCustomersWithOrders();
+
+
+Interview point: Lazy loading is not automatically a problem. The problem occurs when related data is fetched inefficiently.
+
+
+16. Lazy loading vs eager loading
+16. Lazy loading vs Eager loading
+Lazy Loading	Eager Loading
+Loads data when accessed	Loads data immediately
+Better when relationships are not always needed	Useful when relationships are always required
+Can cause N+1 queries	Can load unnecessary data
+May cause LazyInitializationException	May increase memory and query cost
+Example:
+@OneToMany(fetch = FetchType.LAZY)
+private List<Order> orders;
+
+
+@ManyToOne(fetch = FetchType.EAGER)
+private Customer customer;
+
+
+Interview point: JPA defaults:
+- @OneToMany – LAZY.
+- @ManyToMany – LAZY.
+- @ManyToOne – EAGER.
+- @OneToOne – EAGER.
+Prefer explicitly fetching required relationships through queries or projections rather than making every association eager.
+
+
+17. Optimistic locking vs pessimistic locking
+17. Optimistic locking vs pessimistic locking
+Both approaches prevent concurrent transactions from causing inconsistent updates.
+Optimistic Locking	Pessimistic Locking
+Assumes conflicts are rare	Assumes conflicts may occur
+Uses version checking	Uses database locks
+Doesn't lock rows during normal reads	Can lock rows during reads
+Better for low-contention systems	Useful for high-contention scenarios
+Optimistic locking example:
+@Entity
+public class Account {
+
+    @Id
+    private Long id;
+
+    private BigDecimal balance;
+
+    @Version
+    private Long version;
+}
+
+
+If two transactions update the same row, the transaction with the outdated version fails.
+
+Pessimistic locking example:
+@Lock(LockModeType.PESSIMISTIC_WRITE)
+@Query("SELECT a FROM Account a WHERE a.id = :id")
+Optional<Account> findByIdForUpdate(Long id);
+
+
+The database locks the selected row for writing.
+
+Interview point: Optimistic locking is generally preferred when conflicts are uncommon. Pessimistic locking is useful when conflicts are frequent and coordination is necessary.
+
+
+18. How do you handle distributed transactions?
+
+18. How do you handle distributed transactions?
+A distributed transaction involves multiple services or databases participating in one business operation.
+
+For example:
+- Order Service creates an order.
+- Payment Service processes payment.
+- Inventory Service reserves stock.
+- Notification Service sends confirmation.
+Traditional database transactions cannot atomically cover independent databases.
+
+Common approaches:
+1. Saga pattern.
+2. Outbox pattern.
+3. Event-driven architecture.
+4. Two-phase commit (2PC), where supported.
+Example:
+
+If payment succeeds but inventory reservation fails, the system should initiate a compensating transaction to refund the payment.
+
+Interview point: In microservices, eventual consistency and compensating transactions are commonly preferred over global distributed locks.
+
+
+19. How do you implement circuit breakers?
+Circuit breakers prevent repeated calls to an unhealthy downstream service.
+
+For example, if Payment Service is unavailable, Order Service should avoid continuously calling it.
+
+Three states:
+CLOSED
+Requests allowed
+
+Normal operation.
+
+
+OPEN
+Requests blocked
+
+Fast failure.
+
+
+HALF-OPEN
+Test requests
+
+Checks recovery.
+
+
+
+Using Resilience4j:
+@CircuitBreaker(
+    name = "paymentService",
+    fallbackMethod = "paymentFallback"
+)
+public PaymentResponse processPayment() {
+    return paymentClient.process();
+}
+
+public PaymentResponse paymentFallback(
+        Exception exception) {
+
+    return new PaymentResponse(
+        "PAYMENT_SERVICE_UNAVAILABLE"
+    );
+}
+
+
+Interview point: Circuit breakers prevent cascading failures and protect system resources.
+
+20. How do you handle retries and timeouts?
+
+20. How do you handle retries and timeouts?
+Retries handle temporary failures, while timeouts prevent requests from waiting indefinitely.
+
+Retry example:
+@Retry(
+    name = "paymentService",
+    fallbackMethod = "paymentFallback"
+)
+public PaymentResponse processPayment() {
+    return paymentClient.process();
+}
+
+
+Best practices:
+1. Configure connection and read timeouts.
+2. Use exponential backoff.
+3. Add random jitter to avoid synchronized retries.
+4. Retry only transient failures.
+5. Avoid unlimited retries.
+6. Use circuit breakers.
+7. Ensure operations are idempotent before retrying.
+Example retry sequence:
+First attempt: Immediately
+Second attempt: After 1 second
+Third attempt: After 2 seconds
+Fourth attempt: After 4 seconds
+
+
+Important: Don't retry every HTTP error. For example, a validation error (400) generally should not be retried.
+
+
+21. How does API Gateway work?
+API Gateway acts as a single entry point for multiple microservices.
+
+Architecture:
+Client Applications
+
+API Gateway
+
+Routing · Authentication · Rate Limiting · Logging
+
+Order
+
+Service
+
+
+Payment
+
+Service
+
+
+Inventory
+
+Service
+
+
+
+
+Responsibilities:
+- Request routing.
+- Authentication and authorization.
+- Rate limiting.
+- SSL termination.
+- Request/response transformation.
+- Logging and monitoring.
+- Load balancing.
+Popular technologies:
+- Spring Cloud Gateway.
+- Kong.
+- AWS API Gateway.
+- NGINX.
+
+
+
+
+
+22. How does service discovery work?
+Service discovery allows microservices to find each other dynamically without hardcoding IP addresses.
+
+Example:
+
+Suppose Payment Service has multiple instances:
+payment-service
+    |
+    |--- Instance 1: 10.0.0.1
+    |--- Instance 2: 10.0.0.2
+    |--- Instance 3: 10.0.0.3
+
+
+Order Service calls the logical service name instead of maintaining instance IP addresses.
+
+Types:
+1. Client-side discovery.
+2. Server-side discovery.
+Popular tools:
+- Netflix Eureka.
+- Consul.
+- Kubernetes Service Discovery.
+- AWS Cloud Map.
+Eureka example:
+@EnableEurekaServer
+@SpringBootApplication
+public class DiscoveryApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(
+            DiscoveryApplication.class, args
+        );
+    }
+}
+
+
+A service can register itself using:
+spring:
+  application:
+    name: payment-service
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+	  
+	  
+23. How do you handle inter-service communication?
+There are two major communication approaches.
+Synchronous	Asynchronous
+REST API	Kafka
+OpenFeign	RabbitMQ
+gRPC	Message queues
+Immediate response	Event-driven processing
+Services are more tightly coupled	Services are more loosely coupled
+Synchronous example:
+
+Order Service directly calls Payment Service using OpenFeign.
+@FeignClient(name = "payment-service")
+public interface PaymentClient {
+
+    @PostMapping("/payments")
+    PaymentResponse processPayment(
+        @RequestBody PaymentRequest request
+    );
+}
+
+
+Asynchronous example:
+
+Order Service publishes an OrderCreated event to Kafka.
+
+Payment Service consumes the event and processes payment.
+
+Interview point: Use synchronous communication when an immediate response is required and asynchronous communication for decoupled workflows and background processing.
+
+
+24. How do you implement idempotency?
+Idempotency means executing the same operation multiple times produces the same business result as executing it once.
+
+It is especially important in payment systems.
+
+Example:
+
+A customer clicks the payment button twice due to a network timeout.
+
+Without idempotency, the customer might be charged twice.
+
+Solution:
+1. Client generates an idempotency key.
+2. Client sends it with the request.
+3. Backend checks whether the key already exists.
+4. If it exists, return the previous result.
+5. Otherwise, process the request and store the result.
+Example:
+POST /payments
+Idempotency-Key: payment-12345
+
+
+Database table:
+CREATE TABLE idempotency_records (
+    id BIGINT PRIMARY KEY,
+    idempotency_key VARCHAR(255) UNIQUE,
+    response JSON,
+    status VARCHAR(50)
+);
+
+
+Important: Use a unique database constraint and atomic processing to prevent concurrent duplicate requests from both executing.
+
+
+25. How do you maintain data consistency 
+across microservices?
+
+Each microservice generally owns its own database.
+
+This means a single business operation may update multiple databases.
+
+Common approaches:
+1. Saga pattern.
+2. Event-driven architecture.
+3. Transactional Outbox.
+4. Idempotent consumers.
+5. Retry mechanisms.
+6. Reconciliation jobs.
+Example:
+
+An order workflow:
+Order Created
+      |
+      v
+Payment Processed
+      |
+      v
+Inventory Reserved
+      |
+      v
+Order Confirmed
+
+
+If inventory reservation fails:
+Inventory Failed
+      |
+      v
+Payment Refund
+      |
+      v
+Order Cancelled
+
+
+Interview point: Eventual consistency is acceptable in many microservice workflows, provided the system has reliable recovery and reconciliation mechanisms.
+
+
+26. Saga pattern vs 2PC
+Both approaches coordinate operations across multiple services.
+Saga Pattern	Two-Phase Commit
+Uses local transactions	Uses coordinated distributed transactions
+Uses compensating transactions	Uses prepare and commit phases
+Supports eventual consistency	Provides atomic commit when participants support the protocol
+More loosely coupled	Requires coordination
+Common in microservices	Less common in independently deployed microservices
+Saga example:
+Create Order
+    |
+    v
+Process Payment
+    |
+    v
+Reserve Inventory
+    |
+    v
+Confirm Order
+
+
+If inventory fails:
+Refund Payment
+    |
+    v
+Cancel Order
+
+
+2PC phases:
+1. Prepare phase: Coordinator asks all participants to prepare.
+2. Commit phase: Coordinator instructs all participants to commit or abort.
+Interview point: Saga is generally more suitable for long-running business processes across independent microservices.
+
+
+27. Outbox pattern
+
+28. How does Kafka consumer group work?
+
+The Outbox Pattern solves the dual-write problem.
+
+Problem:
+
+Suppose Order Service needs to:
+1. Save an order in the database.
+2. Publish an event to Kafka.
+If the database transaction succeeds but Kafka publishing fails, the database and messaging system become inconsistent.
+
+Solution:
+
+Save the business data and event in the same database transaction.
+
+Architecture:
+Order Service
+
+Single Database Transaction
+
+Orders Table + Outbox Table
+
+Outbox Publisher / CDC
+
+Kafka Topic
+
+Downstream Consumers
+
+
+Example:
+BEGIN;
+
+INSERT INTO orders(id, status)
+VALUES (101, 'CREATED');
+
+INSERT INTO outbox(id, event_type, payload)
+VALUES (1, 'ORDER_CREATED', '{"orderId":101}');
+
+COMMIT;
+
+
+A separate publisher or CDC tool such as Debezium reads the outbox and publishes events to Kafka.
+
+Benefits:
+- Prevents lost events due to dual writes.
+- Ensures database and event records are committed atomically.
+- Supports reliable event-driven communication.
+Important: Outbox publishing can still produce duplicates, so consumers must be idempotent.
+
+
+29. How do you handle duplicate Kafka messages?
+A consumer group is a group of consumers that jointly consume messages from Kafka topics.
+
+Example:
+
+Suppose a topic has four partitions and three consumers.
+Kafka Topic: order-events
+P0
+
+
+P1
+
+
+P2
+
+
+P3
+
+
+
+Consumer Group: order-group
+Consumer 1
+
+P0, P1
+
+
+Consumer 2
+
+P2
+
+
+Consumer 3
+
+P3
+
+
+
+
+Important rules:
+1. Each partition is assigned to at most one consumer within a consumer group at a time.
+2. Different consumer groups can independently consume the same topic.
+3. Kafka performs partition reassignment during rebalancing.
+4. The number of active consumers in a group cannot exceed the number of partitions.
+Interview point: Kafka guarantees ordering within a partition, not across all partitions of a topic.
+
+
+30. How do you troubleshoot production failures?
+This is a very important senior-level interview question.
+
+I follow a systematic troubleshooting approach instead of randomly changing code or restarting services.
+
+Step 1: Identify the issue
+- Is the application completely down?
+- Are APIs returning 500 errors?
+- Is response time increasing?
+- Are Kafka consumers lagging?
+- Is the database unavailable?
+Step 2: Check application logs
+
+Look for:
+- Exception stack traces.
+- NullPointerException.
+- Database connection failures.
+- Timeout exceptions.
+- OutOfMemoryError.
+Tools:
+- ELK Stack.
+- Splunk.
+- Grafana Loki.
+Step 3: Check metrics
+
+Monitor:
+Metric	What to investigate
+CPU usage	High CPU or thread contention
+Memory	Memory leaks or GC pressure
+Heap usage	Excessive object allocation
+API latency	Slow dependencies
+Error rate	Failed requests
+DB connections	Connection pool exhaustion
+Kafka lag	Consumer processing delays
+Step 4: Distributed tracing
+
+Use:
+- OpenTelemetry.
+- Zipkin.
+- Jaeger.
+- Grafana Tempo.
+Distributed tracing helps identify which microservice is responsible for latency or failure.
+
+Step 5: Check infrastructure
+- Database health.
+- Kafka broker health.
+- Kubernetes pod status.
+- Network connectivity.
+- Load balancer health.
+- Thread pool and connection pool utilization.
+Step 6: Fix and prevent recurrence
+- Roll back if a recent deployment caused the issue.
+- Apply a targeted fix.
+- Validate through monitoring.
+- Perform root cause analysis.
+- Add alerts and preventive measures.
+Example interview answer:
+
+"Recently, if an API becomes slow in production, I first check application logs and monitoring dashboards. Then I inspect CPU, memory, thread pools, database connection pools, and API latency. I use distributed tracing to identify which downstream service is causing the delay. Once the root cause is identified, I fix the issue, validate the application, and add monitoring or alerts to prevent recurrence."
+
+next

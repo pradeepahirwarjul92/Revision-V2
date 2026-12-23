@@ -1,0 +1,4170 @@
+1. SPRING BOOT BASICS
+1.What is Spring Boot?
+2.What are the advantages of Spring Boot?
+3.What is the difference between Spring and Spring Boot?
+4.What is Spring Initializr?
+Spring Initializr is a web-based tool provided by the Spring team that helps developers quickly create a new Spring Boot project with the required project structure and dependencies.
+
+You can select things like:
+
+Project: Maven or Gradle
+Language: Java, Kotlin, or Groovy
+Spring Boot version
+Group / Artifact
+Java version
+Dependencies: Spring Web, Spring Data JPA, Spring Security, MySQL Driver, Lombok, Actuator, etc.
+
+It then generates a ready-to-import Spring Boot project as a ZIP file.
+
+Example
+
+Suppose you want to create a REST API with MySQL.
+
+You can select:
+
+Project: Maven
+Language: Java
+Spring Boot: 3.x
+Java: 17
+Dependencies:
+    - Spring Web
+    - Spring Data JPA
+    - MySQL Driver
+    - Lombok
+	
+	
+5.What is auto-configuration in Spring Boot?
+Auto-configuration is a feature of Spring Boot that automatically configures your application based on the dependencies present in the classpath and the configuration you provide.
+It reduces the amount of manual configuration developers need to write.
+
+How does it work?
+
+Spring Boot uses @SpringBootApplication, which includes:
+
+@SpringBootConfiguration
+@EnableAutoConfiguration
+@ComponentScan
+
+The important annotation for auto-configuration is:
+@EnableAutoConfiguration
+Spring Boot checks the dependencies in your project and automatically creates/configures the required Spring beans.
+
+Example
+
+If you add:
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+
+Spring Boot can automatically configure things such as:
+
+Embedded Tomcat server
+Spring MVC
+DispatcherServlet
+JSON/Jackson support
+Default MVC configuration
+
+Similarly, if you add the JPA starter and database driver, Spring Boot can automatically configure much of the JPA/Hibernate and datasource setup based on your properties.
+
+Important: Conditional Configuration
+
+Auto-configuration is mainly based on conditions.
+
+For example, Spring Boot may configure a particular bean only if:
+
+A required class is present.
+A required dependency is available.
+A bean doesn't already exist.
+A particular property is enabled.
+
+Common conditional annotations include:
+
+@ConditionalOnClass
+@ConditionalOnMissingBean
+@ConditionalOnProperty
+@ConditionalOnBean
+
+
+
+6.How does Spring Boot auto-configuration work internally?
+
+Spring Boot auto-configuration works mainly through @EnableAutoConfiguration.
+
+When you write:
+
+@SpringBootApplication
+public class MyApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(MyApplication.class, args);
+    }
+}
+
+@SpringBootApplication includes:
+
+@SpringBootConfiguration
+@EnableAutoConfiguration
+@ComponentScan
+
+
+Internal flow
+
+
+1. Application starts
+
+SpringApplication.run(...)
+
+creates and refreshes the Spring ApplicationContext.
+
+2. @EnableAutoConfiguration is processed
+
+Spring Boot's auto-configuration mechanism identifies the available 
+auto-configuration classes.
+
+In modern Spring Boot versions, these are registered through:
+
+META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+
+
+Older Spring Boot versions commonly used:
+META-INF/spring.factories
+
+3. Auto-configuration classes are loaded
+
+Examples include configurations related to:
+DataSource
+Hibernate/JPA
+Spring MVC
+Jackson
+Embedded Tomcat
+Security
+
+4. Conditions are evaluated
+
+Spring Boot doesn't blindly apply every configuration.
+
+It checks conditions such as:
+
+@ConditionalOnClass
+@ConditionalOnMissingBean
+@ConditionalOnProperty
+@ConditionalOnBean
+
+5. Matching configurations create beans
+
+If the conditions are satisfied, Spring registers the required beans in the application context.
+
+For example, if Spring Boot detects JDBC-related classes and no user-defined DataSource exists, it can configure a DataSource automatically.
+
+Simplified flow
+SpringApplication.run()
+        ↓
+@SpringBootApplication
+        ↓
+@EnableAutoConfiguration
+        ↓
+Find auto-configuration classes
+        ↓
+Evaluate @Conditional conditions
+        ↓
+Matching configurations selected
+        ↓
+Beans registered in ApplicationContext
+
+7.How does Spring Boot decide which auto-configurations to apply?
+Spring Boot uses conditional annotations to decide whether an auto-configuration should be applied.
+
+For example:
+
+@Configuration
+@ConditionalOnClass(DataSource.class)
+@ConditionalOnMissingBean(DataSource.class)
+public class DataSourceAutoConfiguration {
+    // configuration
+}
+
+Important conditions: 
+Spring Boot essentially asks:
+
+"Are the required classes/dependencies available, and has the developer already provided their own configuration?"
+
+
+| Condition                         | Meaning                                             |
+| --------------------------------- | --------------------------------------------------- |
+| `@ConditionalOnClass`             | Apply if a particular class exists on the classpath |
+| `@ConditionalOnMissingClass`      | Apply if a particular class is absent               |
+| `@ConditionalOnBean`              | Apply if a specific bean already exists             |
+| `@ConditionalOnMissingBean`       | Apply if a specific bean does not already exist     |
+| `@ConditionalOnProperty`          | Apply based on a property value                     |
+| `@ConditionalOnWebApplication`    | Apply for a web application                         |
+| `@ConditionalOnNotWebApplication` | Apply when it isn't a web application               |
+
+
+
+8.What is @SpringBootApplication?
+@SpringBootApplication is a convenience annotation used to bootstrap a Spring Boot application. 
+It combines @SpringBootConfiguration, @EnableAutoConfiguration, and @ComponentScan, thereby 
+enabling configuration, auto-configuration, and component scanning with a single annotation.
+
+
+9.How does @SpringBootApplication work internally?
+Internally, @SpringBootApplication is a meta-annotation that combines several annotations
+
+Step-by-step flow
+
+When you start:
+
+public static void main(String[] args) {
+    SpringApplication.run(MyApplication.class, args);
+}
+
+the following happens conceptually:
+
+SpringApplication.run()
+        ↓
+Create ApplicationContext
+        ↓
+Process @SpringBootApplication
+        ↓
+@SpringBootConfiguration
+        ↓
+Identify application configuration
+        ↓
+@ComponentScan
+        ↓
+Find @Component, @Service, @Repository, @Controller...
+        ↓
+@EnableAutoConfiguration
+        ↓
+Find applicable auto-configurations
+        ↓
+Evaluate conditions
+        ↓
+Register required beans
+        ↓
+ApplicationContext is refreshed
+        ↓
+Application starts
+
+1. @SpringBootConfiguration
+
+This is a specialized form of Spring's @Configuration.
+
+It tells Spring:
+
+"This is a configuration class for a Spring Boot application."
+
+For example:
+
+@SpringBootConfiguration
+public class MyApplication {
+}
+
+It allows Spring Boot to identify the primary configuration class.
+
+2. @ComponentScan
+
+It scans the package containing the main application class and its subpackages.
+
+For example:
+
+com.example
+ ├── MyApplication.java
+ ├── controller
+ │    └── UserController.java
+ ├── service
+ │    └── UserService.java
+ └── repository
+      └── UserRepository.java
+
+If MyApplication is in:
+
+com.example
+
+component scanning can discover components under:
+
+com.example.controller
+com.example.service
+com.example.repository
+3. @EnableAutoConfiguration
+
+This enables Spring Boot's auto-configuration mechanism.
+
+Spring Boot examines things such as:
+
+Dependencies available on the classpath
+Existing Spring beans
+Application properties
+Application type
+Conditional annotations
+
+and then determines which auto-configurations should be applied.
+
+For example:
+
+spring-boot-starter-web
+        ↓
+Spring MVC classes detected
+        ↓
+Web-related auto-configuration matches
+        ↓
+Required MVC beans configured
+
+⭐ Interview Answer
+
+@SpringBootApplication is a composite annotation that combines @SpringBootConfiguration, @EnableAutoConfiguration, and @ComponentScan. Internally, when SpringApplication.run() starts the application, Spring processes these annotations, scans the application packages for components, evaluates auto-configuration conditions, registers the required beans, and initializes the ApplicationContext
+
+
+
+10.What are Spring Boot starters?
+Spring Boot Starters are predefined dependency bundles that simplify dependency management.
+
+Instead of adding many individual dependencies, you add one starter.
+
+For example:
+
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-web</artifactId>
+</dependency>
+
+This brings dependencies commonly required for building web applications, such as Spring MVC and an embedded web server.
+
+Common starters:
+
+spring-boot-starter-web
+spring-boot-starter-data-jpa
+spring-boot-starter-security
+spring-boot-starter-test
+spring-boot-starter-validation
+spring-boot-starter-actuator
+
+Interview answer:
+
+Spring Boot Starters are convenient dependency descriptors that group commonly used dependencies for a particular functionality, 
+reducing manual dependency configuration and version-management effort.
+
+
+11.What is Dependency Injection?
+Dependency Injection (DI) is a design principle where an object's dependencies are provided by the Spring container instead of the object creating them itself.
+
+Without DI:
+
+class UserService {
+    private UserRepository repository = new UserRepository();
+}
+
+With DI:
+
+@Service
+class UserService {
+
+    private final UserRepository repository;
+
+    UserService(UserRepository repository) {
+        this.repository = repository;
+    }
+}
+
+Spring creates UserRepository and injects it into UserService.
+
+Interview answer:
+
+Dependency Injection is a mechanism where Spring provides the required dependencies to an object instead of the object creating those dependencies itself.
+
+
+12.What is Inversion of Control (IoC)?
+DI is one of the primary ways Spring implements IoC.
+
+Interview answer:
+
+IoC is a principle in which the control of object creation, dependency management, and lifecycle is transferred from the application code to the Spring container.
+
+
+13.What is an IoC container?
+Interview answer:
+
+The IoC container is the Spring component responsible for creating, configuring, managing, and injecting dependencies into Spring beans.
+
+14.What is a Spring Bean?
+A Spring Bean is an object that is created, configured, and managed by the Spring IoC container.
+
+Example:
+
+@Service
+public class UserService {
+}
+
+Spring detects this class and creates a bean for it.
+
+You can also explicitly define a bean:
+
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public UserService userService() {
+        return new UserService();
+    }
+}
+
+Important: Not every Java object is automatically a Spring Bean.
+
+
+15.What is the Spring Bean lifecycle?
+The Spring Bean lifecycle describes the stages a bean goes through from creation to destruction.
+
+Simplified:
+
+BeanDefinition
+     ↓
+Instantiation in - stan - shee - AY - shun
+     ↓
+Dependency Injection
+     ↓
+Aware callbacks
+     ↓
+BeanPostProcessor - Before
+     ↓
+@PostConstruct
+     ↓
+InitializingBean / init-method
+     ↓
+BeanPostProcessor - After
+     ↓
+Bean Ready
+     ↓
+@PreDestroy
+     ↓
+DisposableBean / destroy-method
+     ↓
+Bean Destroyed
+
+The exact path varies depending on which lifecycle interfaces/callbacks are used
+
+
+16.Explain the Spring Bean creation lifecycle step by step.
+A simplified lifecycle is:
+
+step 1: Bean Definition
+
+Spring first knows how a bean should be created, represented by a BeanDefinition.
+
+Step 2: Instantiation
+
+Spring creates the object:
+
+new UserService(...)
+
+conceptually.
+
+Step 3: Dependency Injection
+
+Spring injects required dependencies.
+
+Step 4: Aware callbacks
+
+If the bean implements interfaces such as BeanNameAware or ApplicationContextAware, Spring provides the corresponding information.
+
+Step 5: BeanPostProcessor — Before Initialization
+
+Registered BeanPostProcessors get a chance to process the bean.
+
+Step 6: Initialization callbacks
+
+For example:
+
+@PostConstruct
+public void init() {
+}
+
+Other mechanisms include:
+
+InitializingBean
+
+and configured init-method.
+
+Step 7: BeanPostProcessor — After Initialization
+
+Spring can further process or wrap the bean.
+
+This is important for things such as AOP proxies.
+
+Step 8: Bean Ready
+
+The bean is now available for use.
+
+Step 9: Application Shutdown
+
+During context shutdown:
+
+@PreDestroy
+public void cleanup() {
+}
+
+and other destruction callbacks can execute.
+
+
+
+17.What is ApplicationContext?
+ApplicationContext is a central Spring container interface that manages 
+Spring beans and provides additional enterprise-level features.
+
+It provides:
+
+Dependency Injection
+Bean management
+Event publishing
+Internationalization
+Resource loading
+Environment/profile support
+Integration with AOP and other Spring features
+
+Example:
+
+ApplicationContext context =
+        SpringApplication.run(MyApplication.class, args);
+
+You can retrieve a bean:
+
+UserService service =
+        context.getBean(UserService.class);
+		
+		
+18.What is the difference between BeanFactory and ApplicationContext?
+| BeanFactory                   | ApplicationContext                   |
+| ----------------------------- | ------------------------------------ |
+| Basic IoC container           | More feature-rich container          |
+| Lazy bean creation is typical | Eager singleton creation is typical  |
+| Basic DI functionality        | DI + events + i18n + resources, etc. |
+| Lightweight                   | More commonly used in applications   |
+| Lower-level API               | Higher-level API                     |
+
+
+
+19.What is @Component?
+@Component is a stereotype annotation that tells Spring:
+
+"Create and manage an instance of this class as a Spring Bean."
+
+Example:
+
+@Component
+public class EmailService {
+}
+
+Component scanning detects the class and registers it as a bean.
+
+
+20.What is the difference between @Component, @Service, @Repository, and @Controller?
+All four are Spring stereotype annotations.
+| Annotation    | Typical purpose              |
+| ------------- | ---------------------------- |
+| `@Component`  | Generic Spring component     |
+| `@Service`    | Service/business logic       |
+| `@Repository` | Data-access/repository layer |
+| `@Controller` | Spring MVC controller        |
+
+For example:
+
+@Component
+class UtilityService {}
+@Service
+class UserService {}
+@Repository
+class UserRepository {}
+@Controller
+class UserController {}
+
+@Service, @Repository, and @Controller are specialized stereotypes built on the component model.
+
+Important: @Repository also participates in Spring's persistence exception translation mechanism.
+
+21.What is @Configuration?
+@Configuration identifies a class as a source of Spring bean definitions.
+
+Example:
+
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public EmailService emailService() {
+        return new EmailService();
+    }
+}
+
+Spring processes this configuration class and registers the beans defined inside it.
+
+
+22.What is @Bean?
+@Bean tells Spring that the return value of a method should be registered as a Spring Bean.
+
+Example:
+
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public ObjectMapper objectMapper() {
+        return new ObjectMapper();
+    }
+}
+
+This is particularly useful when:
+
+You need to configure a third-party class.
+You want explicit bean creation.
+You need custom initialization/configuration.
+
+
+23.What is the difference between @Bean and @Component?
+| `@Component`                         | `@Bean`                                     |
+| ------------------------------------ | ------------------------------------------- |
+| Applied to a class                   | Applied to a method                         |
+| Detected through component scanning  | Explicitly registered through configuration |
+| Usually used for application classes | Useful for third-party/custom objects       |
+| Spring creates the object            | Method creates/returns the object           |
+
+
+
+24.What is constructor injection?
+Constructor injection means dependencies are provided through a class constructor.
+
+@Service
+public class OrderService {
+
+    private final PaymentService paymentService;
+
+    public OrderService(PaymentService paymentService) {
+        this.paymentService = paymentService;
+    }
+}
+
+Spring automatically resolves and passes PaymentService.
+
+Advantages:
+
+Dependencies are explicit.
+Fields can be final.
+Easier unit testing.
+Helps prevent partially initialized objects.
+Encourages immutable design.
+
+
+25.Constructor injection vs field injection?
+Constructor Injection
+private final UserRepository repository;
+
+public UserService(UserRepository repository) {
+    this.repository = repository;
+}
+Field Injection
+@Autowired
+private UserRepository repository;
+
+| Constructor Injection             | Field Injection                           |
+| --------------------------------- | ----------------------------------------- |
+| Dependencies are explicit         | Dependencies are hidden in fields         |
+| Supports `final` fields           | Usually cannot use `final` directly       |
+| Easier unit testing               | Requires Spring/reflection or extra setup |
+| Better for mandatory dependencies | Less recommended                          |
+| Promotes immutability             | Less explicit                             |
+
+Interview answer:
+
+Constructor injection is generally preferred because dependencies are explicit, can be immutable, and make unit testing easier.
+
+26.What is @Autowired?
+@Autowired tells Spring to automatically resolve and inject a dependency.
+
+Example:
+
+@Service
+class UserService {
+
+    private final UserRepository repository;
+
+    @Autowired
+    UserService(UserRepository repository) {
+        this.repository = repository;
+    }
+}
+
+If a class has a single constructor, modern Spring generally does not require @Autowired on that constructor.
+
+
+
+27.How does @Autowired work internally?
+Conceptually:
+
+@Autowired
+     ↓
+Spring detects injection point
+     ↓
+Determine required dependency type
+     ↓
+Search BeanFactory/ApplicationContext
+     ↓
+Find candidate beans
+     ↓
+Resolve @Qualifier / @Primary if needed
+     ↓
+Inject dependency
+
+For example:
+
+@Autowired
+private PaymentService paymentService;
+
+Spring searches the BeanFactory for a compatible PaymentService bean.
+
+If exactly one suitable bean exists, it is injected.
+
+If multiple candidates exist, Spring uses additional resolution rules such as @Primary and @Qualifier.
+
+
+28.What is @Qualifier?
+@Qualifier is used when multiple beans of the same type exist and you need to 
+specify which one should be injected.
+
+Example:
+
+@Component("paypal")
+class PaypalPaymentService implements PaymentService {
+}
+
+@Component("stripe")
+class StripePaymentService implements PaymentService {
+}
+
+Then:
+
+@Autowired
+@Qualifier("stripe")
+private PaymentService paymentService;
+
+Spring selects the stripe bean.
+
+
+29.How does @Qualifier work internally?
+Suppose Spring finds:
+
+PaymentService
+   ├── PaypalPaymentService
+   └── StripePaymentService
+
+Normally, type-based resolution finds two candidates.
+
+With:
+
+@Qualifier("stripe")
+
+Spring adds qualifier metadata to the dependency resolution process.
+
+Conceptually:
+
+Required type = PaymentService
+        ↓
+Find candidate beans
+        ↓
+2 candidates found
+        ↓
+Check qualifier
+        ↓
+"stripe"
+        ↓
+Select StripePaymentService
+
+If no candidate satisfies the required qualifier, dependency resolution fails.
+
+
+30.What is @Primary?
+@Primary tells Spring:
+
+"Prefer this bean when multiple candidates of the same type are available."
+
+Example:
+
+@Component
+@Primary
+class StripePaymentService implements PaymentService {
+}
+@Component
+class PaypalPaymentService implements PaymentService {
+}
+
+Now:
+
+@Autowired
+PaymentService paymentService;
+
+will prefer StripePaymentService.
+
+@Primary vs @Qualifier
+@Primary = default/preferred candidate.
+@Qualifier = explicitly select a particular candidate.
+
+
+31.How does Spring resolve multiple beans for dependency injection?
+Suppose:
+
+interface PaymentService {}
+
+has three implementations:
+
+StripePaymentService
+PaypalPaymentService
+RazorpayPaymentService
+
+Spring roughly follows candidate-resolution rules such as:
+
+1. Match required type
+       ↓
+2. Check qualifiers
+       ↓
+3. Consider @Primary
+       ↓
+4. Consider other matching rules/name-based resolution where applicable
+       ↓
+5. If exactly one candidate remains → inject
+       ↓
+6. If multiple remain → ambiguity/error
+
+For explicit selection, use:
+
+@Qualifier("stripe")
+
+or designate one bean:
+
+@Primary
+
+
+32.How does component scanning work?
+Component scanning searches specified packages for classes annotated with Spring stereotypes.
+
+For example:
+
+@Component
+@Service
+@Repository
+@Controller
+
+When Spring scans:
+
+com.example
+
+it discovers matching classes and registers their BeanDefinitions.
+
+Simplified:
+
+@ComponentScan
+      ↓
+Determine packages
+      ↓
+Scan classpath
+      ↓
+Find candidate classes
+      ↓
+Read annotations/metadata
+      ↓
+Create BeanDefinitions
+      ↓
+Register them
+
+
+33.How does Spring find @Component classes?
+Spring finds @Component classes through component scanning
+
+For example:
+
+@Component
+public class PaymentService {
+}
+When Spring scans the configured packages, it looks at the classes and identifies classes annotated with:
+
+@Component
+@Service
+@Repository
+@Controller
+@RestController
+
+@Service, @Repository, @Controller, etc. are essentially specialized forms of @Component.
+
+For example:
+
+@Service
+public class PaymentService {
+}
+
+is detected as a component during scanning.
+
+Internally
+
+Conceptually:
+
+@ComponentScan
+     ↓
+Find .class files
+     ↓
+Read class metadata
+     ↓
+Check annotations
+     ↓
+@Component found?
+     ↓
+Create BeanDefinition
+     ↓
+Register BeanDefinition
+
+The important point is:
+Component scanning doesn't immediately create the object. It primarily 
+discovers classes and creates BeanDefinitions for them.
+
+34.What is @ComponentScan?
+@ComponentScan tells Spring:
+
+"Search these packages for Spring components."
+
+Example:
+
+@Configuration
+@ComponentScan("com.example.service")
+public class AppConfig {
+}
+
+Spring scans:
+
+com.example.service
+
+and its subpackages
+
+It finds:
+
+@Service
+public class PaymentService {}
+
+and registers it as a Spring bean.
+
+In Spring Boot
+
+Usually you don't explicitly write:
+
+@ComponentScan
+
+because:
+
+@SpringBootApplication
+
+already includes it.
+
+Conceptually:
+
+@SpringBootApplication
+
+contains:
+
+@SpringBootConfiguration
+@EnableAutoConfiguration
+@ComponentScan
+
+
+
+35.What is @SpringBootConfiguration?
+@SpringBootConfiguration tells Spring Boot:
+
+"This is the main configuration class for this Spring Boot application."
+
+Usually you see:
+
+@SpringBootApplication
+public class MyApplication {
+}
+
+@SpringBootApplication includes @SpringBootConfiguration.
+
+Conceptually:
+
+@SpringBootApplication
+       │
+       ├── @SpringBootConfiguration
+       ├── @EnableAutoConfiguration
+       └── @ComponentScan
+
+@SpringBootConfiguration itself is essentially a specialized @Configuration.
+
+So this:
+
+@SpringBootConfiguration
+public class MyApplication {
+}
+
+marks the class as a primary Spring Boot configuration source.
+
+Why is it important?
+
+Spring Boot needs to know:
+
+"Where is the application's primary configuration?"
+
+It uses this configuration class as an entry point for creating the application context.
+
+
+
+36.What does @EnableAutoConfiguration do internally?
+This is one of the most important Spring Boot interview questions.
+
+It tells Spring Boot:
+
+"Automatically configure the application based on the dependencies and configuration available."
+
+For example, if you have:
+
+spring-boot-starter-web
+
+on the classpath, Spring Boot can detect web-related classes and configure things such as:
+
+Embedded server
+Spring MVC
+DispatcherServlet
+Jackson
+HTTP infrastructure
+
+You don't have to configure everything manually.
+
+Internally
+
+Modern Spring Boot uses an auto-configuration import mechanism.
+
+Conceptually:
+
+@EnableAutoConfiguration
+          ↓
+Import selector
+          ↓
+Find auto-configuration candidates
+          ↓
+Read AutoConfiguration.imports
+          ↓
+Load candidate configurations
+          ↓
+Evaluate @Conditional annotations
+          ↓
+Apply matching configurations
+          ↓
+Register beans
+
+For example:
+
+@AutoConfiguration
+@ConditionalOnClass(DataSource.class)
+public class DataSourceAutoConfiguration {
+    ...
+}
+
+Spring asks:
+
+Is DataSource available?
+       ↓
+YES → configuration can apply
+NO  → skip it
+
+This is the fundamental idea behind auto-configuration.
+
+
+
+37.What are Spring Boot AutoConfiguration classes?
+AutoConfiguration classes are configuration classes provided by Spring Boot that automatically configure common infrastructure.
+
+Examples include configurations related to:
+
+Spring MVC
+DataSource
+JPA
+Jackson
+Security
+Embedded server
+Caching
+Redis
+Messaging
+
+They typically use conditional annotations.
+
+For example:
+
+@AutoConfiguration
+@ConditionalOnClass(DataSource.class)
+public class DataSourceAutoConfiguration {
+}
+
+Meaning:
+
+"If the required class exists, this configuration may be applicable."
+
+Other important conditions include:
+
+@ConditionalOnClass
+@ConditionalOnMissingBean
+@ConditionalOnProperty
+@ConditionalOnBean
+@ConditionalOnWebApplication
+Why?
+
+Because Spring Boot wants to configure things only when appropriate.
+
+For example:
+
+JPA dependency present?
+     ↓
+Yes
+     ↓
+Configure JPA
+
+JPA dependency absent?
+     ↓
+Don't configure JPA
+
+
+38.What is AutoConfiguration.imports?
+Modern Spring Boot uses:
+
+META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports
+
+to list auto-configuration classes.
+
+It might conceptually contain:
+
+org.springframework.boot.autoconfigure.web.servlet.WebMvcAutoConfiguration
+org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+...
+
+Spring Boot reads this file to discover auto-configuration candidates.
+
+Flow
+@EnableAutoConfiguration
+       ↓
+Import selector
+       ↓
+AutoConfiguration.imports
+       ↓
+AutoConfiguration classes
+       ↓
+Evaluate conditions
+       ↓
+Register matching configuration
+
+This is the modern mechanism.
+
+
+39.What is spring.factories and how was it used by Spring Boot?
+Historically, Spring Boot used:
+
+META-INF/spring.factories
+
+to register various framework extension points, including auto-configuration.
+
+For example, older Boot versions had entries conceptually like:
+
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.example.MyAutoConfiguration
+
+Spring Boot would read the file and discover auto-configuration classes.
+
+Important interview distinction
+
+Older Spring Boot:
+
+spring.factories
+       ↓
+Auto-configuration discovery
+
+Modern Spring Boot:
+
+AutoConfiguration.imports
+       ↓
+Auto-configuration discovery
+
+spring.factories has not simply disappeared from the Spring ecosystem; it has been replaced specifically as the main auto-configuration listing mechanism.
+
+So in an interview, say:
+
+"Older Spring Boot versions used spring.factories to list auto-configurations. Modern Spring Boot uses AutoConfiguration.imports for auto-configuration discovery."
+
+
+40.How does Spring Boot create the ApplicationContext?
+When you call:
+
+SpringApplication.run(MyApplication.class, args);
+
+Spring Boot determines the type of application.
+
+For a web application, it creates an appropriate context, such as a web application context.
+
+Conceptually:
+
+SpringApplication
+       ↓
+Determine application type
+       ↓
+Create ApplicationContext
+       ↓
+Prepare Environment
+       ↓
+Load configuration
+       ↓
+Register configuration sources
+       ↓
+Refresh context
+       ↓
+Create beans
+       ↓
+Start application
+
+The exact context implementation depends on the application type and Boot version.
+
+44.How does Spring Boot application startup work?
+A simplified startup is:
+
+main()
+ ↓
+SpringApplication.run()
+ ↓
+Create SpringApplication
+ ↓
+Determine application type
+ ↓
+Create Environment
+ ↓
+Load properties
+ ↓
+Create ApplicationContext
+ ↓
+Prepare context
+ ↓
+Process @SpringBootApplication
+ ↓
+Component scanning
+ ↓
+Auto-configuration
+ ↓
+Create BeanDefinitions
+ ↓
+Create singleton beans
+ ↓
+Start embedded server
+ ↓
+ApplicationReadyEvent
+ ↓
+Application running
+
+
+45.What happens internally when SpringApplication.run() is called?
+Suppose:
+
+public static void main(String[] args) {
+
+    SpringApplication.run(MyApplication.class, args);
+
+}
+
+Conceptually:
+
+SpringApplication.run()
+        ↓
+Create/configure SpringApplication
+        ↓
+Prepare listeners
+        ↓
+Create Environment
+        ↓
+Load configuration properties
+        ↓
+Determine application type
+        ↓
+Create ApplicationContext
+        ↓
+Prepare ApplicationContext
+        ↓
+Load configuration sources
+        ↓
+Refresh ApplicationContext
+        ↓
+Create beans
+        ↓
+Start embedded web server
+        ↓
+Publish startup/application events
+        ↓
+Application ready
+
+The important method internally is:
+
+context.refresh()
+
+because the refresh process triggers a huge amount of Spring container work.
+
+
+
+46.Explain Spring Boot startup flow from main() to ApplicationContext.
+Let's put everything together.
+
+You write:
+
+@SpringBootApplication
+public class MyApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(MyApplication.class, args);
+    }
+}
+Step 1
+
+JVM calls:
+
+main()
+Step 2
+
+You call:
+
+SpringApplication.run()
+Step 3
+
+Spring Boot creates/configures SpringApplication.
+
+Step 4
+
+Spring determines:
+
+Is this:
+  ↓
+Web application?
+Reactive application?
+Non-web application?
+Step 5
+
+Spring creates the Environment.
+
+Configuration is loaded:
+
+application.properties
+application.yml
+environment variables
+command-line arguments
+...
+Step 6
+
+Spring creates the appropriate ApplicationContext.
+
+Step 7
+
+Spring processes:
+
+@SpringBootApplication
+
+which provides:
+
+@SpringBootConfiguration
+@ComponentScan
+@EnableAutoConfiguration
+Step 8
+
+Component scanning finds your classes:
+
+@Service
+@Repository
+@Controller
+@Component
+Step 9
+
+Auto-configuration discovers Boot configuration classes.
+
+Step 10
+
+Spring creates BeanDefinitions.
+
+Step 11
+
+Spring creates required beans.
+
+Step 12
+
+Dependencies are injected.
+
+Step 13
+
+Bean lifecycle callbacks execute.
+
+Step 14
+
+For web applications, the embedded server starts.
+
+Step 15
+
+Application is ready.
+
+53.How does Spring Boot read configuration properties?
+Spring Boot builds an Environment.
+
+Various property sources can contribute values:
+
+application.properties
+application.yml
+environment variables
+system properties
+command-line arguments
+etc.
+
+Conceptually:
+
+Configuration Sources
+        ↓
+   Environment
+        ↓
+Property resolution
+        ↓
+@Value / @ConfigurationProperties
+
+
+54.How does property resolution work?
+Suppose:
+
+app.name=MyApp
+
+You write:
+
+@Value("${app.name}")
+private String appName;
+
+Spring sees:
+
+${app.name}
+
+and asks the Environment:
+
+"What is the value of app.name?"
+
+The Environment searches its property sources according to precedence.
+
+It finds:
+
+MyApp
+
+and injects it.
+
+56.How are environment variables loaded?
+Suppose your OS/container has:
+
+SERVER_PORT=9090
+
+Spring Boot can map that to:
+
+server.port=9090
+
+Spring Boot's relaxed binding allows environment-variable naming conventions such as:
+
+SERVER_PORT
+
+to correspond to:
+
+server.port
+
+For structured configuration:
+
+SPRING_DATASOURCE_URL
+
+can correspond to:
+
+spring.datasource.url
+
+This is extremely useful in Docker/Kubernetes because configuration can be supplied without modifying the application JAR.
+
+
+57.What is the Spring Environment?
+Environment is Spring's abstraction for:
+
+Configuration properties + profiles
+
+Conceptually:
+
+Environment
+   │
+   ├── Property Sources
+   │      ├── application.properties
+   │      ├── environment variables
+   │      ├── system properties
+   │      └── command-line arguments
+   │
+   └── Active Profiles
+
+You can access it:
+
+@Autowired
+private Environment environment;
+
+Then:
+
+String value =
+    environment.getProperty("app.name");
+	
+
+58.What is @Value?
+@Value injects a property or expression into a field, constructor parameter, or method parameter.
+
+Example:
+
+app.name=PaymentApplication
+@Value("${app.name}")
+private String appName;
+
+Spring resolves:
+
+${app.name}
+
+and injects:
+
+PaymentApplication
+
+You can also specify a default:
+
+@Value("${app.timeout:30}")
+private int timeout;
+
+If app.timeout doesn't exist:
+
+timeout = 30
+
+59.How does @Value work internally?
+The simplified flow is:
+
+Bean created
+    ↓
+Spring sees @Value
+    ↓
+BeanPostProcessor processes injection
+    ↓
+Resolve ${app.name}
+    ↓
+Ask Environment
+    ↓
+Find property
+    ↓
+Convert String → required type
+    ↓
+Inject value
+
+Spring has infrastructure that processes annotations such as @Value and @Autowired.
+
+For @Value, property placeholders are resolved through Spring's property-resolution mechanisms.
+
+
+60.What is @ConfigurationProperties?
+
+61.How does @ConfigurationProperties work internally?
+Instead of injecting properties one by one:
+
+@Value("${app.name}")
+private String name;
+
+@Value("${app.timeout}")
+private int timeout;
+
+@Value("${app.url}")
+private String url;
+
+you can group related configuration:
+
+@ConfigurationProperties(prefix = "app")
+public class AppProperties {
+
+    private String name;
+    private int timeout;
+    private String url;
+
+    // getters/setters
+}
+
+Configuration:
+
+app:
+  name: PaymentApplication
+  timeout: 30
+  url: https://example.com
+
+Spring binds these properties into the object.
+
+
+62.@Value vs @ConfigurationProperties?
+@Value
+
+Good for a small number of values:
+
+@Value("${server.port}")
+private int port;
+@ConfigurationProperties
+
+Better for grouped configuration:
+
+database:
+  url: ...
+  username: ...
+  pool-size: 10
+@ConfigurationProperties(prefix = "database")
+public class DatabaseProperties {
+    private String url;
+    private String username;
+    private int poolSize;
+}
+Interview answer
+
+"@Value is convenient for injecting individual properties, while @ConfigurationProperties 
+is better for type-safe, structured, grouped configuration and supports relaxed binding."
+
+
+63.What happens when multiple configuration files exist?
+Suppose:
+
+application.properties
+application-dev.properties
+application-prod.properties
+
+Spring Boot loads the base configuration and then profile-specific configuration when that profile is active.
+
+For example:
+
+spring.profiles.active=dev
+
+results conceptually in:
+
+application.properties
+       +
+application-dev.properties
+       ↓
+Final Environment
+
+If the same property exists in both, the profile-specific configuration can override the base value.
+
+You can also have external configuration files, and Spring Boot's configuration loading rules determine how they are combined and overridden.
+
+
+64.What is Spring Boot Actuator?
+Actuator provides production-ready monitoring and management features.
+
+Add the Actuator dependency and you can expose endpoints such as:
+
+/actuator/health
+/actuator/info
+/actuator/metrics
+
+For example:
+
+GET /actuator/health
+
+can provide health information.
+
+Why?
+
+Operations teams need to know:
+
+Is application alive?
+Is database available?
+How much memory is being used?
+What metrics are available?
+What is the application doing?
+
+Actuator provides infrastructure for that.
+
+
+65.How does Spring Boot Actuator collect application information?
+Actuator uses endpoints and infrastructure called contributors/indicators.
+
+For example:
+
+/actuator/health
+       ↓
+HealthEndpoint
+       ↓
+Health contributors
+       ├── Database health
+       ├── Disk health
+       ├── Custom health
+       └── Other indicators
+
+Metrics can be collected through Micrometer and exposed through supported monitoring systems.
+
+Conceptually:
+
+Application
+    ↓
+Actuator
+    ↓
+Endpoint
+    ↓
+Health/Metrics/Info data
+
+
+66.How does Spring Boot shut down gracefully?
+When the application receives a shutdown signal, Spring starts closing the ApplicationContext.
+
+For example:
+
+SIGTERM
+   ↓
+Spring shutdown
+   ↓
+ApplicationContext.close()
+   ↓
+Stop lifecycle components
+   ↓
+Destroy beans
+   ↓
+Close resources
+
+In a web application, graceful shutdown can allow existing requests/connections to be handled according 
+to the configured shutdown behavior instead of immediately killing everything.
+
+This is especially important in:
+
+Docker
+Kubernetes
+Cloud deployments
+
+because those platforms commonly send termination signals before killing the process.
+
+
+67.What happens internally during application shutdown?
+The simplified flow is:
+
+Application running
+       ↓
+Shutdown signal
+       ↓
+ApplicationContext.close()
+       ↓
+Publish ContextClosedEvent
+       ↓
+Stop lifecycle components
+       ↓
+Destroy singleton beans
+       ↓
+@PostConstruct ❌
+@PreDestroy    ✅
+destroy()      ✅
+       ↓
+Release resources
+       ↓
+Embedded server stops
+       ↓
+Application terminates
+
+For example:
+
+@Component
+public class DatabaseManager {
+
+    @PreDestroy
+    public void shutdown() {
+        System.out.println("Closing database resources");
+    }
+}
+
+When the context shuts down, Spring invokes the cleanup callback.
+
+
+2. SPRING CORE INTERNAL WORKING
+
+68.What is a BeanPostProcessor?
+A BeanPostProcessor is an extension point that allows Spring to intercept 
+and modify beans during bean creation.
+
+It has two important methods:
+
+public interface BeanPostProcessor {
+
+    Object postProcessBeforeInitialization(
+        Object bean,
+        String beanName);
+
+    Object postProcessAfterInitialization(
+        Object bean,
+        String beanName);
+}
+
+Think of it as:
+
+"Spring creates a bean. Before and after initialization, let me inspect or modify it."
+
+For example:
+
+Create Bean
+    ↓
+BeanPostProcessor
+    ↓
+Initialization
+    ↓
+BeanPostProcessor
+    ↓
+Final Bean
+
+
+69.How does BeanPostProcessor work?
+Suppose:
+
+@Component
+public class PaymentService {
+
+    @PostConstruct
+    public void init() {
+        System.out.println("init");
+    }
+}
+
+Spring roughly does:
+
+1. Instantiate PaymentService
+          ↓
+2. Inject dependencies
+          ↓
+3. postProcessBeforeInitialization()
+          ↓
+4. @PostConstruct
+          ↓
+5. afterPropertiesSet()
+          ↓
+6. custom init method
+          ↓
+7. postProcessAfterInitialization()
+          ↓
+8. Bean ready
+Why is it powerful?
+
+Because the processor can return a different object.
+
+Object postProcessAfterInitialization(
+        Object bean,
+        String beanName) {
+
+    return proxy(bean);
+}
+
+This is one of the mechanisms behind Spring's proxy-based features.
+
+For example:
+
+@Transactional
+public void transfer() {
+}
+
+Spring may ultimately expose a proxy around your service.
+
+
+70.What is BeanFactoryPostProcessor?
+Ans. BeanFactoryPostProcessor is a Spring extension point that allows you 
+to modify bean definitions before Spring creates the actual bean instances.
+It operates on metadata, such as bean class names, scope, 
+constructor arguments, and property values.
+
+@Component
+public class MyBeanFactoryPostProcessor
+        implements BeanFactoryPostProcessor {
+
+    @Override
+    public void postProcessBeanFactory(
+            ConfigurableListableBeanFactory beanFactory) {
+
+        BeanDefinition definition =
+            beanFactory.getBeanDefinition("myBean");
+
+        definition.setLazyInit(true);
+    }
+}
+
+Here, the bean definition is modified to enable lazy initialization.
+
+Common uses:
+	-	Modifying bean definitions.
+	-	Changing bean properties and scopes at the metadata level.
+	-	Registering or customizing bean configuration.
+	-	Supporting configuration mechanisms such as property placeholder processing.
+
+Interview point: It runs before regular beans are instantiated, although some 
+infrastructure beans may already have been created.
+	
+
+71.BeanPostProcessor vs BeanFactoryPostProcessor?
+Remember:
+	BeanFactoryPostProcessor → modifies the recipe.
+	BeanPostProcessor → modifies or wraps the finished object.
+	
+	**71. BeanPostProcessor vs BeanFactoryPostProcessor**
+
+**1. BeanFactoryPostProcessor**
+
+* Works on **bean definitions (metadata)**, not actual bean objects.
+* Executes after bean definitions are loaded but before normal application beans are instantiated.
+* Used to modify bean configuration, properties, or metadata.
+* Main method: `postProcessBeanFactory()`
+* Example: `PropertySourcesPlaceholderConfigurer`
+
+**2. BeanPostProcessor**
+
+* Works on **actual bean instances (objects)**.
+* Executes before and after a bean's initialization callbacks.
+* Used to modify bean instances or create proxies, such as for AOP.
+* Main methods:
+
+  * `postProcessBeforeInitialization()`
+  * `postProcessAfterInitialization()`
+* Example: `AutowiredAnnotationBeanPostProcessor`
+
+**Key Differences**
+
+| Feature        | BeanFactoryPostProcessor         | BeanPostProcessor                                                       |
+| -------------- | -------------------------------- | ----------------------------------------------------------------------- |
+| Works on       | Bean definitions                 | Bean instances                                                          |
+| Execution time | Before normal bean instantiation | Around bean initialization                                              |
+| Purpose        | Modify bean metadata             | Modify or wrap bean objects                                             |
+| Methods        | `postProcessBeanFactory()`       | `postProcessBeforeInitialization()`, `postProcessAfterInitialization()` |
+
+**Remember the order:**
+
+`BeanDefinition registration → BeanFactoryPostProcessor → Bean instantiation → Dependency injection → BeanPostProcessor (before initialization) → Initialization → BeanPostProcessor (after initialization) → Bean ready to use`
+
+**Interview tip:** BeanFactoryPostProcessor modifies the bean definition, whereas BeanPostProcessor works with the actual bean object.
+
+
+
+
+72.What is ApplicationContextAware?
+Ans. ApplicationContextAware allows a bean to obtain a reference to the Spring ApplicationContext.
+
+Why use it?
+	-	Accessing beans dynamically.	
+	-	Reading application environment information.
+	-	Obtaining application-level resources.
+
+Best practice: Prefer constructor injection over accessing the application 
+context directly. Excessive use of ApplicationContextAware can make code tightly coupled to Spring.
+
+73.What is BeanNameAware?
+BeanNameAware allows a bean to learn the name under which it is registered in the Spring container.
+@Component("paymentService")
+public class PaymentService implements BeanNameAware {
+
+    @Override
+    public void setBeanName(String name) {
+        System.out.println("Bean name: " + name);
+    }
+}
+
+Output:
+Bean name: paymentService
+
+Spring calls setBeanName() during bean initialization, before 
+initialization callbacks such as @PostConstruct.
+
+Use case: Logging, diagnostics, and infrastructure components that need to 
+know their registered bean name.
+
+74.What is InitializingBean?
+InitializingBean is a Spring lifecycle interface that defines a callback after Spring has populated the bean's properties.
+
+@Component
+public class DatabaseService implements InitializingBean {
+
+    @Override
+    public void afterPropertiesSet() {
+        System.out.println("Bean initialized");
+    }
+}
+
+Spring calls afterPropertiesSet() after dependency injection and 
+before the bean is fully available for normal use.
+
+Alternative: Use @PostConstruct or a custom initialization method.
+
+@Bean(initMethod = "initialize")
+public DatabaseService databaseService() {
+    return new DatabaseService();
+}
+
+Using annotations or custom methods generally reduces coupling to Spring-specific interfaces.
+
+
+
+75.What is DisposableBean?
+DisposableBean provides a callback for cleanup when Spring destroys a managed bean.
+
+@Component
+public class DatabaseConnectionManager
+        implements DisposableBean {
+
+    @Override
+    public void destroy() {
+        System.out.println("Cleaning up resources");
+    }
+}
+
+Typical uses:
+
+Closing resources.
+
+Stopping background tasks.
+
+Releasing internally managed connections.
+
+Alternatives include @PreDestroy and a custom destroyMethod.
+
+Important: Destruction callbacks are not guaranteed when the JVM terminates abruptly. 
+Also, Spring does not ordinarily manage the destruction of prototype-scoped beans after 
+handing them to the caller.
+
+
+76.How does @PostConstruct work?
+@PostConstruct marks a method that should execute after dependency injection and before the bean is made available for normal use.
+
+@Component
+public class UserService {
+
+    @Autowired
+    private UserRepository repository;
+
+    @PostConstruct
+    public void initialize() {
+        System.out.println("Repository injected: "
+                + (repository != null));
+    }
+}
+
+Simplified lifecycle:
+
+Spring instantiates the bean.
+
+Spring injects its dependencies.
+
+BeanPostProcessor implementations process the bean before initialization.
+
+The @PostConstruct method executes.
+
+Other initialization callbacks execute, such as afterPropertiesSet().
+
+Custom initialization methods execute.
+
+Post-initialization processors run; a processor may return an AOP proxy.
+
+In modern Spring applications, @PostConstruct is generally imported from jakarta.annotation.PostConstruct.
+
+Important: It is intended for initialization, not for starting work that requires the entire application to be ready. For application-wide startup tasks, consider ApplicationReadyEvent or an appropriate lifecycle mechanism.
+
+
+77.How does @PreDestroy work?
+@PreDestroy identifies a cleanup method that Spring invokes when a managed bean is being destroyed.
+
+@Component
+public class ScheduledTaskService {
+
+    @PreDestroy
+    public void cleanup() {
+        System.out.println("Stopping scheduled task");
+    }
+}
+
+For a typical singleton bean, Spring invokes this method when the application context closes.
+
+Typical use cases:
+
+Shutting down executors.
+
+Closing manually managed resources.
+
+Stopping background processes.
+
+The annotation is generally imported from jakarta.annotation.PreDestroy in modern Spring applications.
+
+Important: The context must shut down gracefully for the callback to run. Prototype beans do not receive automatic destruction callbacks from the container.
+
+
+78.@PostConstruct vs constructor?
+**Constructor vs `@PostConstruct`**
+
+* **Constructor:** Executes when the object is created. Field and setter-injected dependencies are not yet available.
+* **`@PostConstruct`:** Executes after dependency injection is completed, so all injected dependencies are available.
+
+**Execution order:** Constructor → Dependency Injection → `@PostConstruct`
+
+**Use constructor** for required dependencies and basic initialization.
+
+**Use `@PostConstruct`** for initialization logic that requires injected dependencies, such as loading data from a repository.
+
+
+
+79.How does Spring manage singleton beans?
+Spring's default bean scope is singleton.
+It means one bean instance per bean definition per Spring IoC container, rather than one instance per JVM.
+
+@Component
+public class ProductService {
+}
+
+If the same bean is retrieved multiple times from the same container, Spring normally returns the same instance.
+
+ProductService first = context.getBean(ProductService.class);
+ProductService second = context.getBean(ProductService.class);
+
+System.out.println(first == second); // true
+
+Internally, Spring's singleton registry stores singleton instances, primarily in a cache keyed by bean name.
+
+Simplified representation:
+Map<String, Object> singletonObjects;
+
+The real implementation uses more sophisticated synchronization and lifecycle management.
+
+Important distinctions:
+	-	Two application contexts can each have their own instance.
+	-	Singleton scope does not mean the object is globally unique across all applications.
+	-	A singleton bean is not automatically thread-safe.
+
+
+80.Are Spring singleton beans thread-safe?
+No. Spring singleton scope does not guarantee thread safety.
+
+A singleton bean may be accessed simultaneously by multiple request-processing threads.
+
+Consider this example:
+
+@Service
+public class CounterService {
+
+    private int count = 0;
+
+    public int increment() {
+        return ++count;
+    }
+}
+
+Concurrent calls can cause race conditions because ++count is not an atomic operation.
+
+A stateless service is generally safer:
+
+@Service
+public class UserService {
+
+    public User findUser(Long id) {
+        return loadUser(id);
+    }
+
+    private User loadUser(Long id) {
+        // Fetch user from repository.
+        return null;
+    }
+}
+
+Here, assuming the service has no mutable shared state, concurrent invocations are easier to manage safely.
+
+Ways to improve thread safety:
+	-	Prefer stateless singleton services.
+	-	Keep request-specific values in local variables.
+	-	Use immutable objects where practical.
+	-	Use appropriate concurrent collections and atomic types.
+	-	Synchronize shared mutable state when necessary.
+	-	Use suitable transaction and database concurrency controls.
+
+Interview takeaway: Singleton controls instance creation, not concurrent access to mutable fields.
+
+81.What are Spring Bean scopes?
+**Spring Bean Scopes**
+
+Spring Bean scopes define the lifecycle and visibility of a Spring bean.
+
+1. **Singleton:** One instance per Spring IoC container. (Default scope)
+2. **Prototype:** A new instance is created each time the bean is requested from the container.
+3. **Request:** One instance per HTTP request.
+4. **Session:** One instance per HTTP session.
+5. **Application:** One instance per ServletContext.
+6. **WebSocket:** One instance per WebSocket session.
+
+**Example:**
+
+```java
+@Component
+@Scope("prototype")
+public class MyBean {
+}
+```
+
+**Interview Tip:** Singleton is the default scope. Prototype beans are created by Spring, but Spring does not manage their complete lifecycle after creation.
+
+
+
+82.How does Spring Bean scope work internally?
+**How Spring Bean Scopes Work Internally**
+
+Spring uses the `BeanFactory` to manage bean instances based on their configured scope.
+
+1. **Singleton:** Spring creates the bean once and stores it in the singleton cache. Subsequent requests return the same instance.
+2. **Prototype:** Spring creates a new instance every time `getBean()` is called. Spring does not manage its complete lifecycle after returning it.
+3. **Request:** Spring stores the bean in the current HTTP request's attributes. Repeated requests within the same HTTP request return the same instance.
+4. **Session:** Spring stores the bean in the current HTTP session, reusing it throughout that session.
+5. **Application:** Spring stores the bean in the ServletContext, sharing it across the web application.
+6. **WebSocket:** Spring maintains the bean for the lifetime of the WebSocket session.
+
+**Internally:**
+
+* `BeanFactory` manages bean creation and retrieval.
+* `DefaultSingletonBeanRegistry` maintains the singleton cache.
+* `Scope` implementations manage non-singleton scoped beans.
+* `ObjectFactory` can lazily retrieve scoped instances.
+
+**Interview Tip:** 
+Singleton beans are shared across the application context, so avoid mutable, non-thread-safe instance state unless properly synchronized. 
+Prototype beans injected directly into a singleton are resolved only 
+once during singleton creation; use `ObjectProvider` or a scoped proxy when you need a fresh instance per lookup.
+
+
+
+83.How does Spring handle circular dependencies?
+In Spring, a circular dependency occurs when two or more beans depend on each other, either directly or indirectly, creating a dependency cycle.
+
+Spring can resolve some circular dependencies, particularly with singleton beans using setter or field injection, 
+but constructor-based circular dependencies generally cannot be resolved automatically.
+
+1. What is a circular dependency?
+Consider two Spring services:
+- EmployeeService depends on DepartmentService.
+- DepartmentService depends on EmployeeService.
+
+EmployeeService
+Needs DepartmentService
+
+DepartmentService
+Needs EmployeeService
+
+EmployeeService → DepartmentService → EmployeeService
+
+Neither bean can be fully initialized without the other if both require the other in their constructors.
+
+2. Example: Constructor injection
+Consider the following code.
+@Service
+public class EmployeeService {
+
+    private final DepartmentService departmentService;
+
+    public EmployeeService(DepartmentService departmentService) {
+        this.departmentService = departmentService;
+    }
+}
+
+
+@Service
+public class DepartmentService {
+
+    private final EmployeeService employeeService;
+
+    public DepartmentService(EmployeeService employeeService) {
+        this.employeeService = employeeService;
+    }
+}
+
+
+What happens when Spring starts?
+Step 1: Spring begins creating EmployeeService.
+
+
+Step 2: It needs DepartmentService to call the constructor.
+
+
+Step 3: Spring begins creating DepartmentService.
+
+
+Step 4: It needs EmployeeService, which is not yet constructed.
+
+
+
+Result: Bean creation fails.
+Spring cannot finish either constructor.
+
+
+
+Spring typically reports a BeanCurrentlyInCreationException, often accompanied by a message indicating an unresolvable circular reference.
+
+3. How does Spring resolve circular dependencies?
+The behavior depends on the injection method and bean scope.
+Dependency type	Can Spring resolve it automatically?
+
+Singleton + constructor injection	Generally no
+Singleton + setter injection	Often yes
+Singleton + field injection	Often yes
+Prototype beans in a circular dependency	Generally no
+Lazy injection using @Lazy	Can defer resolution and break the immediate cycle
+
+A. Setter injection
+One option is to use setter injection instead of constructor injection.
+@Service
+public class EmployeeService {
+
+    private DepartmentService departmentService;
+
+    @Autowired
+    public void setDepartmentService(
+            DepartmentService departmentService) {
+        this.departmentService = departmentService;
+    }
+}
+
+
+@Service
+public class DepartmentService {
+
+    private EmployeeService employeeService;
+
+    @Autowired
+    public void setEmployeeService(
+            EmployeeService employeeService) {
+        this.employeeService = employeeService;
+    }
+}
+
+
+How can this work?
+Spring can instantiate a singleton bean using its no-argument constructor before injecting its dependencies. 
+It can expose an early reference to a bean that has been instantiated but is not yet fully initialized, allowing the other bean to receive that reference.
+A simplified lifecycle looks like this:
+1. Spring instantiates EmployeeService.
+2. Spring makes an early reference available.
+3. Spring creates DepartmentService.
+4. Spring injects the early EmployeeService reference into DepartmentService.
+5. Spring injects DepartmentService into EmployeeService.
+6. The beans complete initialization, assuming no other initialization problems occur.
+This is a simplified explanation of Spring's singleton early-reference mechanism. It is not guaranteed to work for every circular dependency, especially when proxies or initialization behavior complicate the cycle.
+Important: Spring Boot disables circular-reference resolution by default in modern Spring Boot versions. Setter injection alone does not mean a circular dependency will automatically be accepted. The application configuration must permit the relevant circular reference resolution.
+B. Field injection
+Field injection can also allow Spring to resolve certain singleton cycles:
+@Service
+public class EmployeeService {
+
+    @Autowired
+    private DepartmentService departmentService;
+}
+
+
+@Service
+public class DepartmentService {
+
+    @Autowired
+    private EmployeeService employeeService;
+}
+
+
+Spring constructs the objects first and injects their fields afterward.
+However, field injection is generally discouraged because it hides dependencies, makes unit testing harder, and does not support immutable required dependencies as cleanly as constructor injection.
+C. Using @Lazy
+Another option is to defer creating or resolving one dependency until it is first needed.
+@Service
+public class EmployeeService {
+
+    private final DepartmentService departmentService;
+
+    public EmployeeService(
+            @Lazy DepartmentService departmentService) {
+        this.departmentService = departmentService;
+    }
+}
+
+
+The @Lazy annotation on the dependency allows Spring to inject a lazy-resolution proxy rather than requiring the actual DepartmentService instance immediately.
+This can break the immediate construction cycle because Spring can finish constructing EmployeeService without immediately constructing the actual DepartmentService.
+However, it does not remove the underlying design dependency. If the two beans call each other recursively, runtime problems can still occur.
+4. How does Spring manage early references internally?
+For singleton beans, Spring's traditional singleton creation process uses three relevant concepts:
+1. Singleton objects
+Fully created and initialized singleton beans are stored for reuse.
+
+2. Early singleton references
+A reference to an instantiated bean can be exposed before full initialization so another bean can use it during circular dependency resolution.
+
+3. Singleton factories
+Spring can use an early-reference factory to obtain the appropriate reference, including an early proxy when applicable.
+
+In traditional Spring singleton creation internals, these concepts are associated with:
+- singletonObjects — fully initialized singleton instances.
+- earlySingletonObjects — early references to singleton instances.
+- singletonFactories — factories capable of producing early references.
+These are implementation details of Spring's singleton registry, not three bean scopes.
+The early-reference mechanism is particularly important when Spring needs to coordinate circular dependencies and bean proxies. It is not a universal solution for every cycle.
+5. Why does Spring Boot sometimes reject circular dependencies?
+Modern Spring Boot applications, by default, do not allow circular references to be resolved automatically.
+You may encounter:
+The dependencies of some of the beans in the application
+context form a cycle
+
+
+The recommended solution is to redesign the dependency graph rather than simply enabling circular references.
+There is a configuration property that allows circular references:
+spring.main.allow-circular-references=true
+
+
+This is generally a workaround, not the preferred design solution. It also cannot make an unresolvable constructor cycle magically resolvable.
+6. Best practice: Remove the circular dependency
+Often, the cleanest solution is to introduce a third service or move shared responsibilities into a separate component.
+For example:
+EmployeeService
+
+DepartmentService
+
+One-way dependency
+
+Alternatively, both services can depend on a third component that owns the shared operation, eliminating the direct cycle.
+This improves readability, testability, and maintainability.
+7. Interview-ready answer
+Spring handles circular dependencies differently depending on the bean scope and injection type. Constructor-based circular dependencies generally fail because neither bean can be constructed before the other. For singleton beans using setter or field injection, Spring can sometimes resolve the cycle through early singleton references. Lazy injection can defer dependency resolution, while modern Spring Boot applications generally reject circular references by default. The best practice is to redesign the services to eliminate the cycle rather than rely on Spring's circular-reference mechanism.
+
+
+84.How does Spring instantiate classes dynamically?
+**How does Spring instantiate classes dynamically?**
+
+Spring uses **Reflection** to create objects dynamically at runtime.
+
+**Internally:**
+
+1. Spring scans classes annotated with `@Component`, `@Service`, `@Repository`, and `@Controller`.
+2. It creates BeanDefinitions containing bean metadata.
+3. The IoC container uses reflection or suitable instantiation strategies to create bean instances.
+4. Spring injects dependencies using constructors, setters, or fields.
+5. It applies BeanPostProcessors, initializes the bean, and manages its lifecycle.
+6. If needed, Spring creates proxies using JDK dynamic proxies or CGLIB.
+
+**Example:**
+
+```java
+@Component
+public class UserService {
+}
+```
+
+Spring discovers `UserService` and creates its instance automatically.
+
+**Interview Tip:** Spring commonly uses reflection for instantiation and dependency injection, while proxies enable features such as `@Transactional` and method-level AOP.
+
+
+
+85.What is Reflection in Java and how does Spring use it?
+**What is Reflection in Java, and how does Spring use it?**
+
+**Reflection** is a Java feature that allows a program to inspect and manipulate classes, methods, constructors, and fields at runtime.
+
+**How Spring uses Reflection:**
+
+1. Creates objects dynamically using constructors.
+2. Injects dependencies into fields and setter methods.
+3. Reads annotations such as `@Component`, `@Autowired`, and `@Transactional`.
+4. Invokes methods dynamically.
+5. Supports framework features such as dependency injection and AOP.
+
+**Example:**
+
+```java
+Class<?> clazz = Class.forName("com.example.UserService");
+Object obj = clazz.getDeclaredConstructor().newInstance();
+```
+
+Here, Java creates an object dynamically at runtime using Reflection.
+
+**Interview Tip:** Reflection provides flexibility to Spring, but excessive use can introduce runtime errors and additional overhead.
+
+
+
+86.How does Spring find annotations at runtime?
+**How does Spring find annotations at runtime?**
+
+Spring uses **Reflection and Classpath Scanning** to discover and process annotations.
+
+**Internally:**
+
+1. Spring scans the classpath for classes using component scanning.
+2. It reads class metadata and checks for annotations such as `@Component`, `@Service`, and `@Repository`.
+3. It registers matching classes as BeanDefinitions in the IoC container.
+4. During bean creation, Spring processes annotations such as `@Autowired` to inject dependencies.
+5. BeanPostProcessors and other framework components handle additional annotations and lifecycle behavior.
+
+**Example:**
+
+```java
+@Service
+public class UserService {
+}
+```
+
+Spring detects `@Service` during component scanning and registers `UserService` as a Spring bean.
+
+**Interview Tip:** Spring can read annotation metadata without necessarily loading every class fully. Reflection is used where runtime inspection or invocation is needed.
+
+
+
+87.How does Spring create proxies dynamically?
+**How does Spring create proxies dynamically?**
+
+Spring uses **JDK Dynamic Proxies** or **CGLIB** to create proxy objects at runtime for features like AOP and `@Transactional`.
+
+**Internally:**
+
+1. Spring detects beans that require additional behavior, such as transactions or logging.
+2. A `BeanPostProcessor` creates a proxy for the bean.
+3. **JDK Dynamic Proxy:** Creates a proxy when proxying interfaces.
+4. **CGLIB:** Creates a subclass of the target class to intercept method calls.
+5. The proxy intercepts method calls, executes additional logic, and delegates to the target method.
+
+**Example:**
+
+```java
+@Transactional
+public void saveUser() {
+    // Database operation
+}
+```
+
+Spring creates a proxy that manages transaction logic before and after the method executes.
+
+**Interview Tip:** JDK proxies require an interface, while CGLIB proxies subclass the target class. 
+CGLIB cannot override final methods or subclass final classes. Self-invocation generally bypasses Spring's proxy-based AOP.
+
+
+
+88.How does Spring resolve dependencies internally?
+**How does Spring resolve dependencies internally?**
+
+Spring uses **Dependency Injection (DI)** and the IoC container to find and inject required beans.
+
+**Internally:**
+
+1. Spring scans components and registers BeanDefinitions.
+2. When creating a bean, Spring identifies its dependencies from constructors, fields, or setter methods.
+3. It searches the container for matching beans by type and, when needed, by qualifier or bean name.
+4. If multiple candidates exist, Spring uses rules such as `@Primary`, `@Qualifier`, and other autowiring rules to select a candidate.
+5. Spring creates or retrieves the required beans and injects them into the target bean.
+6. It completes initialization and manages the bean lifecycle.
+
+**Example:**
+
+```java
+@Service
+public class UserService {
+    private final UserRepository repository;
+
+    public UserService(UserRepository repository) {
+        this.repository = repository;
+    }
+}
+```
+
+Spring finds a suitable `UserRepository` bean and passes it to the `UserService` constructor.
+
+**Interview Tip:** Spring primarily resolves dependencies by type. If multiple candidates match, use `@Qualifier` or `@Primary` to resolve ambiguity.
+
+
+
+89.How does Spring manage multiple requests concurrently?
+**How does Spring manage multiple requests concurrently?**
+
+Spring handles concurrent requests using the web server's thread pool and Java's multithreading capabilities.
+
+**Internally:**
+
+1. The web server (e.g., Tomcat) assigns a thread to each request.
+2. Spring processes each request using that thread through the DispatcherServlet.
+3. Singleton beans are shared across request threads.
+4. Request-scoped beans provide separate instances for each HTTP request.
+5. Spring relies on thread-safe code and synchronization where necessary to prevent race conditions.
+
+**Example:**
+
+```java
+@RestController
+public class CounterController {
+    private int count = 0;
+
+    @GetMapping("/count")
+    public int count() {
+        return ++count;
+    }
+}
+```
+
+This code is **not thread-safe** because multiple requests can modify the shared `count` field concurrently.
+
+**Interview Tip:** Spring does not automatically make singleton beans thread-safe. Avoid mutable shared instance 
+variables or use appropriate thread-safe mechanisms. Each request usually gets a server thread, subject to server configuration and the application's execution model.
+
+
+
+90.How does Spring maintain thread safety?
+**How does Spring maintain thread safety?**
+
+Spring does not automatically guarantee thread safety. It relies on Java concurrency mechanisms and proper bean design.
+
+**Internally:**
+
+1. **Singleton beans:** Shared across multiple threads, so mutable state must be handled carefully.
+2. **Request scope:** Provides a separate bean instance for each HTTP request.
+3. **Immutable objects:** Using `final` fields and avoiding state changes reduces concurrency issues.
+4. **Synchronization:** Java mechanisms like `synchronized`, locks, and atomic classes help protect shared mutable state.
+5. **Thread-safe collections:** Classes like `ConcurrentHashMap` support safe concurrent access.
+6. **Database transactions:** `@Transactional` manages transaction boundaries but does not automatically make Java objects thread-safe.
+
+**Example:**
+
+```java
+@Service
+public class CounterService {
+    private final AtomicInteger count = new AtomicInteger();
+
+    public int increment() {
+        return count.incrementAndGet();
+    }
+}
+```
+
+`AtomicInteger` safely increments the counter when multiple threads access it concurrently.
+
+**Interview Tip:** Spring singleton beans are shared by default. Prefer stateless services and immutable fields to avoid race conditions.
+
+
+
+
+3. SPRING MVC
+91.What is Spring MVC?
+Spring MVC is a web framework based on the Model-View-Controller design pattern. 
+It handles HTTP requests, processes business logic through controllers and returns views or data such as JSON.
+
+92.Explain the Spring MVC architecture.
+Spring MVC follows the Front Controller pattern.
+
+Main components:
+
+DispatcherServlet: Receives requests.
+
+HandlerMapping: Finds the appropriate handler.
+
+HandlerAdapter: Invokes the handler.
+
+Controller: Processes the request.
+
+Service: Executes business logic.
+
+HttpMessageConverter: Converts Java objects to and from JSON/XML.
+
+ViewResolver: Resolves view names for rendering.
+
+
+93.What is DispatcherServlet?
+
+DispatcherServlet is Spring MVC's Front Controller. It is a servlet that receives 
+incoming requests mapped to it and coordinates the remaining MVC components.
+
+It is responsible for:
+	-	Finding the correct handler.
+	-	Selecting the appropriate HandlerAdapter.
+	-	Invoking the controller.
+	-	Processing the controller's return value
+	- 	Handling exceptions through configured exception resolvers.
+	-	Rendering a view or writing the response body.
+
+Interview point: DispatcherServlet does not implement all request-processing logic itself. It delegates to specialized Spring MVC strategies, making the framework extensible.
+
+94.What happens internally when an HTTP request enters Spring MVC?
+
+	-	The servlet container receives the request.
+	-	DispatcherServlet processes it.
+	-	HandlerMapping identifies the handler.
+	-	HandlerAdapter invokes the controller.
+	-	The controller executes business logic.
+	-	Spring converts the return value into a response or resolves a view.
+	-	The response is sent to the client.
+
+95.Explain the complete Spring MVC request flow.
+Client HTTP Request
+        ↓
+Servlet Container (Tomcat)
+        ↓
+DispatcherServlet
+        ↓
+HandlerMapping
+        ↓
+HandlerAdapter
+        ↓
+Controller
+        ↓
+Service → Repository → Database
+        ↓
+Controller Return Value
+        ↓
+HttpMessageConverter / ViewResolver
+        ↓
+HTTP Response
+
+For REST APIs, HttpMessageConverter commonly serializes the returned Java object into JSON.
+
+96.What is HandlerMapping?
+HandlerMapping identifies the appropriate handler for an incoming request based on URL, HTTP method, headers, parameters and other mapping conditions.
+
+97.How does Spring find the correct Controller method?
+Spring registers request mappings during application startup. At runtime, HandlerMapping 
+matches the incoming request against those mappings and selects the appropriate controller method.
+
+98.What is HandlerAdapter?
+HandlerAdapter invokes the selected handler. It supports different handler types without requiring DispatcherServlet to know their implementation details.
+
+99.Why does Spring MVC need HandlerAdapter?
+It provides an abstraction for invoking different types of handlers 
+through a common interface. This keeps DispatcherServlet independent of the specific 
+handler implementation.
+
+100.What is HandlerMethod?
+HandlerMethod represents a specific controller method along with its 
+bean and method metadata. Spring MVC uses it to identify and invoke 
+annotated controller methods.
+
+# HTTP STATUS CODES – COMPLETE LIST
+
+## 1. INFORMATIONAL STATUS CODES (1xx)
+
+100 - Continue: Client can continue sending the request.
+101 - Switching Protocols: Server agrees to switch protocols.
+102 - Processing: Server is still processing the request (WebDAV).
+103 - Early Hints: Sends preliminary headers before the final response.
+104 - Upload Resumption Supported: Temporary extension for resumable uploads.
+
+## 2. SUCCESS STATUS CODES (2xx)
+
+200 - OK: Request completed successfully.
+201 - Created: New resource created successfully.
+202 - Accepted: Request accepted for processing, but processing is not complete.
+203 - Non-Authoritative Information: Response was modified by an intermediary.
+204 - No Content: Request succeeded; no response body is returned.
+205 - Reset Content: Client should reset the current view or form.
+206 - Partial Content: Returns part of a resource.
+207 - Multi-Status: Reports multiple results (WebDAV).
+208 - Already Reported: Resource has already been reported (WebDAV).
+226 - IM Used: Response reflects a supported instance manipulation.
+
+## 3. REDIRECTION STATUS CODES (3xx)
+
+300 - Multiple Choices: Multiple representations or destinations are available.
+301 - Moved Permanently: Resource has permanently moved to another URL.
+302 - Found: Resource is temporarily available at another URL.
+303 - See Other: Client should retrieve another resource, usually using GET.
+304 - Not Modified: Cached resource has not changed.
+305 - Use Proxy: Deprecated; historical proxy-related status.
+306 - Unused: Reserved and not used.
+307 - Temporary Redirect: Temporary redirect that preserves the HTTP method.
+308 - Permanent Redirect: Permanent redirect that preserves the HTTP method.
+
+## 4. CLIENT ERROR STATUS CODES (4xx)
+
+400 - Bad Request: Invalid request or malformed input.
+401 - Unauthorized: Authentication is missing or invalid.
+402 - Payment Required: Reserved for future use; sometimes used by payment systems.
+403 - Forbidden: User does not have permission to access the resource.
+404 - Not Found: Requested resource does not exist or cannot be found.
+405 - Method Not Allowed: HTTP method is not allowed for the endpoint.
+406 - Not Acceptable: Server cannot return a representation acceptable to the client.
+407 - Proxy Authentication Required: Proxy authentication is required.
+408 - Request Timeout: Server did not receive the complete request in time.
+409 - Conflict: Request conflicts with the current resource state.
+410 - Gone: Resource has been permanently removed.
+411 - Length Required: Content-Length header is required.
+412 - Precondition Failed: A request precondition was not satisfied.
+413 - Content Too Large: Request body exceeds the allowed size.
+414 - URI Too Long: Request URI is too long.
+415 - Unsupported Media Type: Request content type is unsupported.
+416 - Range Not Satisfiable: Requested resource range cannot be supplied.
+417 - Expectation Failed: Server cannot satisfy the Expect header.
+418 - Unused: Not a standard functional HTTP status for normal API use.
+421 - Misdirected Request: Request was sent to a server unable to respond.
+422 - Unprocessable Content: Request is valid syntactically, but its content cannot be processed.
+423 - Locked: Resource is locked (WebDAV).
+424 - Failed Dependency: A dependent operation failed (WebDAV).
+425 - Too Early: Server declines a request that might be replayed.
+426 - Upgrade Required: Client must switch to another protocol.
+428 - Precondition Required: Server requires a conditional request.
+429 - Too Many Requests: Client exceeded the rate limit.
+431 - Request Header Fields Too Large: Request headers are too large.
+451 - Unavailable For Legal Reasons: Resource is unavailable for legal reasons.
+
+## 5. SERVER ERROR STATUS CODES (5xx)
+
+500 - Internal Server Error: Unexpected server-side error.
+501 - Not Implemented: Server does not support the requested functionality.
+502 - Bad Gateway: Gateway received an invalid upstream response.
+503 - Service Unavailable: Server is temporarily unavailable or overloaded.
+504 - Gateway Timeout: Gateway did not receive a timely upstream response.
+505 - HTTP Version Not Supported: Server does not support the HTTP version.
+506 - Variant Also Negotiates: Server configuration issue involving content negotiation.
+507 - Insufficient Storage: Server cannot store what is needed (WebDAV).
+508 - Loop Detected: Infinite loop detected during processing (WebDAV).
+510 - Not Extended: Historical extension-related status.
+511 - Network Authentication Required: Network access requires authentication.
+
+## MOST IMPORTANT STATUS CODES FOR SPRING BOOT
+
+200 - OK
+201 - Created
+202 - Accepted
+204 - No Content
+400 - Bad Request
+401 - Unauthorized
+403 - Forbidden
+404 - Not Found
+405 - Method Not Allowed
+409 - Conflict
+422 - Unprocessable Content
+429 - Too Many Requests
+500 - Internal Server Error
+502 - Bad Gateway
+503 - Service Unavailable
+504 - Gateway Timeout
+
+## RESPONSEENTITY EXAMPLES
+
+// 200 OK
+return ResponseEntity.ok(data);
+
+// 201 Created
+return ResponseEntity.status(HttpStatus.CREATED).body(data);
+
+// 202 Accepted
+return ResponseEntity.accepted().build();
+
+// 204 No Content
+return ResponseEntity.noContent().build();
+
+// 400 Bad Request
+return ResponseEntity.badRequest().body("Invalid input");
+
+// 401 Unauthorized
+return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+
+// 403 Forbidden
+return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+
+// 404 Not Found
+return ResponseEntity.notFound().build();
+
+// 409 Conflict
+return ResponseEntity.status(HttpStatus.CONFLICT)
+        .body("Resource conflict");
+
+// 422 Unprocessable Content
+return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY)
+        .body("Validation failed");
+
+// 429 Too Many Requests
+return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS).build();
+
+// 500 Internal Server Error
+return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+        .body("Unexpected error");
+
+// 503 Service Unavailable
+return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
+        .body("Service temporarily unavailable");
+
+
+Official reference:
+https://www.iana.org/assignments/http-status-codes
+https://www.rfc-editor.org/rfc/rfc9110.html
+
+
+
+
+129.What is content negotiation?
+130.How does content negotiation work internally?
+131.How does Spring determine the Content-Type?
+132.How does Spring determine the Accept header?
+
+133.What happens when no matching URL is found?
+134.How does Spring handle HTTP 404 internally?
+135.How does Spring handle malformed JSON?
+136.How does Spring handle invalid request parameters?
+137.How does Spring handle missing request parameters?
+138.How does Spring perform type conversion internally?
+
+4. EXCEPTION HANDLING AND VALIDATION
+149.What is @Valid?
+@Valid is an annotation from the Jakarta Bean Validation API used to trigger 
+validation of an object's fields based on constraints such 
+as @NotNull, @NotBlank, @Email, and @Size.
+
+Example:
+
+java
+public class UserDTO {
+
+    @NotBlank
+    private String name;
+
+    @Email
+    private String email;
+}
+java
+@PostMapping("/users")
+public String createUser(@Valid @RequestBody UserDTO user) {
+    return "User created";
+}
+
+Key points:
+	-	Triggers validation of the DTO.
+	-	Supports cascading validation of nested objects.
+	-	Does not itself define validation rules.
+	-	Requires a validation provider, such as Hibernate Validator, at runtime.
+
+150.What is @Validated?
+@Validated is a Spring Framework annotation used to enable validation in 
+Spring applications, with additional support for validation groups.
+
+Example:
+
+
+public interface CreateGroup {}
+
+public class UserDTO {
+
+    @NotBlank(groups = CreateGroup.class)
+    private String name;
+}
+
+@PostMapping("/users")
+public String createUser(
+        @Validated(CreateGroup.class)
+        @RequestBody UserDTO user) {
+    return "User created";
+}
+
+Key points:
+	-	Supports validation groups.
+	-	Can be used on controller parameters and Spring-managed service classes.
+	-	Supports Spring's proxy-based method validation when configured appropriately.
+	-	Is useful when different operations require different validation rules.
+
+
+5. REST API FUNDAMENTALS
+165.What is REST?
+REST (Representational State Transfer) is an architectural style used to 
+design web services that communicate over HTTP. It allows clients 
+and servers to exchange data, commonly in JSON format.
+In Spring Boot, REST APIs are typically developed using @RestController
+
+Key features of REST
+Client-server architecture: Client and server work independently.
+Stateless: Each request contains the information needed to process it; the server does not rely on client session state between requests.
+Resource-based: Everything is represented as a resource, such as a user, product, or order.
+HTTP methods: Uses methods such as GET, POST, PUT, PATCH, and DELETE.
+Uniform interface: Resources are accessed through consistent URLs and HTTP semantics.
+Cacheable: Responses can indicate whether they may be cached.
+
+174.What is idempotency?
+Idempotency is a property in which performing the same 
+operation multiple times produces the same result as performing it once.
+In HTTP, a method is idempotent if sending the same request multiple times 
+has the same intended effect on the server as sending it once.
+
+175.Which HTTP methods are idempotent?
+The following HTTP methods are idempotent:
+HTTP Method		Idempotent?		Explanation
+GET					Yes			Retrieves a resource without changing its state.
+HEAD				Yes			Retrieves headers without the response body.
+PUT					Yes			Replaces or updates a resource with the specified representation.
+DELETE				Yes			Deletes a resource; repeating the request has the same intended effect.
+OPTIONS				Yes			Retrieves communication options for a resource.
+TRACE				Yes			Performs a diagnostic loop-back of the request.
+
+184.How do you design a good REST API?
+A good REST API follows REST principles, uses resource-based URLs
+ and appropriate HTTP methods, returns correct status codes, provides
+ consistent error responses, supports pagination and filtering, implements proper 
+ authentication and authorization, maintains backward compatibility through versioning, 
+ and includes clear documentation and comprehensive testing.
+
+
+185. How do you implement pagination in a REST API?
+Interview answer:
+Pagination is used to retrieve data in smaller chunks instead of returning all records at once. In Spring Boot, I use Spring Data JPA's Pageable, PageRequest, and Page<T>.
+For example:
+GET /api/vpms?page=0&size=10
+
+
+Pageable pageable = PageRequest.of(0, 10);
+Page<VpmsTempData> result = repository.findAll(pageable);
+
+
+The response contains the current page's records, total elements, total pages, and pagination information. I also validate page numbers and page sizes to prevent invalid or excessively large requests.
+
+186. How do you implement sorting?
+Interview answer:
+Sorting arranges API results in ascending or descending order based on a selected field. In Spring Data JPA, I use the Sort class or combine sorting with Pageable.
+Example:
+GET /api/vpms?sortBy=vehicleNo&direction=asc
+
+
+Sort sort = Sort.by("vehicleNo").ascending();
+Pageable pageable = PageRequest.of(0, 10, sort);
+
+Page<VpmsTempData> result = repository.findAll(pageable);
+
+
+I validate the requested sort field against an allowlist to prevent invalid fields from being used.
+
+187. How do you implement filtering?
+Interview answer:
+Filtering retrieves records that match specific conditions, such as vehicle type, employee type, or gate number. In Spring Data JPA, I can use derived query methods, JPQL, or JPA Specifications for dynamic filters.
+Example:
+GET /api/vpms?vehicleType=CAR&empType=CONTRACT
+
+
+For a simple filter, I can define a repository method:
+List<VpmsTempData> findByVehicleTypeAndEmpType(
+        String vehicleType, String empType);
+
+
+For multiple optional filters, I prefer JPA Specifications because they allow conditions to be combined dynamically. I can also combine filtering with pagination and sorting.
+
+188. How do you implement searching?
+Interview answer:
+Searching allows users to find records using a keyword or partial text. Unlike filtering, which usually uses specific criteria, searching often checks one or more fields for matching text.
+For example:
+GET /api/vpms/search?keyword=MP04
+
+
+In Spring Data JPA, I can use a method such as:
+List<VpmsTempData>
+    findByVehicleNoContainingIgnoreCase(String keyword);
+
+
+For searching across vehicle number, pass number, and driving licence number, I can use a custom JPQL query or Specification. For large datasets, I combine searching with pagination and consider suitable database indexes.
+
+189. How do you version a REST API?
+Interview answer:
+API versioning allows us to introduce changes without breaking existing clients. When a breaking change is required, 
+I can introduce a new version while keeping the old version available during migration.
+For example:
+GET /api/v1/vpms
+GET /api/v2/vpms
+
+
+In Spring Boot, I can create separate controllers or request mappings for each version and use separate DTOs if the response formats differ. Shared business logic can remain in the service layer.
+
+190. What are different API versioning strategies?
+Interview answer:
+There are four common API versioning strategies:
+Strategy	Example
+URI versioning	/api/v1/vpms
+Query parameter	/api/vpms?version=1
+Custom header	X-API-Version: 1
+Media type versioning	Accept: application/vnd.company.v1+json
+URI versioning is simple and easy to understand. Header-based and media-type versioning keep URLs cleaner but require additional configuration or documentation.
+I choose a strategy based on the API's requirements and maintain consistency across endpoints.
+
+191. How do you handle API errors?
+Interview answer:
+I handle API errors using appropriate HTTP status codes, custom exceptions, validation, and centralized exception handling with @RestControllerAdvice.
+For example, I use:
+- 400 Bad Request for invalid input.
+- 401 Unauthorized for missing or invalid authentication.
+- 403 Forbidden when the user lacks permission.
+- 404 Not Found when a resource does not exist.
+- 409 Conflict for duplicate or conflicting operations.
+- 500 Internal Server Error for unexpected server failures.
+Example:
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(RuntimeException.class)
+    public ResponseEntity<Map<String, String>> handleException(
+            RuntimeException ex) {
+
+        return ResponseEntity
+                .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                .body(Map.of("message", "An unexpected error occurred"));
+    }
+}
+
+
+In a production application, I would use specific exception handlers rather than treating every RuntimeException as a server error. I also avoid exposing stack traces or sensitive database details to clients.
+
+192. How do you secure REST APIs?
+Interview answer:
+I secure REST APIs using Spring Security, authentication, authorization, HTTPS, input validation, and secure credential management.
+My approach includes:
+1. Authentication to verify the user's identity.
+2. Authorization using roles and permissions.
+3. HTTPS to encrypt communication.
+4. Input validation to reject invalid requests.
+5. Parameterized database queries to prevent SQL injection.
+6. Password hashing and secure storage of secrets.
+7. Rate limiting and monitoring to reduce abuse.
+For token-based APIs, I can use OAuth 2.0 or JWT bearer tokens with Spring Security.
+Authentication answers who are you?, while authorization answers what are you allowed to do?
+
+193. How do you maintain API backward compatibility?
+Interview answer:
+Backward compatibility means existing clients continue working when an API evolves.
+I maintain compatibility by adding optional fields instead of removing existing ones, preserving existing field meanings and data types, and avoiding unexpected changes to status codes or response formats.
+For breaking changes, I introduce a new API version, document the changes, provide a migration period, and monitor usage before retiring the old version. I also use automated integration and contract tests to detect compatibility problems.
+For example, I can keep /api/v1/vpms working while introducing /api/v2/vpms with a redesigned response DTO.
+
+194. How do you prevent duplicate API requests?
+Interview answer:
+Duplicate requests can occur because of repeated button clicks, network retries, or client timeouts. I prevent duplicate processing using idempotency, database constraints, and appropriate client-side controls.
+My approach includes:
+1. Use idempotent operations where appropriate, especially for retries.
+2. For operations such as order creation or payments, accept a unique idempotency key.
+3. Store the key and operation result in the database.
+4. Enforce a unique constraint to handle concurrent requests safely.
+5. Return the original result when the same key and request are retried.
+6. Disable submit buttons while requests are in progress as an additional user-experience measure.
+For example, if a client submits the same payment request twice with the same idempotency key, the server should avoid processing the payment twice.
+Important: A frontend button or a simple Java-side duplicate check is not enough. The server and database must handle concurrent requests safely.
+
+
+Interview answer:
+Duplicate requests can occur because of repeated button clicks, network retries, 
+or client timeouts. I prevent duplicate processing using idempotency, 
+database constraints, and appropriate client-side controls.
+
+My approach includes:
+1. Use idempotent operations where appropriate, especially for retries.
+2. For operations such as order creation or payments, accept a unique idempotency key.
+3. Store the key and operation result in the database.
+4. Enforce a unique constraint to handle concurrent requests safely.
+5. Return the original result when the same key and request are retried.
+6. Disable submit buttons while requests are in progress as an additional user-experience measure.
+
+For example, if a client submits the same payment request twice with the 
+same idempotency key, the server should avoid processing the payment twice.
+
+Important: A frontend button or a simple Java-side duplicate check is not enough. 
+		The server and database must handle concurrent requests safely.
+
+
+6. REST API SECURITY
+195.What is authentication?
+Interview answer:
+Authentication is the process of verifying the identity of a user or client accessing an application.
+In Spring Boot, authentication can be implemented using Spring Security with username and password, session-based login, JWT tokens, or OAuth 2.0/OIDC.
+Example: A user enters a username and password. The application verifies the credentials and confirms the user's identity.
+Example API request using Basic Authentication:
+GET /api/vpms
+Authorization: Basic <encoded-credentials>
+
+
+Spring Security validates the credentials before allowing access to a protected endpoint.
+Real-time example: When you log in to a banking application using your username and password, the system authenticates you.
+
+196.What is authorization?
+Interview answer:
+Authorization is the process of determining what an authenticated user is allowed to access or perform in an application.
+In Spring Boot, authorization can be implemented using roles, authorities, URL-based security rules, and method-level security.
+Example:
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+    @Bean
+    SecurityFilterChain securityFilterChain(
+            HttpSecurity http) throws Exception {
+
+        http.authorizeHttpRequests(auth -> auth
+            .requestMatchers("/api/admin/**").hasRole("ADMIN")
+            .requestMatchers("/api/vpms/**").hasAnyRole("USER", "ADMIN")
+            .anyRequest().authenticated()
+        );
+
+        return http.build();
+    }
+}
+
+
+Here:
+- An ADMIN can access /api/admin/** and /api/vpms/**.
+- A USER can access /api/vpms/**, but not /api/admin/**.
+- An unauthenticated user cannot access protected endpoints.
+This configuration defines authorization rules; the application must also configure an appropriate authentication mechanism.
+Real-time example: A bank customer can view their own account, while a bank administrator may have additional privileges to manage accounts.
+
+
+198. What is JWT?
+JWT stands for JSON Web Token. It is a compact token format commonly used for authentication and securely transmitting claims between parties.
+A JWT consists of three parts:
+Header.Payload.Signature
+- Header: Contains the token type and signing algorithm.
+- Payload: Contains claims such as username, roles, and expiration time.
+- Signature: Helps verify that the signed token has not been modified.
+Example: In a Spring Boot REST API, a user logs in and receives a JWT. The client sends it with subsequent requests to access protected endpoints.
+Important: A JWT is not encrypted by default. Its payload can generally be read, so never store passwords or secrets inside it.
+199. How does JWT authentication work?
+JWT authentication typically follows these steps:
+1. The user sends a username and password to the login API.
+2. Spring Security verifies the credentials.
+3. The authentication system generates and signs a JWT.
+4. The client stores the token securely.
+5. The client sends the token with each protected API request using the Authorization header.
+6. Spring Security validates the token and checks the user's permissions.
+7. If authentication and authorization succeed, the API processes the request.
+Example request:
+GET /api/vpms
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...
+
+
+An invalid or missing token normally results in 401 Unauthorized for a protected endpoint. A valid token without the required permissions normally results in 403 Forbidden.
+200. How does JWT authentication work internally?
+In Spring Security, the flow is approximately:
+1. BearerTokenAuthenticationFilter extracts the bearer token.
+2. The filter creates a bearer-token authentication request.
+3. AuthenticationManager delegates authentication to the appropriate provider.
+4. JwtAuthenticationProvider uses JwtDecoder to decode and validate the JWT.
+5. The decoder verifies the signature and configured claims, such as expiration and issuer.
+6. If validation succeeds, Spring Security creates an authenticated principal and stores the authentication in the SecurityContext.
+7. Authorization rules check the user's roles or authorities.
+8. The request proceeds to the controller if access is allowed.
+The exact filter and provider path can vary with the Spring Security configuration, but this is the standard resource-server JWT flow.
+201. Where is a JWT validated?
+A JWT is typically validated by JwtDecoder, used by Spring Security's JwtAuthenticationProvider.
+The validation can include:
+- Signature: Verifies that the token was signed with the trusted key.
+- Expiration (exp): Rejects expired tokens when expiration validation is configured.
+- Issuer (iss): Checks who issued the token, when configured.
+- Audience (aud): Checks whether the token is intended for this API, when configured.
+- Other configured claims: Such as not-before (nbf).
+If validation fails, authentication fails and the protected endpoint normally returns 401.
+Interview tip: Signature verification detects changes to the signed content. It does not, by itself, guarantee that every claim is valid; the relevant claim validators must also be configured.
+202. How does Spring Security extract JWT from a request?
+Spring Security uses BearerTokenAuthenticationFilter in its OAuth2 Resource Server support.
+It normally looks for the token in the HTTP Authorization header using the Bearer scheme.
+Example:
+Authorization: Bearer <your-jwt-token>
+
+
+The filter extracts the token and passes it into the authentication process. The JwtAuthenticationProvider then uses JwtDecoder to validate it.
+To enable JWT bearer-token authentication, configure Spring Security like this:
+http
+    .authorizeHttpRequests(auth -> auth
+        .anyRequest().authenticated()
+    )
+    .oauth2ResourceServer(oauth2 ->
+        oauth2.jwt(Customizer.withDefaults())
+    );
+
+
+This configuration requires the OAuth2 Resource Server dependency and a properly configured JwtDecoder, such as one configured with a trusted issuer or verification key. It validates incoming tokens; it does not automatically create a login endpoint or issue JWTs.
+
+
+
+7. SPRING DATA JPA / HIBERNATE
+@JsonIgnore is a Jackson annotation in Java that tells 
+Jackson to ignore a particular field or property during 
+JSON serialization and deserialization.
+
+When is @JsonIgnore useful?
+- Security: Prevent passwords or sensitive information from appearing in API responses.
+- Hide fields: Exclude internal properties from JSON.
+- Avoid recursion: Help prevent infinite serialization loops in bidirectional entity relationships.
+
+
+245. What is first-level cache? How does Hibernate manage the first-level cache?
+247. What is second-level cache? How does the second-level cache work?
+249.What is lazy loading?
+250.What is eager loading?
+251.Lazy vs eager loading?
+252.What is a Hibernate Proxy?
+253.How does lazy loading work internally?
+254.Why does LazyInitializationException occur?
+255.How does eager loading work internally?
+256.What is the N+1 query problem?
+257.What causes the N+1 query problem?
+258.How do you solve the N+1 problem?
+259.How does JOIN FETCH solve the N+1 problem?
+260.What is EntityManager.merge()?
+261.persist() vs merge()?
+262.What is cascading?
+263.What is orphanRemoval?
+264.What is @OneToOne?
+265.What is @OneToMany?
+266.What is @ManyToOne?
+267.What is @ManyToMany?
+268.Explain JPA relationships.
+269.What is bidirectional mapping?
+270.What is unidirectional mapping?
+271.What is optimistic locking?
+272.What is pessimistic locking?
+273.Optimistic locking vs pessimistic locking?
+274.How do you implement pagination using Spring Data JPA?
+275.How do you implement sorting using Spring Data JPA?
+
+8. TRANSACTIONS
+276.What is @Transactional?
+277.Why do we use @Transactional?
+278.How does @Transactional work internally?
+279.What happens when a transactional method is called?
+280.How does Spring create a transaction?
+281.What is PlatformTransactionManager?
+282.How does Spring commit a transaction?
+283.How does Spring rollback a transaction?
+284.On which exceptions does Spring rollback by default?
+285.Why doesn't Spring rollback checked exceptions by default?
+286.What is transaction propagation?
+287.Explain REQUIRED propagation.
+288.What is REQUIRES_NEW?
+289.REQUIRED vs REQUIRES_NEW?
+290.What is transaction isolation?
+291.How does Spring manage transaction boundaries?
+292.What happens when one transactional method calls another transactional method?
+293.Why doesn't @Transactional work during self-invocation?
+
+9. DTO AND API DESIGN
+294.What is DTO?
+295.Why should we use DTOs?
+296.Entity vs DTO?
+297.Should we expose JPA entities directly from REST APIs?
+298.Why should we avoid exposing entities directly?
+299.How do you convert Entity to DTO?
+300.How do you convert DTO to Entity?
+301.What is a standard API success response?
+302.What is a standard API error response?
+303.How would you design a consistent API response structure?
+
+10. SPRING SECURITY
+304.What is Spring Security?
+305.How does Spring Security work internally?
+306.Explain the Spring Security filter chain.
+307.What is SecurityFilterChain?
+308.What happens when a request enters Spring Security?
+309.How does authentication happen internally?
+310.How does authorization happen internally?
+311.What is SecurityContext?
+312.What is SecurityContextHolder?
+313.How is the authenticated user stored?
+314.What is the Authentication object?
+315.What is AuthenticationManager?
+316.What is AuthenticationProvider?
+317.What is UserDetails?
+318.What is UserDetailsService?
+319.How does PasswordEncoder work?
+320.What is BCrypt?
+321.How does BCrypt work?
+322.How does JWT authentication integrate with Spring Security?
+323.How does a JWT filter work?
+324.How do you implement role-based authorization?
+325.What is @PreAuthorize?
+326.Authentication vs authorization internally?
+
+11. SPRING AOP / PROXY INTERNAL WORKING
+327.What is Spring AOP?
+328.How does Spring AOP work internally?
+329.What is a Spring Proxy?
+330.What is a JDK Dynamic Proxy?
+331.What is a CGLIB Proxy?
+332.JDK Dynamic Proxy vs CGLIB Proxy?
+333.When does Spring create a JDK proxy?
+334.When does Spring create a CGLIB proxy?
+335.What is an Aspect?
+336.What are JoinPoint and ProceedingJoinPoint?
+337.What are Advice and Pointcut?
+338.Before vs After vs Around advice?
+339.How does @Transactional use Spring proxies?
+340.What is self-invocation in Spring?
+341.Why does proxy-based functionality fail during self-invocation?
+342.How does @Cacheable work internally?
+343.How does @Async work internally?
+344.How does @Scheduled work internally?
+
+12. MICROSERVICES
+345.What is a microservice?
+346.Monolithic vs microservices architecture?
+347.What are the advantages of microservices?
+348.What are the disadvantages of microservices?
+349.What is service discovery?
+350.What is an API Gateway?
+351.What is load balancing?
+352.What is a circuit breaker?
+353.What is Resilience4j?
+354.What is Feign Client?
+355.RestTemplate vs WebClient vs Feign Client?
+356.Synchronous vs asynchronous communication?
+357.How do microservices communicate with each other?
+358.How do you handle failures between microservices?
+359.What is distributed tracing?
+360.What is centralized configuration?
+361.What is Spring Cloud?
+362.What is Eureka?
+363.What is Config Server?
+364.What is Kafka?
+365.How do you test external service integrations?
+366.How do you handle service-to-service failures?
+
+13. SPRING BOOT EMBEDDED SERVER
+367.How does embedded Tomcat work in Spring Boot?
+368.How does Spring Boot start Tomcat?
+369.What happens when Tomcat receives an HTTP request?
+370.How does Tomcat forward a request to DispatcherServlet?
+371.What is a Servlet?
+372.Servlet vs DispatcherServlet?
+373.What is ServletContext?
+374.What is a Filter?
+375.Filter vs Interceptor?
+376.Filter vs AOP?
+377.How does the Tomcat thread pool work?
+378.What happens when all Tomcat threads are busy?
+379.What happens internally when 1,000 requests hit a Spring Boot API simultaneously?
+
+14. CONNECTION POOLING AND PERFORMANCE
+380.What is connection pooling?
+381.How does HikariCP work with Spring Boot?
+382.What happens when the database connection pool is exhausted?
+383.How would you improve a slow REST API?
+384.How would you improve database query performance?
+385.How would you handle millions of database records?
+386.How would you implement pagination for millions of records?
+387.How would you handle 10,000 requests per second?
+388.How would you scale a Spring Boot application?
+389.How would you identify a performance bottleneck?
+390.How would you monitor a production Spring Boot application?
+
+15. PRACTICAL / CODING QUESTIONS
+391.Create a CRUD REST API for Employee.
+392.Create a CRUD REST API for Product.
+393.Create a CRUD REST API for Customer.
+394.Implement GET, POST, PUT, PATCH, and DELETE APIs.
+395.Implement pagination in a REST API.
+396.Implement sorting in a REST API.
+397.Implement filtering functionality.
+398.Implement search functionality.
+399.Implement global exception handling.
+400.Implement custom exception handling.
+401.Implement request validation.
+402.Create a custom validation annotation.
+403.Implement JWT authentication.
+404.Implement role-based authorization.
+405.Create Entity, Repository, Service, and Controller layers.
+406.Implement Entity-to-DTO conversion.
+407.Write a JPA query using @Query.
+408.Write a native SQL query using Spring Data JPA.
+409.Implement a one-to-many relationship.
+410.Implement a many-to-one relationship.
+411.Implement a many-to-many relationship.
+412.Implement transaction management.
+413.Implement API pagination using Pageable.
+414.Create a standard API error response.
+415.Create a standard API success response.
+416.Connect a Spring Boot application with MySQL.
+417.Write unit tests for a Spring Boot service.
+418.Write unit tests for a REST controller.
+419.Write integration tests for a REST API.
+420.Test REST APIs using Postman.
+421.Create a complete Employee Management REST API.
+
+16. SCENARIO-BASED QUESTIONS
+422.How would you design a scalable REST API?
+423.How would you handle 10,000 requests simultaneously?
+424.How would you improve a slow REST API?
+425.How would you debug a REST API returning HTTP 500?
+426.How would you handle duplicate POST requests?
+427.How would you handle concurrent updates?
+428.How would you handle database transaction failures?
+429.How would you prevent SQL injection?
+430.How would you secure sensitive API data?
+431.How would you handle millions of database records?
+432.How would you solve a slow database query?
+433.How would you solve the N+1 query problem?
+434.How would you design centralized exception handling?
+435.How would you implement logging?
+436.How would you monitor a production Spring Boot application?
+437.How would you implement API backward compatibility?
+438.How would you handle service-to-service failures?
+439.How would you design an Employee Management System using Spring Boot?
+440.Explain the architecture of your current Spring Boot project.
+441.Explain one API from your project end-to-end.
+442.What happens internally when a request reaches your API?
+443.How would you debug a production issue in a Spring Boot application?
+444.Explain the complete flow:
+Client → Tomcat → Filter → DispatcherServlet → Controller → Service → Repository → Database → Response
+
+17. JUNIT BASICS
+445.What is unit testing?
+446.What is integration testing?
+447.What is system testing?
+448.What is end-to-end testing?
+449.Unit testing vs integration testing?
+450.What is JUnit?
+451.JUnit 4 vs JUnit 5?
+452.What are the important annotations in JUnit 5?
+453.What is @Test?
+454.What is @BeforeEach?
+455.What is @AfterEach?
+456.What is @BeforeAll?
+457.What is @AfterAll?
+458.What is @DisplayName?
+459.What is @Disabled?
+460.What is @Nested?
+461.What is @Tag?
+462.What is @RepeatedTest?
+463.What is @ParameterizedTest?
+464.What are assertions in JUnit?
+465.assertEquals() vs assertSame()?
+466.assertTrue() vs assertFalse()?
+467.assertNull() vs assertNotNull()?
+468.What is assertThrows()?
+469.What is assertAll()?
+470.How do you test exceptions using JUnit?
+471.How do you test multiple scenarios for the same method?
+472.How do you run JUnit tests?
+473.What is the JUnit 5 test lifecycle?
+474.What is test coverage?
+
+18. MOCKITO
+475.What is Mockito?
+Mockito is a Java mocking framework used to create mock objects for unit testing.
+A mock object simulates a real dependency so that we can test a class independently.
+
+Example: Suppose PaymentService depends on PaymentGateway. 
+Instead of calling a real payment gateway during testing, we mock it.
+
+@Mock
+PaymentGateway paymentGateway;
+
+Mockito lets us define the mock's behavior and verify how it was used.
+
+476.Why do we use Mockito?
+1.	Isolate the class being tested from its dependencies.
+2.	Avoid database, network, or external API calls.
+3.	Simulate successful and failed scenarios.
+4.	Verify method interactions.
+5.	Make unit tests faster, predictable, and easier to maintain.
+
+when(paymentGateway.pay(100))
+        .thenReturn("SUCCESS");
+
+String result = paymentGateway.pay(100);
+
+assertEquals("SUCCESS", result);
+
+The test doesn't need to process a real payment.
+
+477.Mock vs actual object?
+Actual object								Mock object
+Executes real implementation			Returns configured behavior
+May access a database or API			Usually avoids real external operations
+Can have real side effects				Interactions can be verified
+Used in real application execution		Primarily used in isolated tests
+
+Interview tip: A mock is not simply a fake object. Mockito creates an object that can simulate behavior and record interactions.
+
+478.What is @Mock?
+@Mock creates a Mockito mock of a class or interface.
+
+@ExtendWith(MockitoExtension.class)
+class UserServiceTest {
+
+    @Mock
+    UserRepository userRepository;
+}
+By default, unstubbed methods return default values, such as null for most 
+object references, 0 for numeric primitives, and false for booleans.
+
+For this annotation to be initialized, use MockitoExtension, 
+MockitoAnnotations.openMocks(this), or another supported Mockito initialization mechanism.
+
+
+479.What is @InjectMocks?
+@InjectMocks tells Mockito to create the object under test and inject eligible mocks or spies into its dependencies.
+@ExtendWith(MockitoExtension.class)
+class UserServiceTest {
+
+    @Mock
+    UserRepository userRepository;
+
+    @InjectMocks
+    UserService userService;
+}
+
+
+Here, Mockito creates UserService and attempts to inject userRepository.
+Use it when you want to test the real UserService while mocking its dependencies.
+
+
+480.What is @Spy?
+@Spy creates a partial mock of a real object. 
+Real methods execute by default, but you can stub selected methods.
+
+@Spy
+List<String> list = new ArrayList<>();
+
+list.add("Java");
+
+System.out.println(list.size()); // 1
+
+You can stub a method while retaining the real behavior of other methods.
+
+481.@Mock vs @Spy?
+
+Feature				@Mock						@Spy
+Object				Mock object					Real object wrapped as a spy
+Default 			behavior					Returns default values	Executes real methods
+Method execution	Does not execute 			real methods by default	Executes real methods by default
+Best use			Isolating dependencies		Partially replacing real behavio
+
+482.What is @Captor?
+
+
+483.How does @InjectMocks work?
+@InjectMocks creates the class under test and attempts 
+to inject its @Mock and @Spy dependencies.
+@Mock
+UserRepository repository;
+
+@InjectMocks
+UserService userService;
+
+
+Mockito attempts constructor injection first, followed by setter and 
+field injection where applicable. It does not automatically create 
+mocks for every dependency.
+
+484.What is Mockito.mock()?
+It creates a mock object programmatically.
+UserRepository repository =
+        Mockito.mock(UserRepository.class);
+
+
+The object does not execute real methods by default.
+
+485.What is Mockito.spy()?
+It creates a spy around an existing object, allowing you to use real 
+behavior while stubbing or verifying selected methods.
+List<String> list = new ArrayList<>();
+
+List<String> spyList = Mockito.spy(list);
+
+spyList.add("Java");
+
+assertEquals(1, spyList.size());
+
+486.What is when().thenReturn()?
+It configures a mock to return a specified value when a method is called.
+when(repository.findName(1))
+        .thenReturn("Rahul");
+
+assertEquals("Rahul", repository.findName(1));
+
+487.What is when().thenThrow()?
+It configures a mock to throw an exception when a method is called.
+when(repository.findById(10))
+        .thenThrow(new RuntimeException("Not found"));
+
+
+Use this to test exception-handling logic.
+
+488.What is doReturn().when()?
+It is an alternative stubbing syntax, especially useful for spies because it avoids 
+executing the real method during stubbing.
+doReturn("Mocked")
+        .when(spyService).getName();
+
+
+By contrast, when(spyService.getName()).thenReturn("Mocked") calls the real method during 
+stubbing, which can cause unwanted side effects.
+
+489.What is doThrow().when()?
+It configures a method to throw an exception, particularly useful for void methods and spies.
+doThrow(new RuntimeException("Error"))
+        .when(mockService).process();
+
+
+This is useful when testing error-handling scenarios.
+490.What is verify()?
+verify() checks whether a mock's method was called.
+service.process();
+
+verify(service).process();
+
+
+If the expected interaction did not occur, Mockito fails the verification.
+491.How does Mockito verify method calls?
+Mockito verifies interactions with mocks, including arguments and invocation counts.
+service.findUser(10);
+
+verify(service).findUser(10);
+verify(service, times(1)).findUser(10);
+
+
+You can also verify argument values using matchers or ArgumentCaptor.
+
+492.What is times()?
+times(n) verifies that a method was called exactly n times.
+service.process();
+
+verify(service, times(1)).process();
+493.What is never()?
+never() verifies that a method was not called.
+verify(emailService, never()).send(anyString());
+
+
+It is equivalent to times(0).
+
+494.What is atLeast()?
+atLeast(n) verifies that a method was called at least n times.
+verify(service, atLeast(2)).process();
+
+
+The verification passes if the method was called two or more times
+
+495.What is atMost()?
+atMost(n) verifies that a method was called no more than n times.
+verify(service, atMost(3)).process();
+
+
+The verification passes if the method was called zero to three times.
+
+496.What is ArgumentCaptor?
+ArgumentCaptor captures arguments passed to a mock so that you can inspect their values.
+ArgumentCaptor<User> captor =
+        ArgumentCaptor.forClass(User.class);
+
+verify(repository).save(captor.capture());
+
+User savedUser = captor.getValue();
+
+assertEquals("Rahul", savedUser.getName());
+
+
+497.When should you use ArgumentCaptor?
+Use it when you need to verify the actual object or value passed to a dependency.
+For example:
+- Checking an email recipient.
+- Validating a saved entity.
+- Inspecting a message sent to a queue.
+- Checking request objects passed to another service.
+Prefer ordinary matchers for simple argument checks; use captors 
+when you need to inspect the captured value in detail.
+
+
+498.What are Mockito matchers?
+Matchers let you specify conditions for method arguments during stubbing or verification.
+Examples include:
+any()
+anyString()
+eq("Java")
+isNull()
+
+
+Example:
+when(repository.findName(anyInt()))
+        .thenReturn("Rahul");
+		
+499.What is any()?
+any() matches an argument of any type compatible with the method parameter, including 
+null in many reference-type matching scenarios.
+when(repository.save(any(User.class)))
+        .thenReturn(true);
+
+
+For reference types, note that any(User.class) matches non-null User arguments 
+in modern Mockito. Use isNull() when you specifically want to match null.
+
+
+500.What is eq()?
+eq() matches an argument equal to the specified value.
+when(repository.findName(eq(10)))
+        .thenReturn("Rahul");
+
+
+It is useful when a method has multiple arguments and some must match exact values.
+
+501.What is anyString()?
+anyString() matches any non-null String.
+when(userService.findByName(anyString()))
+        .thenReturn(new User());
+
+
+It does not match null in modern Mockito
+
+502.any() vs eq()?
+Matcher	Purpose	Example
+any()	Matches compatible arguments without requiring a specific value	any(User.class)
+eq()	Matches a specific equal value	eq("Rahul")
+Example:
+verify(service).update(eq(10), anyString());
+
+
+This verifies that update() was called with 10 as the first argument and any non-null string as the second.
+Important: If you use a matcher for one argument, use matchers for all arguments in that invocation.
+
+
+503.What is lenient() in Mockito?
+lenient() allows a particular stubbing to avoid certain strict-stubbing checks, such as unnecessary stubbing detection.
+lenient()
+    .when(repository.findName(10))
+    .thenReturn("Rahul");
+
+
+Use it sparingly. Too much leniency can hide mistakes in tests.
+
+504.What is strict stubbing?
+Strict stubbing helps detect test setup problems, such as:
+- Unused stubbings.
+- Stubbing arguments that do not match actual calls.
+- Potential mistakes in test logic.
+With JUnit 5, MockitoExtension provides strict-stubbing behavior by default in typical configurations.
+@ExtendWith(MockitoExtension.class)
+class UserServiceTest {
+    // Tests
+}
+
+505.What is unnecessary stubbing?
+Unnecessary stubbing occurs when you configure a mock's behavior 
+but the test never uses that configuration.
+when(repository.findName(10))
+        .thenReturn("Rahul");
+
+// If the test never calls findName(10),
+// this stubbing may be reported as unnecessary.
+
+Remove unused stubbing or restructure the test. Use lenient() only 
+when the unused stubbing is intentional.
+
+506.How do you mock a void method?
+Use doNothing(), doThrow(), or doAnswer().
+doNothing().when(emailService).send();
+
+doThrow(new RuntimeException("Failed"))
+        .when(emailService).send();
+
+Mocks do nothing for void methods by default, so doNothing() is usually unnecessary 
+unless you need to override existing behavior, such as on a spy.
+
+507.How do you mock an exception?
+Use thenThrow() for regular methods:
+when(repository.findById(10))
+        .thenThrow(new RuntimeException("Not found"));
+
+
+Use doThrow() for void methods:
+doThrow(new RuntimeException("Failed"))
+        .when(service).process();
+
+
+For checked exceptions, the exception must be permitted by the method's declared signature.
+
+508.How do you verify that a method was never called?
+Use never().
+verify(emailService, never()).send(anyString());
+This is useful for checking that a notification was not sent after a failed 
+validation or authorization check.
+
+509.How do you verify the order of method calls?
+Use InOrder.
+InOrder inOrder = inOrder(repository, emailService);
+
+inOrder.verify(repository).save(any(User.class));
+inOrder.verify(emailService).send(anyString());
+
+
+This checks that the save call occurred before the email call.
+
+
+510.How do you mock a static method?
+Use Mockito's MockedStatic API, available in modern Mockito versions.
+try (MockedStatic<Utility> mocked =
+         Mockito.mockStatic(Utility.class)) {
+
+    mocked.when(Utility::getValue)
+          .thenReturn("Mocked");
+
+    assertEquals("Mocked", Utility.getValue());
+
+    mocked.verify(Utility::getValue);
+}
+
+
+The try-with-resources block ensures that the static mock is closed and its effect does not leak into other tests. Static mocking requires a compatible Mockito setup, typically using the inline mock maker.
+
+
+511.How do you mock a final class or method?
+Modern Mockito versions support mocking final classes and methods when the inline mock maker is enabled.
+FinalService service = Mockito.mock(FinalService.class);
+
+when(service.getValue()).thenReturn("Mocked");
+
+
+Support depends on the Mockito version and configuration. Older setups may require additional configuration or may not support final types.
+
+
+512.Mockito mock vs spy?
+This is a common interview question, so remember the key distinction:
+// Mock: methods return defaults unless stubbed
+UserService mock = Mockito.mock(UserService.class);
+
+// Spy: real behavior by default
+UserService spy = Mockito.spy(new UserService());
+
+
+- Mock: Use it to isolate dependencies and control their behavior.
+- Spy: Use it when you need most real behavior but want to override or verify selected methods.
+- Best practice: Prefer mocks for dependencies and test the real class's behavior directly. Use spies only when partial mocking is justified.
+
+
+19. SPRING BOOT TESTING
+513.What is @SpringBootTest?
+@SpringBootTest is a Spring Boot testing annotation that 
+loads the Spring application context for testing.
+
+The application context contains the Spring-managed objects (beans), such as controllers, services, 
+repositories, configuration classes, and other components.
+
+Example:
+package com.example.employee;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+@SpringBootTest
+class EmployeeIntegrationTest {
+
+    @Autowired
+    EmployeeService employeeService;
+
+    @Test
+    void applicationContextLoads() {
+        assertNotNull(employeeService);
+    }
+}
+
+
+What happens here?
+- Spring starts a test application context.
+- It discovers and creates the required application beans.
+- It injects the real EmployeeService.
+- The test checks that the service is available.
+
+
+
+514.Why do we use @SpringBootTest?
+We use it when we want to test multiple application layers together with real Spring wiring.
+
+Typical scenarios:
+- Testing service, repository, and database integration.
+- Testing dependency injection and configuration.
+- Testing complete business workflows.
+- Testing REST endpoints with a running web environment.
+- Checking whether the application starts correctly.
+
+For example, we can test that creating an employee really saves it to the database.
+
+
+515.What happens internally when @SpringBootTest runs?
+The simplified lifecycle is:
+JUnit 5 discovers the test
+	|
+SpringExtension integrates JUnit with Spring
+	|
+Spring Boot builds or retrieves the test ApplicationContext
+	|
+Configuration, component scanning and auto-configuration create beans
+	|
+Dependencies are injected and the test executes
+
+A few important details:
+1. @SpringBootTest uses Spring Boot's test context bootstrap mechanism.
+2. It typically locates your @SpringBootConfiguration class, usually your @SpringBootApplication class.
+3. Spring creates and wires the beans, applies configuration, and performs dependency injection.
+4. If a web environment is requested, it starts the corresponding web infrastructure.
+5. The context can be cached and reused by subsequent tests with the same configuration.
+
+Interview point: @SpringBootTest does not necessarily start a real HTTP server. 
+By default, its web environment is MOCK. Use webEnvironment = SpringBootTest.
+WebEnvironment.RANDOM_PORT to start a real embedded server on a random port.
+
+516.@SpringBootTest vs @WebMvcTest?
+Feature		@SpringBootTest					@WebMvcTest
+Scope		Broad application 				context	MVC/web layer
+Controller	Real							Real
+Service		Real by default					Usually mocked
+Repository	Real by default	Not 			normally loaded
+Database	Can use a real test database	Not normally needed
+Speed		Usually slower					Usually faster
+Best for	Integration tests				Controller tests
+
+517.@SpringBootTest vs @DataJpaTest?
+518.What is @WebMvcTest?
+519.What is @DataJpaTest?
+520.What is @JsonTest?
+521.What is @MockBean?
+522.@MockBean vs @Mock?
+523.What is @SpyBean?
+524.What is @TestConfiguration?
+525.What is @ActiveProfiles?
+526.What is @TestPropertySource?
+527.How do you use a separate test configuration?
+528.How do you load test-specific properties?
+529.What is the Spring Test Context?
+530.How does Spring reuse the application context between tests?
+531.What is @DirtiesContext?
+532.What is @Sql?
+533.How do you initialize test data?
+534.How do you clean up test data after a test?
+
+20. SERVICE LAYER TESTING
+535.How do you unit test a Service class?
+536.How do you mock Repository dependencies?
+537.How do you test Service success scenarios?
+538.How do you test Service failure scenarios?
+539.How do you test exception handling in a Service?
+540.How do you verify Repository method calls?
+541.How do you test conditional logic in a Service?
+542.How do you test multiple branches?
+543.How do you test null input?
+544.How do you test duplicate records?
+545.How do you test business logic?
+546.How do you test a Service with many dependencies?
+
+21. CONTROLLER TESTING
+547.How do you test a REST Controller?
+548.What is MockMvc?
+549.How does MockMvc work?
+550.How do you use @WebMvcTest with MockMvc?
+551.How do you test a GET API using MockMvc?
+552.How do you test a POST API using MockMvc?
+553.How do you test a PUT API using MockMvc?
+554.How do you test a DELETE API using MockMvc?
+555.How do you pass a PathVariable in MockMvc?
+556.How do you pass a RequestParam in MockMvc?
+557.How do you send a JSON request body in MockMvc?
+558.How do you verify HTTP status?
+559.How do you verify response JSON?
+560.How do you verify response headers?
+561.How do you test validation errors?
+562.How do you test HTTP 400 Bad Request?
+563.How do you test HTTP 404 Not Found?
+564.How do you test HTTP 500 Internal Server Error?
+565.How do you test exception handling using MockMvc?
+566.How do you mock the Service layer while testing a Controller?
+567.How do you verify that a Controller calls the Service correctly?
+
+22. REPOSITORY / JPA TESTING
+568.How do you test a Repository?
+569.Why is @DataJpaTest used?
+570.How do you test custom JPA queries?
+571.How do you test derived query methods?
+572.How do you test database relationships?
+573.How do you test pagination queries?
+574.How do you test sorting queries?
+575.How do you test database constraints?
+576.How do you test transaction rollback?
+577.What database is used during Repository testing?
+578.H2 vs MySQL for testing?
+579.What is Testcontainers?
+580.Why should you use Testcontainers?
+581.How do you test against a real database?
+582.Testcontainers vs H2?
+
+23. INTEGRATION TESTING
+583.What is integration testing in Spring Boot?
+584.How do you write an integration test?
+585.How is @SpringBootTest used for integration testing?
+586.How do you test Controller + Service + Repository together?
+587.How do you test a complete REST API?
+588.How do you test an API with a real database?
+589.How do you manage test database data?
+590.How do you rollback database changes after tests?
+591.How do you test transactions?
+592.How do you test external API integrations?
+593.How do you mock external REST APIs?
+594.What is WireMock?
+595.WireMock vs Mockito?
+596.How do you test Kafka integration?
+597.How do you test Redis integration?
+
+24. REST API TESTING
+598.How do you test REST APIs?
+599.What tools can be used for REST API testing?
+600.Postman vs MockMvc?
+601.How do you test API request validation?
+602.How do you test authentication?
+603.How do you test JWT authentication?
+604.How do you test authorization?
+605.How do you test different user roles?
+606.How do you test HTTP 401 Unauthorized?
+607.How do you test HTTP 403 Forbidden?
+608.How do you test CORS?
+609.How do you test pagination?
+610.How do you test sorting?
+611.How do you test filtering?
+612.How do you test API error responses?
+613.How do you test API response time?
+
+25. CODE COVERAGE
+614.What is code coverage?
+615.What is line coverage?
+616.What is branch coverage?
+617.What is method coverage?
+618.What is statement coverage?
+619.What is JaCoCo?
+620.How do you configure JaCoCo in Spring Boot?
+621.What is a good code coverage percentage?
+622.Does high code coverage mean good testing?
+623.How do you identify untested code?
+624.How do you achieve good test coverage?
+625.How do you write clean and maintainable unit tests?
+
+26. TESTING SCENARIO QUESTIONS
+626.How would you test an Employee CRUD API?
+627.How would you test a login API?
+628.How would you test JWT authentication?
+629.How would you test an API with multiple roles?
+630.How would you test a payment API?
+631.How would you test an API that calls another microservice?
+632.How would you test an API when an external service is down?
+633.How would you test database failure?
+634.How would you test duplicate requests?
+635.How would you test concurrent requests?
+636.How would you test timeout scenarios?
+637.How would you test retry logic?
+638.How would you test circuit breaker behavior?
+639.How would you test global exception handling?
+640.How would you test validation for multiple fields?
+641.How would you test a slow database query?
+642.How would you test a production bug after fixing it?
+643.How would you decide what should be unit tested vs integration tested?
+644.Explain the complete testing strategy for your Spring Boot project.
+
+27. MOST IMPORTANT END-TO-END QUESTIONS
+645.Explain Spring Boot startup flow from main() to ApplicationContext.
+646.Explain @SpringBootApplication internally.
+647.Explain Dependency Injection internally.
+648.Explain the Spring Bean lifecycle internally.
+649.Explain @Autowired internally.
+650.Explain the DispatcherServlet request flow.
+651.Explain @RequestBody internally.
+652.Explain JSON serialization/deserialization internally.
+653.Explain @RestController internally.
+654.Explain @ExceptionHandler internally.
+655.Explain @ControllerAdvice internally.
+656.Explain @Transactional internally.
+657.Explain Spring AOP proxying internally.
+658.Explain JpaRepository internally.
+659.Explain save() internally.
+660.Explain Hibernate dirty checking internally.
+661.Explain lazy loading internally.
+662.Explain JWT authentication internally.
+663.Explain the Spring Security filter chain internally.
+664.Explain what happens internally when a REST API request reaches Spring Boot.
+665.Explain what happens internally when a REST API response is returned.
+666.Explain the complete flow:
+Client → Tomcat → Filter → DispatcherServlet → Controller → Service → Repository → Database → Response
+667.Explain your current Spring Boot project architecture.
+668.Explain one API from your project end-to-end.
+669.Explain your testing strategy for your current project.
+670.Explain how you would troubleshoot a production Spring Boot issue.
